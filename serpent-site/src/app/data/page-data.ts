@@ -1,5 +1,5 @@
 export const ABOUT_PARAGRAPHS = [
-  "I'm a software engineer and systems researcher at the University of Chicago. This fall I'm joining Amazon Web Services in Palo Alto as a Software Development Engineer Intern on the Redshift query optimization team, having just wrapped an internship at Alter Domus building AI systems for financial asset management. My background spans database internals, high-performance computing, and full-stack development.",
+  "I'm a software engineer and systems researcher at the University of Chicago. I'm currently at Amazon Web Services in Palo Alto as a Software Development Engineer Intern on the Redshift query optimizer team, working on the data-sharing query path, having wrapped an internship at Alter Domus building AI systems for financial asset management earlier this year. My background spans database internals, high-performance computing, and full-stack development.",
   "I design and implement large-scale systems - from parallel sorting algorithms in Rust to GPU-accelerated query processing in CUDA to production AI pipelines in Python. I've published in VLDB and CIDR, working with Professor Aaron Elmore at UChicago's ChiData Lab and Professor Anastasia Ailamaki at EPFL's DIAS Lab.",
 ];
 
@@ -29,7 +29,7 @@ export const EDUCATION = [
 ];
 
 export const CURRENT_WORK = [
-  "Incoming SDE intern at AWS Redshift (Palo Alto, fall 2026), working on query optimization",
+  "SDE intern at AWS Redshift (Palo Alto): re-architecting metadata loading on the data-sharing query path",
   "Research: adaptive sort configuration across disaggregated and cloud-native hardware",
   "Research: GPU-accelerated compression for analytical databases",
   "Evaluating policy compliance gaps in Rust LLM code generation benchmarks",
@@ -38,14 +38,17 @@ export const CURRENT_WORK = [
 
 export const EXPERIENCE = [
   {
-    title: "Software Development Engineer Intern (Incoming)",
+    title: "Software Development Engineer Intern",
     company: "AWS Redshift",
     dates: "Aug 2026 - Nov 2026",
     logo: "/logos/aws.png",
     description:
-      "Joining the Amazon Redshift team in Palo Alto as a Software Development Engineer Intern, working on query optimization for AWS's flagship cloud data warehouse.",
-    highlights: [],
-    skills: ["Query Optimization", "Distributed Systems", "Cloud Data Warehousing", "C++"],
+      "On the Redshift query optimizer team in Palo Alto, working on the data-sharing query path - the route a query takes when it reads another warehouse's data.",
+    highlights: [
+      "Cut end-to-end latency ~15% and p99 tail latency ~30% in benchmarks on contended data-sharing workloads by re-architecting the query path to fetch remote storage metadata just-in-time, after workload-management admission rather than before it",
+      "Eliminated ~10% of remote metadata downloads in benchmark workloads by proving the deferral safe - tracing planner dependencies across path generation, cardinality estimation, and result caching, then re-sourcing per-slice table statistics from lightweight catalog metadata",
+    ],
+    skills: ["Query Optimization", "Distributed Systems", "Cloud Data Warehousing", "Performance Engineering", "C++"],
   },
   {
     title: "Database Research Assistant",
