@@ -256,9 +256,9 @@ export const PUBLICATIONS = [
   },
   {
     title: "An Experimental Study of LLM-Based Query Rewriting",
-    authors: ["Charles Benello"],
+    authors: ["Hanwen Liu", "Charles Benello", "Magnus Mueller", "Ritu Pathak", "Mohammed Alkateb", "Jialin Ding"],
     venue: "Under review",
-    note: "Co-author",
+    note: "",
     link: "",
   },
   {
