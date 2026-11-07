@@ -62,6 +62,9 @@ export const EXPERIENCE = [
       "Co-authored a controlled study of LLM-based SQL query rewriters (under review): extended and ran the evaluation harness on PostgreSQL (TPC-DS, SQLStorm), showing that execution-based selection on a small sample beats LLM self-judgment for every model",
     ],
     skills: ["Query Optimization", "Distributed Systems", "Concurrency", "Performance Engineering", "C++", "LLM Evaluation"],
+    papers: [
+      { label: "An Experimental Study of LLM-Based Query Rewriting - Under review" },
+    ],
   },
   {
     title: "Database Research Assistant",
@@ -246,9 +249,16 @@ export const PUBLICATIONS = [
   },
   {
     title: "Getting the Most Out of External Sorting in Cloud and Disaggregated Environments",
-    authors: ["Charles Benello", "Riki Otaki", "Fuheng Zhao", "Aaron J. Elmore", "Goetz Graefe"],
+    authors: ["Charles Benello", "Riki Otaki", "Aaron J. Elmore", "Goetz Graefe"],
     venue: "Under review",
     note: "",
+    link: "",
+  },
+  {
+    title: "An Experimental Study of LLM-Based Query Rewriting",
+    authors: ["Charles Benello"],
+    venue: "Under review",
+    note: "Co-author",
     link: "",
   },
   {

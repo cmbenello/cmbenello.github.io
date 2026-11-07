@@ -117,7 +117,7 @@
         \resumeItem{Redesigned shared-table metadata linking in Redshift data sharing to run after workload-management admission instead of at parse time, capping concurrent linking at the WLM slot count rather than the query arrival rate; shipped as a 9-change C/C++ stack behind config flags}
         \resumeItem{Cut median planning time by over 10$\times$ in a 200-stream TPC-DS concurrency benchmark by removing the planner's dependency on linked metadata, using version-stamped row counts published by the producer with a safe-plan fallback when counts are stale}
         \resumeItem{Fixed correctness defects the new ordering exposed and validated on over 60,000 regression tests, a 185,000-query cross-cluster comparison with zero result differences, 228 new or extended integration tests, and a 155-test unit suite}
-        \resumeItem{Extended and ran the evaluation harness for a controlled study of LLM-based SQL query rewriters (paper under review), showing execution-based selection on a small sample beats LLM self-judgment for every model on PostgreSQL (TPC-DS, SQLStorm)}
+        \resumeItem{Extended and ran the evaluation harness for a controlled study of LLM-based SQL query rewriters (Publications [3]), showing execution-based selection on a small sample beats LLM self-judgment for every model on PostgreSQL (TPC-DS, SQLStorm)}
       \resumeItemListEnd
 
     \resumeSubheading
@@ -184,7 +184,8 @@
     \small{\item{
      {[1] R. Otaki*, \textbf{C. Benello*}, et al. ``CrocSort: Resource-Efficient, Skew-Resilient Parallel External Merge Sort.'' \textit{VLDB 2026.} (*Equal contribution)} \\
      {[2] \textbf{C. Benello}, R. Otaki, et al. ``Getting the Most Out of External Sorting in Cloud and Disaggregated Environments.'' (Under review).} \\
-     {[3] R. Otaki, J.H. Chang, \textbf{C. Benello}, A. Elmore, G. Graefe. ``Resource-Adaptive Query Execution.'' \textit{CIDR 2025.}}
+     {[3] \textbf{C. Benello} (co-author). ``An Experimental Study of LLM-Based Query Rewriting.'' (Under review).} \\
+     {[4] R. Otaki, J.H. Chang, \textbf{C. Benello}, A. Elmore, G. Graefe. ``Resource-Adaptive Query Execution.'' \textit{CIDR 2025.}}
     }}
  \end{itemize}\vspace{-9pt}
 
