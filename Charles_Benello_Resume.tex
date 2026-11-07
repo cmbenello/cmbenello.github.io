@@ -85,7 +85,7 @@
   \resumeSubHeadingListStart
     \resumeSubheading
       {The University of Chicago \textbf{$|$ GPA: 3.7/4.0}}{Chicago, IL}
-      {Master of Science in Financial Mathematics}{Expected Mar 2027}
+      {Master of Science in Financial Mathematics}{Expected Dec 2027}
       \resumeItemListStart
         \resumeItem{Coursework: C++ in Finance, Distributed Systems, Reinforcement Learning, Probability \& Stochastic Processes, Options Pricing, ML in Finance}
       \resumeItemListEnd
@@ -102,8 +102,7 @@
  \begin{itemize}[leftmargin=0.015in, label={}]
     \small{\item{
      \textbf{Languages}{: Python, C++, Rust, Go (Raft, gRPC), SQL, CUDA, TypeScript} \\
-     \textbf{Frameworks \& Tools}{: NumPy/Pandas, PyTorch, SciPy, scikit-learn, Polars, Arrow/Parquet, Git, Docker, CMake, Linux, PostgreSQL, DuckDB, SLURM} \\
-     \textbf{AI Tooling}{: Claude Code, Codex}
+     \textbf{Frameworks \& Tools}{: NumPy/Pandas, PyTorch, SciPy, scikit-learn, Polars, Arrow/Parquet, Git, Docker, CMake, Linux, PostgreSQL, DuckDB, SLURM}
     }}
  \end{itemize}\vspace{-9pt}
 
@@ -113,15 +112,20 @@
 
     \resumeSubheading
       {Software Development Engineer Intern}{Aug -- Nov 2026}
-      {Amazon Web Services, Redshift Query Optimizer (planner) team: data-lake query performance}{Palo Alto, CA}
+      {Amazon Web Services, Amazon Redshift (Data Sharing)}{Palo Alto, CA}
+      \resumeItemListStart
+        \resumeItem{Redesigned shared-table metadata linking in Redshift data sharing to run after workload-management admission instead of at parse time, capping concurrent linking at the WLM slot count rather than the query arrival rate; shipped as a 9-change C/C++ stack behind config flags}
+        \resumeItem{Cut median planning time by over 10$\times$ in a 200-stream TPC-DS concurrency benchmark by removing the planner's dependency on linked metadata, using version-stamped row counts published by the producer with a safe-plan fallback when counts are stale}
+        \resumeItem{Fixed correctness defects the new ordering exposed and validated on over 60,000 regression tests, a 185,000-query cross-cluster comparison with zero result differences, 228 new or extended integration tests, and a 155-test unit suite}
+        \resumeItem{Extended and ran the evaluation harness for a controlled study of LLM-based SQL query rewriters (paper under review), showing execution-based selection on a small sample beats LLM self-judgment for every model on PostgreSQL (TPC-DS, SQLStorm)}
+      \resumeItemListEnd
 
     \resumeSubheading
       {Database Research Assistant}{Apr 2023 -- Present}
       {ChiData Research Lab, University of Chicago}{Chicago, IL}
       \resumeItemListStart
         \resumeItem{Designed CrocSort (VLDB 2026): a skew-resilient parallel external merge sort in Rust that completes under tight memory budgets where PostgreSQL, DuckDB, and ClickHouse abort, benchmarked across skewed and uniform key distributions}
-        \resumeItem{Sped up random access 3$\times$ and cut memory 40\% by engineering Small String Optimization across storage structures, inlining short keys into nodes to eliminate heap allocations on the hot path}
-        \resumeItem{Authored a second paper (under review) on a lightweight model that predicts optimal sort configuration on cloud and disaggregated hardware, transferring calibration across machines to within 3--5\% of optimal}
+        \resumeItem{Sped up random access 3$\times$ and cut memory 40\% with Small String Optimization, inlining short keys into nodes to avoid heap allocations}
       \resumeItemListEnd
 
     \resumeSubheading
@@ -154,7 +158,7 @@
       {University of Chicago, Computer Science \& Mathematics}{Chicago, IL}
       \resumeItemListStart
         \resumeItem{Awarded the 2026 Wayne Booth Graduate Student Teaching Prize, UChicago's top graduate teaching award}
-        \resumeItem{TA'd 11 course-sections across computer science and mathematics: Head TA for Database Systems (3$\times$), Systems Programming I--II, Intro to CS I--II, Calculus I, and Intro to Proofs in Analysis (3$\times$)}
+        \resumeItem{TA'd 11 course-sections: Head TA for Database Systems (3$\times$), Systems Programming I--II, Intro to CS I--II, Calculus I, Proofs in Analysis (3$\times$)}
       \resumeItemListEnd
 
   \resumeSubHeadingListEnd
@@ -166,11 +170,6 @@
           {\textbf{GPU External Sort at Terabyte Scale} $|$ \emph{CUDA/C++} $|$ \small{\href{https://github.com/cmbenello/gpu-research}{github.com/cmbenello/gpu-research}}}{2026}
           \resumeItemListStart
             \resumeItem{Sorted 1.08TB (9B records) in $\sim$5 minutes on a single H100 by streaming NVMe data directly into GPU memory with GPUDirect Storage; up to 20.1$\times$ faster than DuckDB and 34.5$\times$ faster than Polars, which fail beyond $\sim$200GB, making it the only tested system that completes at terabyte scale}
-          \resumeItemListEnd
-      \resumeProjectHeading
-          {\textbf{Relational Database Engine} $|$ \emph{Rust} $|$ \small{\href{https://github.com/cmbenello/CrustyDB}{github.com/cmbenello/CrustyDB}}}{2023}
-          \resumeItemListStart
-            \resumeItem{Implemented a multi-threaded relational database from scratch: B+ tree indexing, a concurrent buffer pool with page-level locking, heap storage, and a SQL query-execution engine supporting projection, filters, joins, and aggregation}
           \resumeItemListEnd
       \resumeProjectHeading
           {\textbf{Transit Coverage Optimizer} $|$ \emph{Python} $|$ \small{\href{https://cmbenello.github.io/covtsp}{cmbenello.github.io/covtsp}}}{2026}
@@ -193,7 +192,7 @@
 \section{Additional}
  \begin{itemize}[leftmargin=0.015in, label={}]
     \small{\item{
-     \textbf{Citizenship}{: US, UK, and Italy} $|$ \textbf{Interests}{: Prediction markets, Rainbow Six Siege (peak top 0.1\% of $\sim$2M ranked players), weightlifting, running (3$\times$ Chicago Marathon, training for Shanghai), climbing}
+     \textbf{Citizenship}{: US, UK, and Italy} $|$ \textbf{Interests}{: Prediction markets, weightlifting, running (3$\times$ Chicago Marathon, Shanghai), climbing}
     }}
  \end{itemize}
 

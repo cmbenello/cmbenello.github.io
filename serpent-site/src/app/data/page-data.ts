@@ -1,5 +1,5 @@
 export const ABOUT_PARAGRAPHS = [
-  "I'm a software engineer and systems researcher at the University of Chicago. I'm currently at Amazon Web Services in Palo Alto as a Software Development Engineer Intern on the Redshift query optimizer team, working on the data-sharing query path, having wrapped an internship at Alter Domus building AI systems for financial asset management earlier this year. My background spans database internals, high-performance computing, and full-stack development.",
+  "I'm a software engineer and systems researcher at the University of Chicago. I recently finished a Software Development Engineer internship at Amazon Web Services in Palo Alto, working on Amazon Redshift's data-sharing query path, and I'll be joining Chicago Trading Company as a Software Engineering Intern in summer 2027. My background spans database internals, high-performance computing, and full-stack development.",
   "I design and implement large-scale systems - from parallel sorting algorithms in Rust to GPU-accelerated query processing in CUDA to production AI pipelines in Python. I've published in VLDB and CIDR, working with Professor Aaron Elmore at UChicago's ChiData Lab and Professor Anastasia Ailamaki at EPFL's DIAS Lab.",
 ];
 
@@ -8,7 +8,7 @@ export const EDUCATION = [
     school: "University of Chicago",
     degree: "Master's degree",
     field: "Financial Mathematics",
-    dates: "Jun 2025 - Mar 2027",
+    dates: "Jun 2025 - Dec 2027",
     notes: "",
   },
   {
@@ -29,7 +29,8 @@ export const EDUCATION = [
 ];
 
 export const CURRENT_WORK = [
-  "SDE intern at AWS Redshift (Palo Alto): re-architecting metadata loading on the data-sharing query path",
+  "Incoming Software Engineering Intern at Chicago Trading Company (summer 2027)",
+  "Research: a controlled study of LLM-based SQL query rewriting (under review)",
   "Research: adaptive sort configuration across disaggregated and cloud-native hardware",
   "Research: GPU-accelerated compression for analytical databases",
   "Evaluating policy compliance gaps in Rust LLM code generation benchmarks",
@@ -38,17 +39,29 @@ export const CURRENT_WORK = [
 
 export const EXPERIENCE = [
   {
+    title: "Software Engineering Intern (Incoming)",
+    company: "Chicago Trading Company",
+    dates: "Summer 2027",
+    logo: "/logos/ctc.png",
+    description: "Incoming software engineering intern in Chicago.",
+    highlights: [],
+    skills: [],
+  },
+  {
     title: "Software Development Engineer Intern",
     company: "AWS Redshift",
     dates: "Aug 2026 - Nov 2026",
     logo: "/logos/aws.png",
     description:
-      "On the Redshift query optimizer team in Palo Alto, working on the data-sharing query path - the route a query takes when it reads another warehouse's data.",
+      "Worked on Amazon Redshift data sharing in Palo Alto: the path a query takes when it reads tables shared from another cluster.",
     highlights: [
-      "Cut end-to-end latency ~15% and p99 tail latency ~30% in benchmarks on contended data-sharing workloads by re-architecting the query path to fetch remote storage metadata just-in-time, after workload-management admission rather than before it",
-      "Eliminated ~10% of remote metadata downloads in benchmark workloads by proving the deferral safe - tracing planner dependencies across path generation, cardinality estimation, and result caching, then re-sourcing per-slice table statistics from lightweight catalog metadata",
+      "Redesigned shared-table metadata linking to run after workload-management (WLM) admission instead of at parse time, so the WLM slot count caps concurrent linking rather than the query arrival rate; delivered as a 9-change C/C++ stack behind config flags",
+      "Cut median planning time by more than 10x in a 200-stream TPC-DS concurrency benchmark by removing the planner's dependency on linked metadata, using version-stamped row counts published by the producer with a safe-plan fallback when counts are stale",
+      "Designed a link-once follow-up so queries routed to concurrency-scaling clusters or retried after eviction are not linked twice, cutting median client latency by roughly a third to a half in benchmarks, and measured where it regresses so rollout can be scoped",
+      "Fixed correctness defects the new ordering exposed and validated on over 60,000 regression tests, a 185,000-query cross-cluster comparison with zero result differences, 228 new or extended integration tests, and a 155-test unit suite",
+      "Co-authored a controlled study of LLM-based SQL query rewriters (under review): extended and ran the evaluation harness on PostgreSQL (TPC-DS, SQLStorm), showing that execution-based selection on a small sample beats LLM self-judgment for every model",
     ],
-    skills: ["Query Optimization", "Distributed Systems", "Cloud Data Warehousing", "Performance Engineering", "C++"],
+    skills: ["Query Optimization", "Distributed Systems", "Concurrency", "Performance Engineering", "C++", "LLM Evaluation"],
   },
   {
     title: "Database Research Assistant",

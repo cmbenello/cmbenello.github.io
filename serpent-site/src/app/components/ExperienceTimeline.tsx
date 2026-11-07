@@ -19,7 +19,10 @@ export default function ExperienceTimeline({
 }: {
   entries: ExperienceEntry[];
 }) {
-  const [selectedIndex, setSelectedIndex] = useState(0);
+  // Open on the first entry with details, so an incoming role with no highlights yet isn't the default view.
+  const [selectedIndex, setSelectedIndex] = useState(() =>
+    Math.max(0, entries.findIndex((e) => e.highlights.length > 0 || (e.courses?.length ?? 0) > 0)),
+  );
   const selected = entries[selectedIndex];
   const containerRef = useRef<HTMLDivElement>(null);
   const buttonRefs = useRef<(HTMLButtonElement | null)[]>([]);
@@ -159,9 +162,11 @@ export default function ExperienceTimeline({
             )}
 
             <div className="mt-auto pt-6">
-              <p className="mb-2 text-xs uppercase tracking-[0.2em] opacity-50">
-                Skills
-              </p>
+              {selected.skills.length > 0 && (
+                <p className="mb-2 text-xs uppercase tracking-[0.2em] opacity-50">
+                  Skills
+                </p>
+              )}
               <div className="flex flex-wrap gap-2">
                 {selected.skills.map((skill) => (
                   <span
