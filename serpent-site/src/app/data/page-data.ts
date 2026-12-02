@@ -33,7 +33,7 @@ export const CURRENT_WORK = [
   "Research: a controlled study of LLM-based SQL query rewriting (under review)",
   "Research: adaptive sort configuration across disaggregated and cloud-native hardware",
   "Research: GPU-accelerated compression for analytical databases",
-  "Evaluating policy compliance gaps in Rust LLM code generation benchmarks",
+  "Research: a policy gap in Rust LLM code-generation benchmarks (under review)",
   "CovTSP: near-optimal transit coverage solver using real GTFS network data",
 ];
 
@@ -262,18 +262,18 @@ export const PUBLICATIONS = [
     link: "",
   },
   {
+    title: "Benchmarks Pass, Policies Fail: A Policy Gap in Rust Code Generation Evaluation",
+    authors: ["Matt Gaughan", "Charles Benello", "Kexin Pei"],
+    venue: "Under review",
+    note: "",
+    link: "",
+  },
+  {
     title: "Resource-Adaptive Query Execution with Paged Memory Management",
     authors: ["Riki Otaki", "Jun Hyuk Chang", "Charles Benello", "Aaron J. Elmore", "Goetz Graefe"],
     venue: "CIDR 2025",
     note: "",
     link: "https://vldb.org/cidrdb/papers/2025/p2-otaki.pdf",
-  },
-  {
-    title: "Benchmarks Pass, Policies Fail: A Policy Gap in Rust Code Generation Evaluation",
-    authors: ["Matt Gaughan", "Charles Benello", "Keixin Pei"],
-    venue: "In preparation",
-    note: "WIP",
-    link: "",
   },
 ];
 
