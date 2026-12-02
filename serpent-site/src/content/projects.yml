@@ -1,142 +1,176 @@
-# Projects Registry
-# Each entry overrides auto-imported GitHub data.
-# Repos not listed here are auto-imported as "uncategorized".
-# Fields: repo (required), category, tags, summary, image, gif, hidden
+# Projects registry — scripts/sync-github.mjs merges these overrides into the
+# data it pulls from GitHub (src/content/projects-data.json).
+#
+#   tier: featured  → large image card at the top (needs `image`), by `order`
+#   tier: selected  → compact text card under the featured grid, by `order`
+#   (no tier)       → collapsed "All repositories" list, newest first
+#   hidden: true    → never shown
+#
+# Display fields: title, kicker, summary, image, metric, stack, highlights, links
+# Private repos are skipped unless listed here; listed private repos are kept
+# out of the archive because their GitHub links 404 for visitors.
 
-# Machine Learning
-- repo: cmbenello/MiniMetro
-  category: machine-learning
-
-- repo: cmbenello/merge_tactics_RL
-  category: machine-learning
-
-# Personal
-- repo: cmbenello/leetcode-anki
-  category: personal
-  featured: true
-  summary: "Spaced repetition Chrome extension for LeetCode + NeetCode with GitHub-synced progress tracking."
-  image: /images/projects/leetcode-anki.png
-
-- repo: cmbenello/mcpm
-  category: personal
-  summary: "A package manager for MCP servers — discover, install, and manage MCP servers for Claude Code in one command."
-
-- repo: cmbenello/claudegen
-  category: personal
-  summary: "Auto-generate optimized CLAUDE.md files — scans your project and gives Claude Code the context it needs."
-
-- repo: cmbenello/oss-launch
-  category: personal
-  summary: "Get your open source project launch-ready — audit, checklist, social posts for HN/Reddit/Twitter, badge suggestions."
-
-- repo: cmbenello/covtsp
-  category: personal
-  featured: true
-  image: /images/projects/covtsp.gif
-
-- repo: cmbenello/Pongation
-  category: personal
-
-- repo: cmbenello/TSP-Metro
-  category: personal
-
-- repo: cmbenello/0h-h1-solver
-  category: personal
-
-# Research
-- repo: cmbenello/query_exec
-  category: research
-
-- repo: cmbenello/FosterBtree
-  hidden: true
-  category: research
-
-- repo: cmbenello/heap_testing
-  hidden: true
-  category: research
+# ── Featured ──────────────────────────────────────────────────────────────────
 
 - repo: cmbenello/es
-  category: research
-  featured: true
+  tier: featured
+  order: 1
+  title: CrocSort
+  kicker: Research · VLDB 2026
+  summary: "Parallel external merge sort in Rust that finishes under tight memory budgets where PostgreSQL, DuckDB, and ClickHouse abort, by jointly planning memory and per-phase thread counts."
+  metric: First-authored · VLDB 2026
   image: /images/projects/es.png
+  stack: [Rust, External sorting, Parallelism]
+  highlights:
+    - "Skew-resilient range partitioning that reuses the sparse indexes built during run generation"
+    - "Plans memory and run-generation / merge thread counts jointly instead of one global setting"
+    - "Follow-up paper (under review) predicts near-optimal configs on cloud and disaggregated storage"
+  links:
+    - { label: Paper code, url: "https://github.com/rotaki/ES" }
 
 - repo: cmbenello/gpu-research
-  category: research
-  featured: true
+  tier: featured
+  order: 2
+  title: GPU CrocSort
+  kicker: Research · CUDA
+  summary: "Single-GPU external sort that streams NVMe straight into GPU memory with GPUDirect Storage. Sorts 1.08 TB (9 billion records) in about 5 minutes on one H100, at sizes where DuckDB, Polars, and DataFusion run out of memory."
+  metric: 1.08 TB sorted in ~5 min on one H100
+  image: /images/projects/gpu-sort.png
+  stack: [CUDA, C++, GPUDirect Storage]
+  highlights:
+    - "Within ~1% of the NVMe bandwidth floor end to end (~3.3 GB/s)"
+    - "Up to 20.1x faster than DuckDB and 34.5x faster than Polars on sort-heavy workloads"
+    - "Every run verified correct by a sortedness scan and a multiset hash"
 
-# Classes
-- repo: cmbenello/finm-367
-  category: classes
+- repo: cmbenello/covtsp
+  tier: featured
+  order: 3
+  title: CovTSP
+  kicker: Optimization · Python
+  summary: "Covering-TSP solver for transit networks built on real GTFS timetables. On the London Tube Challenge (all 272 stations) it finds a 16h57m route, 48 minutes under the 17h45m world record, with LP-relaxation bounds to prove solution quality."
+  metric: 48 min under the Tube Challenge record
+  image: /images/projects/covtsp.gif
+  stack: [Python, Graph search, LP relaxation, GTFS]
+  highlights:
+    - "Time-expanded graph with 500K+ nodes, built from any city's GTFS feed"
+    - "Greedy pairing heuristic plus randomized search; a flow-based LP gives a provable lower bound"
+    - "44 tests covering GTFS parsing, graph construction, solver correctness, and LP bound validity"
 
-- repo: cmbenello/finm-325
-  category: classes
-
-- repo: cmbenello/finm-327
-  category: classes
-
-- repo: cmbenello/finm-3295
-  category: classes
-
-# Side Projects
-- repo: cmbenello/Advent-of-Code
-  category: side-projects
-
-- repo: cmbenello/Chess-v-Checkers
-  category: side-projects
-
-- repo: cmbenello/ci-testing
-  category: side-projects
-
-- repo: cmbenello/cmbenello
-  category: side-projects
-
-- repo: cmbenello/cmbenello.github.io
-  category: side-projects
-
-- repo: cmbenello/configs
-  category: side-projects
-
-- repo: cmbenello/epfl-scripts
-  category: side-projects
-
-- repo: cmbenello/Leetcode
-  category: side-projects
-
-- repo: cmbenello/MAAD
-  category: side-projects
-
-- repo: cmbenello/parallel-merge-sort
-  category: side-projects
-
-- repo: cmbenello/run
-  category: side-projects
-
-- repo: cmbenello/rust-benchmark-audit
-  category: side-projects
-
-- repo: cmbenello/TSPmetro-Draft
-  category: side-projects
-
-# Teaching
-- repo: cmbenello/141-discussion
-  category: teaching
-
-- repo: cmbenello/141-discussion-final
-  category: teaching
-
-# Work
 - repo: cmbenello/bofa_hqla
-  category: work
-  featured: true
+  tier: featured
+  order: 4
+  title: HQLA Risk Platform
+  kicker: Work · Bank of America
+  summary: "AI risk-optimization platform for Bank of America's HQLA portfolio: competing LLM agents debate macro stress scenarios, which drive a probability-weighted rebalancing optimizer and a news feedback loop."
+  metric: Multi-agent debate → portfolio rebalancing
   image: /images/projects/bofa_hqla.png
+  stack: [Python, LLM agents, FastAPI, Next.js]
+  highlights:
+    - "Multi-agent debate (MAD) generates and challenges macro stress scenarios"
+    - "Daily UST yield-curve ingestion from market, macro, and news data"
+    - "Next.js scenario explorer, Flask yield-curve dashboard, and React Native monitor"
+
+- repo: cmbenello/leetcode-anki
+  tier: featured
+  order: 5
+  title: LeetCode Anki
+  kicker: Tool · Chrome extension
+  summary: "Chrome extension that adds Anki-style spaced repetition (SM-2) to LeetCode and NeetCode, times each attempt, and auto-commits solutions, review logs, and a dashboard to GitHub."
+  metric: Spaced repetition for interview prep
+  image: /images/projects/leetcode-anki.png
+  stack: [JavaScript, Chrome extension]
+
+# ── Selected (text cards) ─────────────────────────────────────────────────────
 
 - repo: cmbenello/CrustyDB
-  category: research
-  featured: true
+  tier: selected
+  order: 1
+  kicker: Systems · Rust
+  summary: "Multi-threaded relational database engine with B+ tree indexes, a concurrent buffer pool, heap storage, and SQL execution."
+  stack: [Rust, Databases]
 
-# Featured projects appear in a highlighted row at the top
-# Add `featured: true` to any entry to pin it
+- repo: cmbenello/rust-benchmark-audit
+  tier: selected
+  order: 2
+  title: Benchmarks Pass, Policies Fail
+  kicker: Research · Under review
+  summary: "Rust code that passes SWE-bench-style tests can still break a project's own safety and style policies. Measures that gap in LLM code-generation benchmarks."
+  stack: [Rust, LLM evaluation]
 
-# To hide repos from auto-import, add:
-# - repo: cmbenello/some-repo
-#   hidden: true
+- repo: cmbenello/mcpm
+  tier: selected
+  order: 3
+  kicker: Dev tool · Rust
+  summary: "Package manager for MCP servers: discover, install, and manage MCP servers for Claude Code in one command."
+  stack: [Rust, CLI]
+
+- repo: cmbenello/claudegen
+  tier: selected
+  order: 4
+  kicker: Dev tool · Rust
+  summary: "Scans a codebase and generates an optimized CLAUDE.md, so Claude Code starts with the context it needs."
+  stack: [Rust, CLI]
+
+- repo: cmbenello/parallel-merge-sort
+  tier: selected
+  order: 5
+  title: Parallel merge sort
+  kicker: Systems · Rust
+  summary: "Multi-threaded merge sort in Rust: the starting point for the CrocSort work."
+  stack: [Rust, Concurrency]
+
+- repo: cmbenello/Pongation
+  tier: selected
+  order: 6
+  kicker: Simulation · Python
+  summary: "Finds the exit to a maze by bouncing a swarm of balls around it until one escapes."
+  stack: [Python]
+
+# ── Archive (listed for summaries; shown in the collapsed list) ───────────────
+
+- repo: cmbenello/oss-launch
+  summary: "Get an open-source project launch-ready: audit, checklist, launch posts, badges."
+
+- repo: cmbenello/merge_tactics_RL
+  summary: "Minimal 1v1 Merge Tactics arena with baseline bots, built as a self-play RL environment."
+- repo: cmbenello/0h-h1-solver
+  summary: "Solver for the 0h h1 binary logic puzzle."
+- repo: cmbenello/TSP-Metro
+  summary: "Early Tube Challenge route finder (precursor to CovTSP)."
+- repo: cmbenello/query_exec
+  summary: "Resource-adaptive query execution engine (CIDR 2025)."
+- repo: cmbenello/finm-325
+  summary: "Coursework for FINM 32500."
+- repo: cmbenello/finm-327
+  summary: "C++ coursework for FINM 32700."
+- repo: cmbenello/finm-367
+  summary: "Coursework for Risk and Portfolio Management (FINM 36700)."
+- repo: cmbenello/141-discussion
+  summary: "Midterm practice problems for my CMSC 141 discussion sections."
+- repo: cmbenello/141-discussion-final
+  summary: "Final-exam practice problems for my CMSC 141 discussion sections."
+- repo: cmbenello/Advent-of-Code
+  summary: "Advent of Code solutions."
+- repo: cmbenello/epfl-scripts
+  summary: "Helper scripts from my EPFL research internship."
+- repo: cmbenello/cmbenello.github.io
+  summary: "This site: Next.js, Three.js backgrounds, and a GitHub sync for this section."
+
+# ── Hidden ────────────────────────────────────────────────────────────────────
+
+- { repo: cmbenello/cmbenello, hidden: true }
+- { repo: cmbenello/FosterBtree, hidden: true }
+- { repo: cmbenello/heap_testing, hidden: true }
+- { repo: cmbenello/configs, hidden: true }
+- { repo: cmbenello/ci-testing, hidden: true }
+- { repo: cmbenello/MAAD, hidden: true }
+- { repo: cmbenello/Leetcode, hidden: true }
+- { repo: cmbenello/neetcode-submissions, hidden: true }
+- { repo: cmbenello/leetcode-tracker, hidden: true }
+- { repo: cmbenello/devhub, hidden: true }
+- { repo: cmbenello/run, hidden: true }
+- { repo: cmbenello/runpulse, hidden: true }
+- { repo: cmbenello/TSPmetro-Draft, hidden: true }
+- { repo: cmbenello/Chess-v-Checkers, hidden: true }
+- { repo: cmbenello/MiniMetro, hidden: true }
+- { repo: cmbenello/finm-3295, hidden: true }

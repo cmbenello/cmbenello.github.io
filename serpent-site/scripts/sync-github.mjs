@@ -249,6 +249,15 @@ const loadRegistry = async () => {
   }
 };
 
+// ── Display fields copied verbatim from the registry ─────────────────────────
+
+const DISPLAY_FIELDS = ["title", "kicker", "tier", "order", "metric", "stack", "highlights", "links"];
+
+const displayFields = (override) =>
+  Object.fromEntries(
+    DISPLAY_FIELDS.filter((key) => override[key] !== undefined).map((key) => [key, override[key]]),
+  );
+
 // ── Enrich a single repo ──────────────────────────────────────────────────────
 
 const enrichRepo = async (repoData, override) => {
@@ -269,8 +278,9 @@ const enrichRepo = async (repoData, override) => {
   const summary = override.summary || repoData.description || "";
 
   return {
-    name: override.title || repo,
+    name: repo,
     repo: repoId,
+    private: Boolean(repoData.private),
     url: repoData.html_url || `https://github.com/${repoId}`,
     category: override.category || "uncategorized",
     summary,
@@ -302,7 +312,7 @@ const enrichRepo = async (repoData, override) => {
       : [],
     commitActivity,
     readme: (readme || "").trim(),
-    ...(override.featured ? { featured: true } : {}),
+    ...displayFields(override),
   };
 };
 
@@ -317,9 +327,9 @@ const main = async () => {
 
   console.log(`Registry: ${registry.length} entries`);
 
-  console.log("Fetching all public repos...");
+  console.log("Fetching repos...");
   const allRepos = await fetchAllUserRepos();
-  console.log(`Found ${allRepos.length} public repos`);
+  console.log(`Found ${allRepos.length} repos`);
 
   // Also fetch repos from registry that belong to other users
   const externalRepos = registry
@@ -347,7 +357,10 @@ const main = async () => {
   const eligibleRepos = allRepoData.filter((r) => {
     const repoId = `${r.owner.login}/${r.name}`.toLowerCase();
     if (hiddenSet.has(repoId)) return false;
-    if (r.fork) return false;
+    // Forks only appear when listed (e.g. a lab repo you contributed to)
+    if (r.fork && !registryByRepo.has(repoId)) return false;
+    // Private repos 404 for visitors: only include them when listed explicitly
+    if (r.private && !registryByRepo.has(repoId)) return false;
     return true;
   });
 
@@ -370,6 +383,7 @@ const main = async () => {
     projects.push({
       name: repoName,
       repo: entry.repo,
+      private: false,
       url: `https://github.com/${entry.repo}`,
       category: entry.category || "uncategorized",
       summary: entry.summary || "",
@@ -388,7 +402,7 @@ const main = async () => {
       commitLog: [],
       commitActivity: [],
       readme: "",
-      ...(entry.featured ? { featured: true } : {}),
+      ...displayFields(entry),
     });
   }
 
@@ -414,10 +428,9 @@ const main = async () => {
   await fs.mkdir(path.dirname(OUTPUT_PATH), { recursive: true });
   await fs.writeFile(OUTPUT_PATH, JSON.stringify(output, null, 2));
 
-  const categorized = projects.filter((p) => p.category !== "uncategorized").length;
-  const uncategorized = projects.length - categorized;
+  const count = (tier) => projects.filter((p) => p.tier === tier).length;
   console.log(
-    `Wrote ${OUTPUT_PATH} (${projects.length} projects: ${categorized} categorized, ${uncategorized} uncategorized)`,
+    `Wrote ${OUTPUT_PATH} (${projects.length} projects: ${count("featured")} featured, ${count("selected")} selected)`,
   );
 };
 

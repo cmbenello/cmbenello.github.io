@@ -148,42 +148,6 @@ body {
   pointer-events: none;
 }
 
-/* Netflix billboard */
-@keyframes billboardIn {
-  from { opacity: 0; transform: scale(1.04); }
-  to { opacity: 1; transform: scale(1); }
-}
-@keyframes billboardTextIn {
-  from { opacity: 0; transform: translateY(16px); }
-  to { opacity: 1; transform: translateY(0); }
-}
-.billboard-active {
-  animation: billboardIn 800ms cubic-bezier(0.16, 1, 0.3, 1) both;
-}
-.billboard-text-in {
-  animation: billboardTextIn 600ms cubic-bezier(0.16, 1, 0.3, 1) both;
-  animation-delay: 200ms;
-}
-.billboard-tags-in {
-  animation: billboardTextIn 600ms cubic-bezier(0.16, 1, 0.3, 1) both;
-  animation-delay: 350ms;
-}
-
-@keyframes gridCardIn {
-  from {
-    opacity: 0;
-    transform: scale(0.97) translateY(8px);
-  }
-  to {
-    opacity: 1;
-    transform: scale(1) translateY(0);
-  }
-}
-
-.grid-card-enter {
-  animation: gridCardIn 400ms cubic-bezier(0.16, 1, 0.3, 1) both;
-}
-
 @layer components {
   .card {
     background: var(--panel-surface);
@@ -237,17 +201,6 @@ body {
   }
 }
 
-@keyframes pjRevealBillboard {
-  from {
-    opacity: 0;
-    transform: scale(0.985);
-  }
-  to {
-    opacity: 1;
-    transform: scale(1);
-  }
-}
-
 @keyframes pjRevealFade {
   from { opacity: 0; }
   to { opacity: 1; }
@@ -260,18 +213,9 @@ body {
   transform: translateY(10px);
 }
 
-[data-revealed="false"] .pj-reveal-billboard {
-  opacity: 0;
-  transform: scale(0.985);
-}
-
 /* Staged reveal — animations (re)start when the attribute flips to true */
 [data-revealed="true"] .pj-reveal-header {
   animation: pjRevealRise 1600ms ease-out both;
-}
-
-[data-revealed="true"] .pj-reveal-billboard {
-  animation: pjRevealBillboard 1900ms ease-out 350ms both;
 }
 
 [data-revealed="true"] .pj-reveal-card {
@@ -281,16 +225,52 @@ body {
 
 @media (prefers-reduced-motion: reduce) {
   [data-revealed="false"] .pj-reveal-header,
-  [data-revealed="false"] .pj-reveal-billboard,
   [data-revealed="false"] .pj-reveal-card {
     transform: none;
   }
 
   [data-revealed="true"] .pj-reveal-header,
-  [data-revealed="true"] .pj-reveal-billboard,
   [data-revealed="true"] .pj-reveal-card {
     animation: pjRevealFade 200ms ease-out both;
     /* beat the inline per-card stagger */
     animation-delay: 0ms !important;
+  }
+}
+
+/* ── Project cards ─────────────────────────────────────────────────────────── */
+
+.pj-card {
+  cursor: pointer;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.06), 0 4px 16px rgba(0, 0, 0, 0.08);
+  transition: border-color 200ms ease, box-shadow 200ms ease, transform 200ms ease;
+}
+
+.pj-card:hover {
+  border-color: var(--panel-border-strong) !important;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1), 0 12px 32px rgba(0, 0, 0, 0.16);
+  transform: translateY(-2px);
+}
+
+.pj-card:focus-visible {
+  outline: 2px solid var(--accent-color);
+  outline-offset: 3px;
+}
+
+.pj-card-img {
+  transition: transform 600ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.pj-card:hover .pj-card-img {
+  transform: scale(1.03);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pj-card,
+  .pj-card-img {
+    transition: none;
+  }
+  .pj-card:hover,
+  .pj-card:hover .pj-card-img {
+    transform: none;
   }
 }
