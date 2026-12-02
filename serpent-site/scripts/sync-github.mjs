@@ -251,7 +251,7 @@ const loadRegistry = async () => {
 
 // ── Display fields copied verbatim from the registry ─────────────────────────
 
-const DISPLAY_FIELDS = ["title", "kicker", "tier", "order", "metric", "stack", "highlights", "links"];
+const DISPLAY_FIELDS = ["title", "kicker", "tier", "order", "metric", "stack", "highlights", "links", "site"];
 
 const displayFields = (override) =>
   Object.fromEntries(

@@ -3020,7 +3020,7 @@
       "private": false,
       "url": "https://github.com/cmbenello/covtsp",
       "category": "uncategorized",
-      "summary": "Covering-TSP solver for transit networks built on real GTFS timetables. On the London Tube Challenge (all 272 stations) it finds a 16h57m route, 48 minutes under the 17h45m world record, with LP-relaxation bounds to prove solution quality.",
+      "summary": "Covering-TSP solver for transit networks built on real GTFS timetables. On the London Tube Challenge (all 272 stations) it finds a 16h45m route, an hour under the 17h45m world record, with LP-relaxation bounds to prove solution quality.",
       "description": "Covering TSP solver for transit coverage optimization. Formalizes the London Tube Challenge into a provably near-optimal solver for any GTFS city.",
       "image": "/images/projects/covtsp.gif",
       "homepage": "",
@@ -3099,7 +3099,7 @@
       "kicker": "Optimization · Python",
       "tier": "featured",
       "order": 3,
-      "metric": "48 min under the Tube Challenge record",
+      "metric": "60 min under the Tube Challenge record",
       "stack": [
         "Python",
         "Graph search",
@@ -3107,10 +3107,11 @@
         "GTFS"
       ],
       "highlights": [
-        "Time-expanded graph with 500K+ nodes, built from any city's GTFS feed",
+        "Solved London (16h45m), NYC (21h35m), and Berlin (7h53m) from their GTFS feeds",
         "Greedy pairing heuristic plus randomized search; a flow-based LP gives a provable lower bound",
-        "44 tests covering GTFS parsing, graph construction, solver correctness, and LP bound validity"
-      ]
+        "Time-expanded graphs with 160K+ nodes, built automatically for any city"
+      ],
+      "site": "https://cmbenello.github.io/covtsp/"
     },
     {
       "name": "CrustyDB",
@@ -3863,7 +3864,7 @@
       "private": false,
       "url": "https://github.com/cmbenello/leetcode-anki",
       "category": "uncategorized",
-      "summary": "Chrome extension that adds Anki-style spaced repetition (SM-2) to LeetCode and NeetCode, times each attempt, and auto-commits solutions, review logs, and a dashboard to GitHub.",
+      "summary": "Chrome extension I built for my own interview prep: SM-2 spaced repetition on LeetCode and NeetCode, a topic map of everything solved, a daily problem set, and auto-commits of solutions and review logs to GitHub.",
       "description": "Spaced repetition Chrome extension for LeetCode + NeetCode with GitHub-synced progress tracking",
       "image": "/images/projects/leetcode-anki.png",
       "homepage": "",
@@ -3942,7 +3943,7 @@
       "kicker": "Tool · Chrome extension",
       "tier": "featured",
       "order": 5,
-      "metric": "Spaced repetition for interview prep",
+      "metric": "189 problems mapped by topic",
       "stack": [
         "JavaScript",
         "Chrome extension"

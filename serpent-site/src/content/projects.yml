@@ -7,6 +7,7 @@
 #   hidden: true    → never shown
 #
 # Display fields: title, kicker, summary, image, metric, stack, highlights, links
+# site: a live page; cards and the archive link there instead of to GitHub
 # Private repos are skipped unless listed here; listed private repos are kept
 # out of the archive because their GitHub links 404 for visitors.
 
@@ -47,14 +48,15 @@
   order: 3
   title: CovTSP
   kicker: Optimization · Python
-  summary: "Covering-TSP solver for transit networks built on real GTFS timetables. On the London Tube Challenge (all 272 stations) it finds a 16h57m route, 48 minutes under the 17h45m world record, with LP-relaxation bounds to prove solution quality."
-  metric: 48 min under the Tube Challenge record
+  site: https://cmbenello.github.io/covtsp/
+  summary: "Covering-TSP solver for transit networks built on real GTFS timetables. On the London Tube Challenge (all 272 stations) it finds a 16h45m route, an hour under the 17h45m world record, with LP-relaxation bounds to prove solution quality."
+  metric: 60 min under the Tube Challenge record
   image: /images/projects/covtsp.gif
   stack: [Python, Graph search, LP relaxation, GTFS]
   highlights:
-    - "Time-expanded graph with 500K+ nodes, built from any city's GTFS feed"
+    - "Solved London (16h45m), NYC (21h35m), and Berlin (7h53m) from their GTFS feeds"
     - "Greedy pairing heuristic plus randomized search; a flow-based LP gives a provable lower bound"
-    - "44 tests covering GTFS parsing, graph construction, solver correctness, and LP bound validity"
+    - "Time-expanded graphs with 160K+ nodes, built automatically for any city"
 
 - repo: cmbenello/bofa_hqla
   tier: featured
@@ -75,8 +77,8 @@
   order: 5
   title: LeetCode Anki
   kicker: Tool · Chrome extension
-  summary: "Chrome extension that adds Anki-style spaced repetition (SM-2) to LeetCode and NeetCode, times each attempt, and auto-commits solutions, review logs, and a dashboard to GitHub."
-  metric: Spaced repetition for interview prep
+  summary: "Chrome extension I built for my own interview prep: SM-2 spaced repetition on LeetCode and NeetCode, a topic map of everything solved, a daily problem set, and auto-commits of solutions and review logs to GitHub."
+  metric: 189 problems mapped by topic
   image: /images/projects/leetcode-anki.png
   stack: [JavaScript, Chrome extension]
 

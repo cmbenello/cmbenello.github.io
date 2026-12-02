@@ -34,6 +34,7 @@ type Project = {
   stack?: string[];
   highlights?: string[];
   links?: ProjectLink[];
+  site?: string;
   summary?: string;
   description?: string;
   image?: string;
@@ -329,14 +330,48 @@ type OpenHandler = (project: Project, rect: DOMRect) => void;
 const openFrom = (onOpen: OpenHandler, project: Project) => (e: MouseEvent<HTMLElement>) =>
   onOpen(project, e.currentTarget.getBoundingClientRect());
 
+/** A card opens the details modal, or goes straight to the live page when the
+ *  project has one (`site` in projects.yml). */
+function CardShell({
+  project,
+  onOpen,
+  className,
+  children,
+}: {
+  project: Project;
+  onOpen: OpenHandler;
+  className: string;
+  children: ReactNode;
+}) {
+  if (project.site) {
+    return (
+      <a href={project.site} target="_blank" rel="noreferrer" className={className} style={PANEL_STYLE}>
+        {children}
+      </a>
+    );
+  }
+  return (
+    <button type="button" onClick={openFrom(onOpen, project)} className={className} style={PANEL_STYLE}>
+      {children}
+    </button>
+  );
+}
+
+function LiveBadge() {
+  return (
+    <span className="inline-flex shrink-0 items-center gap-1 text-[11px] uppercase tracking-[0.2em] opacity-60 transition-opacity group-hover:opacity-100">
+      Live site <ArrowIcon className="h-3 w-3" />
+    </span>
+  );
+}
+
 /** First featured project: wide, image beside the text on large screens. */
 function HeroCard({ project, onOpen }: { project: Project; onOpen: OpenHandler }) {
   return (
-    <button
-      type="button"
-      onClick={openFrom(onOpen, project)}
+    <CardShell
+      project={project}
+      onOpen={onOpen}
       className="pj-card group grid w-full overflow-hidden rounded-2xl text-left lg:grid-cols-12"
-      style={PANEL_STYLE}
     >
       {/* The text column sets the height on large screens, so fit the image
           inside it over a blurred copy instead of cropping it. */}
@@ -374,27 +409,29 @@ function HeroCard({ project, onOpen }: { project: Project; onOpen: OpenHandler }
             <Stack items={project.stack} />
           </div>
           <span className="inline-flex items-center gap-1 text-xs uppercase tracking-[0.2em] opacity-60 transition-opacity group-hover:opacity-100">
-            Details <ArrowIcon className="h-3.5 w-3.5" />
+            {project.site ? "Live site" : "Details"} <ArrowIcon className="h-3.5 w-3.5" />
           </span>
         </div>
       </div>
-    </button>
+    </CardShell>
   );
 }
 
 function FeatureCard({ project, onOpen }: { project: Project; onOpen: OpenHandler }) {
   return (
-    <button
-      type="button"
-      onClick={openFrom(onOpen, project)}
+    <CardShell
+      project={project}
+      onOpen={onOpen}
       className="pj-card group flex h-full w-full flex-col overflow-hidden rounded-2xl text-left"
-      style={PANEL_STYLE}
     >
       <div className="relative aspect-video overflow-hidden" style={{ borderBottom: "1px solid var(--panel-border)" }}>
         <ProjectImage project={project} className="pj-card-img" />
       </div>
       <div className="flex flex-1 flex-col gap-2 p-5">
-        <Kicker>{project.kicker}</Kicker>
+        <div className="flex items-start justify-between gap-3">
+          <Kicker>{project.kicker}</Kicker>
+          {project.site && <LiveBadge />}
+        </div>
         <h3 className="text-xl font-semibold tracking-tight">{titleOf(project)}</h3>
         <p className="line-clamp-3 text-sm leading-relaxed opacity-75">{summaryOf(project)}</p>
         <div className="mt-auto space-y-1.5 pt-3">
@@ -402,17 +439,16 @@ function FeatureCard({ project, onOpen }: { project: Project; onOpen: OpenHandle
           <Stack items={project.stack} />
         </div>
       </div>
-    </button>
+    </CardShell>
   );
 }
 
 function TextCard({ project, onOpen }: { project: Project; onOpen: OpenHandler }) {
   return (
-    <button
-      type="button"
-      onClick={openFrom(onOpen, project)}
+    <CardShell
+      project={project}
+      onOpen={onOpen}
       className="pj-card group flex h-full w-full flex-col gap-1.5 rounded-xl p-4 text-left"
-      style={PANEL_STYLE}
     >
       <div className="flex items-start justify-between gap-3">
         <Kicker>{project.kicker}</Kicker>
@@ -423,7 +459,7 @@ function TextCard({ project, onOpen }: { project: Project; onOpen: OpenHandler }
       <div className="mt-auto pt-2">
         <Stack items={project.stack} />
       </div>
-    </button>
+    </CardShell>
   );
 }
 
@@ -670,7 +706,7 @@ export default function ProjectsSection({ data }: ProjectsSectionProps) {
                   style={i < archive.length - 1 ? { borderBottom: "1px solid var(--panel-border)" } : undefined}
                 >
                   <a
-                    href={project.url}
+                    href={project.site || project.url}
                     target="_blank"
                     rel="noreferrer"
                     className="group grid grid-cols-[minmax(0,1fr)_auto] items-baseline gap-x-4 py-2.5 text-sm sm:grid-cols-[12rem_minmax(0,1fr)_7rem_3rem]"
@@ -724,7 +760,12 @@ export default function ProjectsSection({ data }: ProjectsSectionProps) {
                 <h3 className="text-2xl font-semibold tracking-tight">{titleOf(activeProject)}</h3>
               </div>
               <div className="flex flex-wrap items-center gap-2">
-                {[{ label: "GitHub", url: activeProject.url }, ...(activeProject.links ?? [])].map((link) => (
+                {[
+                  activeProject.site
+                    ? { label: "Live site", url: activeProject.site }
+                    : { label: "GitHub", url: activeProject.url },
+                  ...(activeProject.links ?? []),
+                ].map((link) => (
                   <a
                     key={link.url}
                     href={link.url}
