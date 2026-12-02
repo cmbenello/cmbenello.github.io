@@ -40,6 +40,18 @@ export default function AboutSection() {
             </svg>
             LinkedIn
           </a>
+          <a
+            href="https://scholar.google.com/citations?user=c3svP-4AAAAJ"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-2 rounded-lg border px-4 py-2 text-sm opacity-70 transition-opacity duration-150 hover:opacity-100"
+            style={{ borderColor: "var(--panel-border)" }}
+          >
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M5.242 13.769L0 9.5 12 0l12 9.5-5.242 4.269C17.548 11.249 14.978 9.5 12 9.5c-2.977 0-5.548 1.748-6.758 4.269zM12 10a7 7 0 1 0 0 14 7 7 0 0 0 0-14z"/>
+            </svg>
+            Google Scholar
+          </a>
         </div>
       </div>
 
