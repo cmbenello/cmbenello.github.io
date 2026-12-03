@@ -3,14 +3,19 @@ export const ABOUT_PARAGRAPHS = [
   "I build data systems, from parallel external sorting in Rust to GPU query processing in CUDA. I've published at VLDB and CIDR with Prof. Aaron Elmore (ChiData Lab, UChicago), and I researched GPU compression with Prof. Anastasia Ailamaki (DIAS Lab, EPFL).",
 ];
 
-// Previous, longer About text:
+// Before the Dec 3 2026 rewrite for scanning (fsdatalab "readable text" rules):
+// "I'm a software engineer and systems researcher at the University of Chicago. I just finished a Software Development Engineer internship at AWS on Amazon Redshift's data-sharing query path, and I'll join Chicago Trading Company as a Software Engineering Intern in summer 2027."
+// "I build large-scale systems, from parallel external sorting in Rust to GPU query processing in CUDA, and I've published in VLDB and CIDR with Prof. Aaron Elmore (UChicago ChiData Lab) and Prof. Anastasia Ailamaki (EPFL DIAS Lab)."
+//   (note: that second line wrongly implied a paper with Ailamaki)
+
+// Original, longer About text:
 // "I'm a software engineer and systems researcher at the University of Chicago. I recently finished a Software Development Engineer internship at Amazon Web Services in Palo Alto, working on Amazon Redshift's data-sharing query path, and I'll be joining Chicago Trading Company as a Software Engineering Intern in summer 2027. My background spans database internals, high-performance computing, and full-stack development."
 // "I design and implement large-scale systems - from parallel sorting algorithms in Rust to GPU-accelerated query processing in CUDA to production AI pipelines in Python. I've published in VLDB and CIDR, working with Professor Aaron Elmore at UChicago's ChiData Lab and Professor Anastasia Ailamaki at EPFL's DIAS Lab."
 
 export const EDUCATION = [
   {
     school: "University of Chicago",
-    degree: "MS",
+    degree: "MS", // was "Master's degree"
     field: "Financial Mathematics",
     dates: "Jun 2025 - Dec 2027",
     notes: "",
@@ -28,7 +33,7 @@ export const EDUCATION = [
     degree: "",
     field: "",
     dates: "2015 - 2021",
-    notes: "Mathematics A*, Further Mathematics A*, Computer Science D1",
+    notes: "Mathematics A*, Further Mathematics A*, Computer Science D1", // was "Mathematics: A*; Further Mathematics: A*; Computer Science: D1"
   },
 ];
 
@@ -39,7 +44,13 @@ export const HIGHLIGHTS = [
   "Submitted three papers now under review: sorting, query rewriting, code generation",
 ];
 
-// Previous "Current Work" list:
+// Before the Dec 3 2026 rewrite for scanning (fsdatalab "readable text" rules):
+// "Incoming SWE Intern, Chicago Trading Company (summer 2027)",
+// "First-author paper at VLDB 2026 (CrocSort)",
+// "2026 Wayne Booth Prize, UChicago's top graduate teaching award",
+// "Three papers under review: sorting, LLM query rewriting, Rust code-gen benchmarks",
+
+// Original "Current Work" list:
 // "Incoming Software Engineering Intern at Chicago Trading Company (summer 2027)",
 // "Research: a controlled study of LLM-based SQL query rewriting (under review)",
 // "Research: adaptive sort configuration across disaggregated and cloud-native hardware",
@@ -50,6 +61,8 @@ export const HIGHLIGHTS = [
 // Short versions: one line of context, then 2-3 specifics. The full-length
 // text for every entry is kept in the commented archive at the bottom of this
 // file (EXPERIENCE_FULL) — copy details back from there when needed.
+// The first short version (dates, descriptions, bullets before the Dec 3 2026
+// rewrite for scanning) is kept in EXPERIENCE_SHORT_V1, also at the bottom.
 export const EXPERIENCE = [
   {
     title: "Software Engineering Intern (Incoming)",
@@ -85,7 +98,7 @@ export const EXPERIENCE = [
     description:
       "Published two papers (VLDB, CIDR) on external sorting and query execution with Prof. Aaron Elmore, with a third under review.",
     highlights: [
-      "Co-developed CrocSort (VLDB 2026, first author), which finishes under memory budgets where PostgreSQL, DuckDB, and ClickHouse abort",
+      "First author of CrocSort (VLDB 2026), which finishes under memory budgets where PostgreSQL, DuckDB, and ClickHouse abort",
       "Predicted sort configurations within ~3% of optimal on cloud and disaggregated hardware",
       "Implemented small-string optimization for 3x faster random access and 40% less memory",
     ],
@@ -200,7 +213,15 @@ export const EXPERIENCE = [
 export const RESEARCH_SUMMARY =
   "I research database internals, external sorting, and GPU data processing with Prof. Aaron Elmore (ChiData Lab, UChicago). At EPFL, I researched GPU compression with Prof. Anastasia Ailamaki (DIAS Lab).";
 
-// Previous Research Focus / Highlights lists (shown in full before Dec 2026):
+// Before the Dec 3 2026 rewrite for scanning (fsdatalab "readable text" rules):
+// RESEARCH_SUMMARY = "Database internals, external sorting, and GPU data processing."
+// rendered as: "<summary> Advised by Prof. Aaron Elmore (ChiData Lab, UChicago) and Prof. Anastasia Ailamaki (DIAS Lab, EPFL)."
+// export const ADVISORS = [
+//   { name: "Prof. Aaron Elmore", lab: "ChiData Lab, UChicago" },
+//   { name: "Prof. Anastasia Ailamaki", lab: "DIAS Lab, EPFL" },
+// ];
+
+// Original Research Focus / Highlights lists (shown in full before Dec 2026):
 // Focus: "Large-scale data processing", "Database internals", "High-performance systems", "GPU-accelerated compression"
 // Highlights:
 // "Predictive modelling for CrocSort configuration on disaggregated and cloud-native hardware - finding diminishing returns in thread counts and near-optimal config selection without brute-force sweeps",
@@ -249,6 +270,45 @@ export const PUBLICATIONS = [
 
 export const formatMetaLine = (parts: Array<string | undefined>) =>
   parts.filter((part) => part && part.trim().length > 0).join(" / ");
+
+// ── EXPERIENCE_SHORT_V1 (archive, not rendered) ────────────────────────────
+// Before the Dec 3 2026 rewrite for scanning (fsdatalab "readable text" rules). Fields not listed (title, company, logo, skills,
+// papers, courses, link) were unchanged.
+//
+// CTC:          dates "Summer 2027"
+//   description "Incoming software engineering intern in Chicago."
+// AWS Redshift: dates "Aug 2026 - Nov 2026"
+//   description "Made Redshift data sharing hold up under concurrency by moving shared-table metadata linking to after workload-management admission."
+//   - "Over 10x lower median planning time in a 200-stream TPC-DS benchmark"
+//   - "Shipped as a 9-change C/C++ stack behind config flags, with zero result differences across a 185,000-query cross-cluster comparison"
+//   - "Link-once follow-up cut median client latency by roughly a third to a half"
+// ChiData:      dates "Apr 2023 - Present"
+//   description "External sorting and query execution research with Prof. Aaron Elmore: two published papers (VLDB, CIDR) and one under review."
+//   - "First author of CrocSort (VLDB 2026): finishes under memory budgets where PostgreSQL, DuckDB, and ClickHouse abort"
+//   - "Predicting near-optimal sort configurations on cloud and disaggregated hardware, within ~3% of optimal"
+//   - "Small String Optimization: 3x faster random access and 40% less memory"
+// Alter Domus:  dates "Mar - Aug 2026"
+//   - "Extraction accuracy on 100+ page financial filings from ~50% to 92-97%"
+//   - "5x lower inference cost through context optimization and pipeline restructuring"
+//   - "LLM-as-a-judge benchmarks for faithfulness, numerical accuracy, and completeness"
+// PayPal:       dates "Mar - Jun 2026"
+//   - "AUC 0.974 / F1 0.822 on downstream fraud detection at a 0.12% fraud rate"
+//   - "87 ablations on a SLURM cluster; per-field masking alone added +1.9% AUC and +16.8% F1"
+//   - "Cold start: AUC 0.65 from just 50 labeled users, where the XGBoost baseline was at chance"
+// Bank of America: dates "Sept - Dec 2025"
+//   - "Multi-agent LLM debate that generates and stress-tests macro scenarios into portfolio reallocations"
+//   - "Daily US Treasury yield-curve pipeline from market, macro, and news data"
+//   - "FastAPI service with Next.js, Flask, and React Native front ends"
+// EPFL:         dates "Jun - Sep 2025"
+//   description "GPU-accelerated compression for analytical databases at EPFL's DIAS Lab with Prof. Anastasia Ailamaki."
+//   - "Macroblock-based GPU decompression made out-of-memory queries 1.5-3x faster"
+//   - "Cost models across I/O, decompression, and compute that started a new research direction"
+// Teaching Assistant: dates "Sep 2022 - March 2026"
+//   description "Won the 2026 Wayne Booth Prize, UChicago's top graduate teaching award, after TAing 11 CS and math course-sections."
+// Lead RA:      dates "2022 -2024"
+// TSM:          dates "Jul - Sep 2023"
+//   description "Business strategy internship at a leading esports organization."
+//   - "Sole subject-matter expert on a new-title entry strategy, presented to executives"
 
 // ── Full-length experience text (archive, not rendered) ─────────────────────
 // The complete descriptions and bullets as they were before the Dec 2026
