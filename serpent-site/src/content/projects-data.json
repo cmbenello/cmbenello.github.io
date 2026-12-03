@@ -1,8 +1,8 @@
 {
-  "generatedAt": "2026-12-02T20:42:44.401Z",
+  "generatedAt": "2026-12-03T09:04:00.373Z",
   "user": "cmbenello",
   "contributions": {
-    "totalContributions": 2107,
+    "totalContributions": 2197,
     "months": [
       {
         "name": "Dec",
@@ -67,13 +67,8 @@
     ],
     "weeks": [
       {
-        "firstDay": "2025-12-02",
+        "firstDay": "2025-12-03",
         "contributionDays": [
-          {
-            "date": "2025-12-02",
-            "contributionCount": 1,
-            "color": "#9be9a8"
-          },
           {
             "date": "2025-12-03",
             "contributionCount": 2,
@@ -271,7 +266,7 @@
           },
           {
             "date": "2026-01-06",
-            "contributionCount": 2,
+            "contributionCount": 3,
             "color": "#9be9a8"
           },
           {
@@ -361,8 +356,8 @@
           },
           {
             "date": "2026-01-22",
-            "contributionCount": 0,
-            "color": "#ebedf0"
+            "contributionCount": 1,
+            "color": "#9be9a8"
           },
           {
             "date": "2026-01-23",
@@ -756,23 +751,23 @@
           },
           {
             "date": "2026-04-01",
-            "contributionCount": 0,
-            "color": "#ebedf0"
+            "contributionCount": 5,
+            "color": "#9be9a8"
           },
           {
             "date": "2026-04-02",
-            "contributionCount": 1,
+            "contributionCount": 2,
             "color": "#9be9a8"
           },
           {
             "date": "2026-04-03",
-            "contributionCount": 0,
-            "color": "#ebedf0"
+            "contributionCount": 1,
+            "color": "#9be9a8"
           },
           {
             "date": "2026-04-04",
-            "contributionCount": 0,
-            "color": "#ebedf0"
+            "contributionCount": 3,
+            "color": "#9be9a8"
           }
         ]
       },
@@ -781,7 +776,7 @@
         "contributionDays": [
           {
             "date": "2026-04-05",
-            "contributionCount": 1,
+            "contributionCount": 2,
             "color": "#9be9a8"
           },
           {
@@ -791,8 +786,8 @@
           },
           {
             "date": "2026-04-07",
-            "contributionCount": 0,
-            "color": "#ebedf0"
+            "contributionCount": 1,
+            "color": "#9be9a8"
           },
           {
             "date": "2026-04-08",
@@ -806,7 +801,7 @@
           },
           {
             "date": "2026-04-10",
-            "contributionCount": 6,
+            "contributionCount": 7,
             "color": "#9be9a8"
           },
           {
@@ -831,17 +826,17 @@
           },
           {
             "date": "2026-04-14",
-            "contributionCount": 16,
+            "contributionCount": 18,
             "color": "#9be9a8"
           },
           {
             "date": "2026-04-15",
-            "contributionCount": 32,
+            "contributionCount": 33,
             "color": "#40c463"
           },
           {
             "date": "2026-04-16",
-            "contributionCount": 8,
+            "contributionCount": 9,
             "color": "#9be9a8"
           },
           {
@@ -871,22 +866,22 @@
           },
           {
             "date": "2026-04-21",
-            "contributionCount": 3,
+            "contributionCount": 5,
             "color": "#9be9a8"
           },
           {
             "date": "2026-04-22",
-            "contributionCount": 3,
+            "contributionCount": 5,
             "color": "#9be9a8"
           },
           {
             "date": "2026-04-23",
-            "contributionCount": 7,
+            "contributionCount": 17,
             "color": "#9be9a8"
           },
           {
             "date": "2026-04-24",
-            "contributionCount": 4,
+            "contributionCount": 6,
             "color": "#9be9a8"
           },
           {
@@ -906,7 +901,7 @@
           },
           {
             "date": "2026-04-27",
-            "contributionCount": 4,
+            "contributionCount": 6,
             "color": "#9be9a8"
           },
           {
@@ -916,12 +911,12 @@
           },
           {
             "date": "2026-04-29",
-            "contributionCount": 5,
+            "contributionCount": 8,
             "color": "#9be9a8"
           },
           {
             "date": "2026-04-30",
-            "contributionCount": 3,
+            "contributionCount": 5,
             "color": "#9be9a8"
           },
           {
@@ -941,7 +936,7 @@
         "contributionDays": [
           {
             "date": "2026-05-03",
-            "contributionCount": 4,
+            "contributionCount": 7,
             "color": "#9be9a8"
           },
           {
@@ -951,7 +946,7 @@
           },
           {
             "date": "2026-05-05",
-            "contributionCount": 4,
+            "contributionCount": 6,
             "color": "#9be9a8"
           },
           {
@@ -996,7 +991,7 @@
           },
           {
             "date": "2026-05-13",
-            "contributionCount": 46,
+            "contributionCount": 47,
             "color": "#40c463"
           },
           {
@@ -1071,7 +1066,7 @@
           },
           {
             "date": "2026-05-26",
-            "contributionCount": 6,
+            "contributionCount": 7,
             "color": "#9be9a8"
           },
           {
@@ -2031,17 +2026,17 @@
           },
           {
             "date": "2026-11-10",
-            "contributionCount": 64,
+            "contributionCount": 75,
             "color": "#30a14e"
           },
           {
             "date": "2026-11-11",
-            "contributionCount": 32,
-            "color": "#40c463"
+            "contributionCount": 55,
+            "color": "#30a14e"
           },
           {
             "date": "2026-11-12",
-            "contributionCount": 22,
+            "contributionCount": 24,
             "color": "#9be9a8"
           },
           {
@@ -2158,6 +2153,11 @@
             "date": "2026-12-02",
             "contributionCount": 0,
             "color": "#ebedf0"
+          },
+          {
+            "date": "2026-12-03",
+            "contributionCount": 6,
+            "color": "#9be9a8"
           }
         ]
       }
@@ -2270,7 +2270,7 @@
       "private": false,
       "url": "https://github.com/cmbenello/141-discussion",
       "category": "uncategorized",
-      "summary": "Midterm practice problems for my CMSC 141 discussion sections.",
+      "summary": "CMSC 141 midterm practice problems for my discussion sections.",
       "description": "Practice problems for the 141 midterm",
       "image": "https://opengraph.githubassets.com/1/cmbenello/141-discussion",
       "homepage": "",
@@ -2405,7 +2405,7 @@
       "private": false,
       "url": "https://github.com/cmbenello/141-discussion-final",
       "category": "uncategorized",
-      "summary": "Final-exam practice problems for my CMSC 141 discussion sections.",
+      "summary": "CMSC 141 final-exam practice problems for my discussion sections.",
       "description": "",
       "image": "https://opengraph.githubassets.com/1/cmbenello/141-discussion-final",
       "homepage": "",
@@ -2765,7 +2765,7 @@
       "kicker": "Work · Bank of America",
       "tier": "featured",
       "order": 4,
-      "metric": "Multi-agent debate → portfolio rebalancing",
+      "metric": "Multi-agent debate drives rebalancing",
       "stack": [
         "Python",
         "LLM agents",
@@ -2773,9 +2773,9 @@
         "Next.js"
       ],
       "highlights": [
-        "Multi-agent debate (MAD) generates and challenges macro stress scenarios",
-        "Daily UST yield-curve ingestion from market, macro, and news data",
-        "Next.js scenario explorer, Flask yield-curve dashboard, and React Native monitor"
+        "Generates and challenges macro stress scenarios with multi-agent debate",
+        "Ingests daily US Treasury yield curves from market, macro, and news data",
+        "Ships a Next.js scenario explorer, a Flask yield-curve dashboard, and a React Native monitor"
       ]
     },
     {
@@ -2784,7 +2784,7 @@
       "private": false,
       "url": "https://github.com/cmbenello/claudegen",
       "category": "uncategorized",
-      "summary": "Scans a codebase and generates an optimized CLAUDE.md, so Claude Code starts with the context it needs.",
+      "summary": "CLAUDE.md generator that scans a codebase, so Claude Code starts with the context it needs.",
       "description": "Auto-generate optimized CLAUDE.md files for your projects",
       "image": "https://opengraph.githubassets.com/1/cmbenello/claudegen",
       "homepage": "",
@@ -2897,10 +2897,52 @@
       "issues": 0,
       "updatedAt": "2026-11-07",
       "createdAt": "2023-12-26",
-      "pushedAt": "2026-11-07",
+      "pushedAt": "2026-12-03",
       "defaultBranch": "main",
       "license": "",
       "commitLog": [
+        {
+          "sha": "5a2d652",
+          "message": "Homepage: bigger type, Highlights with teaching prize; shorter Research; readability wash + text halo",
+          "url": "https://github.com/cmbenello/cmbenello.github.io/commit/5a2d652583deb278ead5db4c972ea8b83ba68eec",
+          "date": "2026-12-03",
+          "author": "Charles Benello"
+        },
+        {
+          "sha": "dd1bbda",
+          "message": "Projects: current LeetCode Anki screenshot, CovTSP links to its site",
+          "url": "https://github.com/cmbenello/cmbenello.github.io/commit/dd1bbdab10dc586b09e64679066ac250597cf42d",
+          "date": "2026-12-02",
+          "author": "Charles Benello"
+        },
+        {
+          "sha": "ff25fb7",
+          "message": "About: add Google Scholar link",
+          "url": "https://github.com/cmbenello/cmbenello.github.io/commit/ff25fb7c244f323870ba2c05f745497ae809f42e",
+          "date": "2026-12-02",
+          "author": "Charles Benello"
+        },
+        {
+          "sha": "098d701",
+          "message": "Experience: shorter entries, full text kept as comments",
+          "url": "https://github.com/cmbenello/cmbenello.github.io/commit/098d7011b2fbb110065ef6565f6859b64dec2083",
+          "date": "2026-12-02",
+          "author": "Charles Benello"
+        },
+        {
+          "sha": "c1090b1",
+          "message": "Projects: curated redesign with image cards first",
+          "url": "https://github.com/cmbenello/cmbenello.github.io/commit/c1090b1f21566fb7444ee9e0a99b656663009d21",
+          "date": "2026-12-02",
+          "author": "Charles Benello"
+        },
+        {
+          "sha": "a2458da",
+          "message": "Mark Rust code-gen benchmark paper as under review",
+          "url": "https://github.com/cmbenello/cmbenello.github.io/commit/a2458da5d4be93f9ead1594652a545c42b9ee472",
+          "date": "2026-12-02",
+          "author": "Charles Benello"
+        },
         {
           "sha": "b03a42d",
           "message": "Full author list for LLM query-rewriting paper",
@@ -2913,48 +2955,6 @@
           "message": "Add LLM query-rewriting paper to publications; drop Fuheng from external-sorting paper",
           "url": "https://github.com/cmbenello/cmbenello.github.io/commit/f4998f81b2313de6fa5ea499f5284ed86673eda8",
           "date": "2026-11-07",
-          "author": "Charles Benello"
-        },
-        {
-          "sha": "acd917b",
-          "message": "Resume and site: AWS internship results, incoming CTC, Dec 2027 graduation",
-          "url": "https://github.com/cmbenello/cmbenello.github.io/commit/acd917b230545654b01ae47a411af323a3db78be",
-          "date": "2026-11-07",
-          "author": "Charles Benello"
-        },
-        {
-          "sha": "5231ddd",
-          "message": "Site: AWS Redshift entry now current work with project details",
-          "url": "https://github.com/cmbenello/cmbenello.github.io/commit/5231ddde34b4776e9d9578c67222be3292074c8d",
-          "date": "2026-09-16",
-          "author": "Charles Benello"
-        },
-        {
-          "sha": "86a328a",
-          "message": "Alter Domus bullets: real metrics (5x cost, thousands-doc eval set)",
-          "url": "https://github.com/cmbenello/cmbenello.github.io/commit/86a328af972e9b02e37771fde96596e8670829d2",
-          "date": "2026-08-11",
-          "author": "Charles Benello"
-        },
-        {
-          "sha": "b572148",
-          "message": "Drop BofA entry; Alter Domus to 3 bullets",
-          "url": "https://github.com/cmbenello/cmbenello.github.io/commit/b5721484af39b17ed23bdb5ab9e1ebf15ab9f117",
-          "date": "2026-08-11",
-          "author": "Charles Benello"
-        },
-        {
-          "sha": "0edc58f",
-          "message": "Expand Alter Domus bullets; drop BofA on Google variant",
-          "url": "https://github.com/cmbenello/cmbenello.github.io/commit/0edc58fdd351ad41a08134990b6a4b64b1cc08da",
-          "date": "2026-08-11",
-          "author": "Charles Benello"
-        },
-        {
-          "sha": "59d7168",
-          "message": "Resume: PayPal above EPFL",
-          "url": "https://github.com/cmbenello/cmbenello.github.io/commit/59d7168f85dff47362d2c5df6d61830aa59c7f7d",
-          "date": "2026-08-11",
           "author": "Charles Benello"
         }
       ],
@@ -3010,7 +3010,7 @@
         0,
         0,
         0,
-        0
+        6
       ],
       "readme": ""
     },
@@ -3093,13 +3093,66 @@
           "author": "Charles Benello"
         }
       ],
-      "commitActivity": [],
+      "commitActivity": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        12,
+        9,
+        2,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
       "readme": "# Open Transit Optimizer\n\nA research-grade Covering TSP solver for transit coverage optimization. Finds near-optimal routes through any city's transit network using real GTFS timetable data, with LP relaxation bounds proving solution quality.\n\nBuilt from the London Tube Challenge — visiting all 272 Underground stations as fast as possible. The current Guinness World Record is 17h45m. **Our automated solver achieves 16h57m — 48 minutes faster than the world record.**\n\n### Results: Solver Improvement Over Time\n\n| # | Time | Start Station | Start Time | Method | vs Record |\n|---|---|---|---|---|---|\n| 1 | 19h42m | Battersea Power Station | 05:00 | Deterministic pairings | +117 min |\n| 3 | 18h43m | Arsenal | 05:35 | Deterministic pairings | +58 min |\n| 6 | 18h03m | Chesham | 05:00 | Deterministic pairings | +18 min |\n| 7 | 17h30m | Upminster | 06:14 | Deterministic pairings | **-15 min** |\n| 8 | 17h12m | Upminster | 06:15 | Randomized (eps=0.05) | **-33 min** |\n| 15 | 17h01m | Upminster | 05:57 | Randomized (eps=0.05) | **-44 min** |\n| 16 | 16h58m | Upminster | 05:59 | Randomized (eps=0.05) | **-47 min** |\n| **17** | **16h57m** | **Upminster** | **06:02** | **Randomized (eps=0.05)** | **-48 min** |\n\nThe solver uses running-mode transfers (18 km/h base) between stations, matching the real-world Tube Challenge where participants run between connections.\n\n## Architecture\n\n```\n┌─────────────┐     ┌──────────────┐     ┌─────────────────┐\n│  GTFS Feed  │────▸│  Parser +    │────▸│  Time-Expanded  │\n│  (any city) │     │  Calendar    │     │  Graph (500K+)  │\n└─────────────┘     └──────────────┘     └────────┬────────┘\n                                                   │\n                    ┌──────────────┐     ┌─────────▾────────┐\n                    │  LP Relaxation│◂───│  Greedy Solver   │\n                    │  Lower Bound │     │  + Local Search  │\n                    └──────┬───────┘     └─────────┬────────┘\n                           │                       │\n                           ▾                       ▾\n                    ┌──────────────────────────────────┐\n                    │  Optimality Gap = (H - LP) / LP  │\n                    └──────────────────────────────────┘\n```\n\n## Quickstart\n\n```bash\npip install -r requirements.txt\n\n# Run on toy network (included)\npython cli.py solve --config configs/toy.yaml --date 2024-03-15\n\n# Download real GTFS data for London\npython cli.py download --config configs/london.yaml\n\n# Solve on real London data\npython cli.py solve --config configs/london.yaml --date 2024-03-15 --output results/london.json\n\n# View config info\npython cli.py info --config configs/london.yaml\n\n# Validate GTFS data\npython cli.py validate --config configs/london.yaml\n```\n\n## Algorithm Stack\n\n1. **Hard Station Detection** — Auto-detects difficult stations (low service frequency, stub branches) from TEG sparsity. Pairs each with its nearest junction for efficient side-trip scheduling.\n2. **Greedy with Pairings** — k=5 nearest-neighbor with urgency scoring. Prefix visits for ultra-sparse stations (e.g., Kensington Olympia, 9 trains/day), junction grabs for branch stubs.\n3. **Randomized Search** — Epsilon-greedy exploration (eps=0.05–0.2) over thousands of trials from top deterministic starts. Pairings-aware — hard stations handled correctly in every trial.\n4. **LP Relaxation** — Flow-based LP on the static graph provides a provable lower bound.\n\n## Adding a City\n\n1. Create `configs/yourcity.yaml`:\n```yaml\ncity_name: Your City Metro\ngtfs_url: https://example.com/gtfs.zip\ngtfs_path: yourcity\nstation_count: 100\nroute_type_filter: [1]  # 1 = Metro\nwalking_speed_kmh: 5.0\nmax_walk_distance_m: 500\n```\n\n2. Download and solve:\n```bash\npython cli.py download --config configs/yourcity.yaml\npython cli.py solve --config configs/yourcity.yaml --date 2024-06-15\n```\n\n## Project Structure\n\n```\nsrc/\n├── graph/\n│   ├── network.py          # Static weighted graph (min travel times)\n│   └── time_expanded.py    # Time-expanded graph: (station, time) nodes\n├── gtfs/\n│   ├── parser.py           # GTFS file parsing + station grouping\n│   ├── calendar.py         # Date-aware service filtering\n│   └── download.py         # GTFS feed downloader\n├── solver/\n│   ├── greedy.py           # Greedy nearest-unvisited with lookahead\n│   ├── local_search.py     # 2-opt, Or-opt, 3-opt\n│   └── lp_bound.py         # LP relaxation (static + time-expanded)\n├── backtest.py             # Date-aware backtesting engine\n└── config.py               # YAML config loader\n```\n\n## Tests\n\n```bash\npython -m pytest tests/ -v\n```\n\n44 tests covering GTFS parsing, graph construction, solver correctness, and LP bound validity.\n\n## Key Concepts\n\n- **Time-Expanded Graph**: Nodes are (station, time) pairs. Edges: transit arcs, waiting arcs, walking transfers. Required because train schedules make the graph time-dependent.\n- **Covering TSP**: Visit a required subset of nodes (not all), no return to start. NP-hard.\n- **LP Relaxation**: Relax integer constraints to get a lower bound. The gap between the heuristic solution and this bound proves solution quality.\n- **GTFS**: General Transit Feed Specification — the universal format for transit timetable data.",
       "title": "CovTSP",
       "kicker": "Optimization · Python",
       "tier": "featured",
       "order": 3,
-      "metric": "60 min under the Tube Challenge record",
+      "metric": "1 hour under the Tube Challenge record",
       "stack": [
         "Python",
         "Graph search",
@@ -3107,9 +3160,9 @@
         "GTFS"
       ],
       "highlights": [
-        "Solved London (16h45m), NYC (21h35m), and Berlin (7h53m) from their GTFS feeds",
-        "Greedy pairing heuristic plus randomized search; a flow-based LP gives a provable lower bound",
-        "Time-expanded graphs with 160K+ nodes, built automatically for any city"
+        "Solves London (16h45m), NYC (21h35m), and Berlin (7h53m) from their GTFS feeds",
+        "Combines a greedy pairing heuristic with randomized search, and proves a lower bound with a flow-based LP",
+        "Builds time-expanded graphs with 160K+ nodes automatically for any city"
       ],
       "site": "https://cmbenello.github.io/covtsp/"
     },
@@ -3250,7 +3303,60 @@
           "author": "Charles Michael Benello"
         }
       ],
-      "commitActivity": [],
+      "commitActivity": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
       "readme": ""
     },
     {
@@ -3332,22 +3438,75 @@
           "author": "Charles Benello"
         }
       ],
-      "commitActivity": [],
+      "commitActivity": [
+        9,
+        4,
+        2,
+        1,
+        1,
+        1,
+        1,
+        0,
+        11,
+        25,
+        4,
+        11,
+        2,
+        0,
+        4,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
       "readme": "# CrocSort — Resource-Efficient, Skew-Resilient Parallel External Merge Sort\n\nResearch code for **CrocSort** (VLDB 2026): a parallel external merge sort in Rust that\ncompletes under tight memory budgets where PostgreSQL, DuckDB, and ClickHouse abort —\nrunning at worst ~50% faster than state-of-the-art systems on the configurations all\nsystems can complete, and finishing sort configurations existing systems cannot run at all.\n\n> R. Otaki\\*, C. Benello\\*, F. Zhao, A. J. Elmore, G. Graefe.\n> *CrocSort: Resource-Efficient, Skew-Resilient Parallel External Merge Sort.* VLDB 2026.\n> (\\*equal contribution)\n\nA follow-up paper (under review) builds a lightweight model that predicts near-optimal\nsort configurations (memory, phase-specific thread counts) on cloud and disaggregated\nhardware, transferring calibration across machines to within 3–5% of optimal.\n\n## What's here\n\n- `src/` — the sorter: run generation and merge phases with jointly planned memory\n  budgets and per-phase parallelism; skew-resilient partitioning; direct I/O by default\n  (`--features buffered_io` switches to buffered I/O)\n- `dataset_generator/` — input generation across skewed and uniform key distributions\n- `planner/` — configuration-planning experiments (the follow-up paper's model)\n- `benchmark_results/`, `docs/`, `examples/` — measurements, notes, and usage examples\n- Comparison harnesses against DuckDB and friends (`duckdb_sort.sh`, plotting scripts)\n\n## Building\n\n```bash\ncargo build --release\n./target/release/es --help\n```\n\nReads/writes Parquet via Arrow; benchmarks were run on Linux with direct I/O.\n\n## Status\n\nActive research code backing the paper — interfaces move; expect benchmark scripts and\nexperiment logs alongside the library. Questions welcome via issues.",
       "title": "CrocSort",
       "kicker": "Research · VLDB 2026",
       "tier": "featured",
       "order": 1,
-      "metric": "First-authored · VLDB 2026",
+      "metric": "First-author paper at VLDB 2026",
       "stack": [
         "Rust",
         "External sorting",
         "Parallelism"
       ],
       "highlights": [
-        "Skew-resilient range partitioning that reuses the sparse indexes built during run generation",
-        "Plans memory and run-generation / merge thread counts jointly instead of one global setting",
-        "Follow-up paper (under review) predicts near-optimal configs on cloud and disaggregated storage"
+        "Partitions key ranges to resist skew, reusing the sparse indexes built during run generation",
+        "Plans memory and per-phase thread counts jointly instead of using one global setting",
+        "Predicts near-optimal configs on cloud and disaggregated storage, in a follow-up paper under review"
       ],
       "links": [
         {
@@ -3362,7 +3521,7 @@
       "private": false,
       "url": "https://github.com/cmbenello/finm-325",
       "category": "uncategorized",
-      "summary": "Coursework for FINM 32500.",
+      "summary": "FINM 32500 coursework.",
       "description": "Assignments for Fin math 325",
       "image": "https://opengraph.githubassets.com/1/cmbenello/finm-325",
       "homepage": "",
@@ -3377,64 +3536,7 @@
       "pushedAt": "2025-12-08",
       "defaultBranch": "main",
       "license": "",
-      "commitLog": [
-        {
-          "sha": "4917a3d",
-          "message": "tests done",
-          "url": "https://github.com/cmbenello/finm-325/commit/4917a3d950cc83430edf1450097759a1e7d0cae8",
-          "date": "2025-12-08",
-          "author": "Charles Benello"
-        },
-        {
-          "sha": "ff8c3b5",
-          "message": "hw12",
-          "url": "https://github.com/cmbenello/finm-325/commit/ff8c3b556ace76f71c619bb246c649d8f584aa75",
-          "date": "2025-12-08",
-          "author": "Charles Benello"
-        },
-        {
-          "sha": "7705285",
-          "message": "hw12",
-          "url": "https://github.com/cmbenello/finm-325/commit/770528570a47e23e6aa4147a0820c189b6bd478d",
-          "date": "2025-12-08",
-          "author": "Charles Benello"
-        },
-        {
-          "sha": "0cf2687",
-          "message": "oops",
-          "url": "https://github.com/cmbenello/finm-325/commit/0cf2687c04390507bd571c6f25f8ebb9baad5ae3",
-          "date": "2025-12-01",
-          "author": "Charles Benello"
-        },
-        {
-          "sha": "d661e3b",
-          "message": "issues with floats",
-          "url": "https://github.com/cmbenello/finm-325/commit/d661e3bf9e9d73081978ec74259fa36d5225968b",
-          "date": "2025-12-01",
-          "author": "Charles Benello"
-        },
-        {
-          "sha": "4cafc80",
-          "message": "shafting btc",
-          "url": "https://github.com/cmbenello/finm-325/commit/4cafc8016a4bf1b126a079135bb5e28c86ead077",
-          "date": "2025-12-01",
-          "author": "Charles Benello"
-        },
-        {
-          "sha": "e86ea11",
-          "message": "bug in btc",
-          "url": "https://github.com/cmbenello/finm-325/commit/e86ea11d842a3d75a272febf2748bb084a7839c0",
-          "date": "2025-12-01",
-          "author": "Charles Benello"
-        },
-        {
-          "sha": "dea1210",
-          "message": "oops",
-          "url": "https://github.com/cmbenello/finm-325/commit/dea1210467698188dc91efe391a191dc31b1811d",
-          "date": "2025-12-01",
-          "author": "Charles Benello"
-        }
-      ],
+      "commitLog": [],
       "commitActivity": [
         3,
         0,
@@ -3497,7 +3599,7 @@
       "private": false,
       "url": "https://github.com/cmbenello/finm-327",
       "category": "uncategorized",
-      "summary": "C++ coursework for FINM 32700.",
+      "summary": "FINM 32700 coursework, in C++.",
       "description": "",
       "image": "https://opengraph.githubassets.com/1/cmbenello/finm-327",
       "homepage": "",
@@ -3632,7 +3734,7 @@
       "private": false,
       "url": "https://github.com/cmbenello/finm-367",
       "category": "uncategorized",
-      "summary": "Coursework for Risk and Portfolio Management (FINM 36700).",
+      "summary": "FINM 36700 coursework: Risk and Portfolio Management.",
       "description": "Repo for Mark Hendrick's class risk and portfolio management",
       "image": "https://opengraph.githubassets.com/1/cmbenello/finm-367",
       "homepage": "",
@@ -3705,7 +3807,60 @@
           "author": "Charles Benello"
         }
       ],
-      "commitActivity": [],
+      "commitActivity": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
       "readme": ""
     },
     {
@@ -3853,9 +4008,9 @@
         "GPUDirect Storage"
       ],
       "highlights": [
-        "Within ~1% of the NVMe bandwidth floor end to end (~3.3 GB/s)",
-        "Up to 20.1x faster than DuckDB and 34.5x faster than Polars on sort-heavy workloads",
-        "Every run verified correct by a sortedness scan and a multiset hash"
+        "Runs within ~1% of the NVMe bandwidth floor end to end (~3.3 GB/s)",
+        "Beats DuckDB by up to 20.1x and Polars by up to 34.5x on sort-heavy workloads",
+        "Verifies every run with a sortedness scan and a multiset hash"
       ]
     },
     {
@@ -3876,69 +4031,122 @@
       "issues": 0,
       "updatedAt": "2026-11-10",
       "createdAt": "2026-05-06",
-      "pushedAt": "2026-11-10",
+      "pushedAt": "2026-12-02",
       "defaultBranch": "main",
       "license": "",
       "commitLog": [
         {
-          "sha": "db8c26c",
-          "message": "v0.8.6: take strength off the ring",
-          "url": "https://github.com/cmbenello/leetcode-anki/commit/db8c26cb0453e9244b126875b4c8ef1572e0438c",
-          "date": "2026-11-10",
+          "sha": "fccab18",
+          "message": "Goal test: a made-up company and deadline",
+          "url": "https://github.com/cmbenello/leetcode-anki/commit/fccab1873b489d565631b97413649a71261c51ca",
+          "date": "2026-11-12",
           "author": "Charles Benello"
         },
         {
-          "sha": "6df0953",
-          "message": "v0.8.5: strength as a faint halo along the outer ring",
-          "url": "https://github.com/cmbenello/leetcode-anki/commit/6df095327827cb91224ff2355b582324837b34c6",
-          "date": "2026-11-10",
+          "sha": "fbd9757",
+          "message": "Path graph keeps its size when − / + change Today; ✕ hides a problem for good (0.30.8)",
+          "url": "https://github.com/cmbenello/leetcode-anki/commit/fbd97574236d18592fd6c82cc3a0cd40c7bfe755",
+          "date": "2026-11-12",
           "author": "Charles Benello"
         },
         {
-          "sha": "c179699",
-          "message": "v0.8.4: strength toning relative to your own topics, so it shows",
-          "url": "https://github.com/cmbenello/leetcode-anki/commit/c1796997d6a8930257355f1cdc83601f9397e295",
-          "date": "2026-11-10",
+          "sha": "d7f31f1",
+          "message": "Today's set goes up to 30 instead of 8 (0.30.7)",
+          "url": "https://github.com/cmbenello/leetcode-anki/commit/d7f31f19fcc6dfefd66a140f78777d5f7c0ab112",
+          "date": "2026-11-11",
           "author": "Charles Benello"
         },
         {
-          "sha": "1f62b53",
-          "message": "v0.8.3: strength shown quietly, as dot brightness",
-          "url": "https://github.com/cmbenello/leetcode-anki/commit/1f62b533f07df0daa6c62d335c59d26421cbccb6",
-          "date": "2026-11-10",
+          "sha": "898100d",
+          "message": "Streak counts days you solved something; calendar hover lists the day's problems (0.30.6)",
+          "url": "https://github.com/cmbenello/leetcode-anki/commit/898100d999c0a61b7b57da4aaa98fc29fb6fe290",
+          "date": "2026-11-11",
           "author": "Charles Benello"
         },
         {
-          "sha": "e09969e",
-          "message": "v0.8.2: strength as a soft glow instead of bars",
-          "url": "https://github.com/cmbenello/leetcode-anki/commit/e09969eee4e3d467777e5f9b092abd94f619a14d",
-          "date": "2026-11-10",
+          "sha": "69e145f",
+          "message": "Rating card: show a recorded peek, P or 'Not true' clears it (0.30.5)",
+          "url": "https://github.com/cmbenello/leetcode-anki/commit/69e145f2a0577a739123c9cc4f243322dad18565",
+          "date": "2026-11-11",
           "author": "Charles Benello"
         },
         {
-          "sha": "8238df0",
-          "message": "v0.8.1: strength by how cleanly you solve, drawn so it can't read as quantity",
-          "url": "https://github.com/cmbenello/leetcode-anki/commit/8238df04e90e43ee85a6d95f21e0ba9e7fd98a1e",
-          "date": "2026-11-10",
+          "sha": "7f2c668",
+          "message": "Calendar hover: problems solved that day; coach no longer reads a peeked solve as giving up (0.30.4)",
+          "url": "https://github.com/cmbenello/leetcode-anki/commit/7f2c668b9f6071e08763d6dd3f7b860c99e71cb3",
+          "date": "2026-11-11",
           "author": "Charles Benello"
         },
         {
-          "sha": "912fb7c",
-          "message": "v0.8.0: topic strength on the graph, and click a topic to open its subtopics",
-          "url": "https://github.com/cmbenello/leetcode-anki/commit/912fb7c728657f4f3b84beee20cfbd2c4d38fcc7",
-          "date": "2026-11-10",
+          "sha": "99941e2",
+          "message": "Today: tick any Accepted since the set was made (0.30.3)",
+          "url": "https://github.com/cmbenello/leetcode-anki/commit/99941e29ac1da4a641d6fdf5cd29d5d3a7d99fea",
+          "date": "2026-11-11",
           "author": "Charles Benello"
         },
         {
-          "sha": "10252d0",
-          "message": "v0.7.3: drag the rating card anywhere; it opens there next time",
-          "url": "https://github.com/cmbenello/leetcode-anki/commit/10252d0fd9372eb962422dd584b843660f46b3b1",
-          "date": "2026-11-09",
+          "sha": "453e82e",
+          "message": "Slip card: pick every slip that applies; opens as the rating card closes",
+          "url": "https://github.com/cmbenello/leetcode-anki/commit/453e82e4410e534b3274b8246ecfc4d9311f821e",
+          "date": "2026-11-11",
           "author": "Charles Benello"
         }
       ],
-      "commitActivity": [],
-      "readme": "# LeetCode Anki\n\nChrome extension that adds Anki-style spaced repetition to LeetCode and auto-commits your progress to a GitHub repo.\n\n- After an Accepted, a small corner bar asks *how hard was it?* Rate 1 (easy) to 4 (very hard), by click or key. Spaced repetition does the rest and adapts to lapses\n- Verdicts read from LeetCode's own judge response, so Run results, stale history and quick problem switches can't be misrecorded\n- Goals (\"Google interview\", Blind 75, your own list) shown as a radial growth view on the new-tab page\n- \"Next up\" recommendations from a learner model ported from Drill (`~/Coding/embed`), each shown with its predicted solve rate and the evidence behind it\n- Per-attempt factors: active time (reading vs coding), failed submissions before AC, editorial/solution peeks, hints, time to AC\n- Auto-commits one commit per grade (solution + meta + dashboards + `drill/attempts.jsonl`) to a GitHub repo of your choice\n- Local-first: everything lives in `chrome.storage.local`; GitHub sync is additive\n\n## Install\n\n1. Clone this repo\n2. `chrome://extensions` → enable Developer mode → \"Load unpacked\" → select the `extension/` folder\n3. Click the extension icon → Options → paste a GitHub Personal Access Token (`repo` scope) and your tracker repo as `username/repo`\n4. Visit any `https://leetcode.com/problems/<slug>/` page and grade your attempt\n\n## Goals and recommendations\n\nOpen a new tab: the ring graph shows everything you've solved. There's no button to set a goal any more. Goals you made in earlier versions still show as pills above the graph: click one to switch to it, or click the active one to edit or delete it.\n\n**Next up** ranks unseen problems from LeetCode's catalog (refreshed weekly) with Drill's model:\n\n- 1-D Elo ability per topic.\n- A recall bonus on re-attempts that never inflates ability.\n- Near variants of recent misses, offered after an hour and within a week, using LeetCode's curated *Similar Questions*. They're only offered if you're likely to pass them.\n- A target of about 75% success.\n\n`lib/model.js` documents every constant and the Drill experiment it comes from. The footer reports whether past predictions were honest.\n\n## Importing your history\n\nOptions → **Import LeetCode history** pulls every submission from your LeetCode account using your existing login, so sign in to leetcode.com in Chrome first. It runs inside a LeetCode tab, opening one in the background if needed.\n\n- Imported solves count toward goals and fill in the growth view and the daily tracker. The recommender learns from them too.\n- Imported problems join your reviews a few a day (5 by default), longest-ago first, instead of all at once.\n- Re-running only adds what's new.\n\n## NeetCode\n\nYour NeetCode progress syncs automatically. Open neetcode.io while logged in and visit any practice list. A small read-only script on neetcode.io reads the completed list NeetCode keeps in your browser. Those entries are LeetCode slugs, so they map onto the same problems.\n\nNeetCode doesn't record dates, so synced problems form the trunk at the centre of the growth view and stay out of the daily tracker.\n\n- Goals can track **NeetCode 150** and **NeetCode 250** directly.\n- Next up links each problem to its NeetCode page.\n- Options → *Open problems on* chooses whether clicks go to LeetCode or NeetCode.\n- The list data is bundled in `extension/data/neetcode.json`. Refresh it with `node scripts/update-neetcode.mjs`.\n\n## The new-tab page\n\nIt's deliberately minimal: a large ring graph of your solved problems on flat grey, and a faint ⚙ in the corner.\n\nHow to read the graph:\n\n- **Rings** are difficulty: Easy inside, Medium in the middle, Hard outside. Each ring is one layer of evenly spaced dots.\n- **Arcs** are topics. A dot's colour is its topic, brighter where you've solved more.\n- **Lines** mean \"built on\". Each problem connects to the earlier problem in its topic it's most related to: a LeetCode *similar question* first, otherwise shared topics and NeetCode pattern. Along an arc, problems follow that tree, so a problem sits beside the one it built on, even on another ring. Faint lines through the middle link problems that span topics. Hover a problem to see what it grew from and why.\n- **Phases** sit under the graph (e.g. \"Company A 2026 · Company B 2026 · Unstructured\"). Pick one to light up the problems you first solved during it; the rest fade but keep their places. Set phases in Options → *Prep phases*. Anything outside a phase, or solved only on NeetCode (no dates), is *Unstructured*. To seed them on first run without committing your own timeline, copy `extension/data/phases.example.json` to `phases.local.json` (git-ignored).\n\n- **Rating a solve**: after an Accepted, the card in the middle of LeetCode shows the problem and its difficulty. Press 1–4 for how hard it felt (1 easy … 4 hard). The number flashes up, and the predictor learns from it. Every rated solve counts as solved. Esc keeps the solve without scheduling a review. Drag the card anywhere and it opens there next time; double-click it to put it back in the middle.\n- **Strength**: hover a topic's name for how likely you are to solve a typical Medium there and where it ranks (\"your 2nd weakest topic\"); an opened topic shows it in the middle. It's judged by how cleanly you solve: first-try Accepteds count most, wrong submissions before Accepted, a hard feel (your 1–4) or hints count for less. Nothing is drawn on the ring for it.\n- **Subtopics**: click a topic's name to open it. Its problems slide round to fill the ring, split by subtopic (trees → LCA, BSTs, tree DP, construction, level order, DFS), each with its own count. Click a subtopic for a problem to try there; Esc or *← all topics* goes back.\n- **Stars**: ☆ on the rating bar (or **S**) marks a problem to come back to. *★ Starred* under the graph lights those up.\n- **Topic labels** are clickable: you get a suggested next problem on that arc (within your goal when it has some), and *another* steps through the top few.\n- The graph draws instantly from the last view and refreshes in the background.\n\nBelow the graph are the daily tracker, stats, Next up and your problem lists.\n\n- **Zoom** the growth view with a pinch or ⌘/Ctrl+scroll.\n- **Drag** to pan, **double-click** to zoom in, and use ⤢ to reset.\n- Plain scrolling still scrolls the page.\n\nColours come from theme tokens in `newtab/newtab.css`.\n\n## Problem catalog\n\n`extension/data/catalog.json` is a bundled snapshot of LeetCode's ~4,100 problems, so recommendations work the moment the extension is installed. The background refreshes it weekly, which takes about 5 seconds. To regenerate the snapshot:\n\n```bash\nnode scripts/update-catalog.mjs\n```\n\n## How the GitHub repo gets organized\n\n```\n<your-tracker-repo>/\n├── README.md             # auto-generated dashboard (due today, streak, totals)\n├── log.md                # chronological review log\n├── stats.json            # aggregate counts\n├── drill/attempts.jsonl  # every attempt in Drill's `attempts` schema\n└── <site>/<slug>/\n    ├── solution.<ext>    # latest editor contents at grade time\n    ├── meta.json         # SR state + full grade history\n    └── notes.md          # editable, optional\n```\n\nEvery grade is one commit. Commit message format: `<site>/<slug>: <button> (<old interval> → <new interval>)`.\nAn Accepted verdict you never graded is committed by an hourly sweep after 30 minutes.\n\n## Tests\n\n```bash\nnpm test     # scheduler, learner model, background flows, growth layout, prep phases\n```\n\n## Project layout\n\nSee `SPEC.md` for phases and `CLAUDE.md` for architecture.",
+      "commitActivity": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        36,
+        47,
+        0,
+        0,
+        0
+      ],
+      "readme": "# LeetCode Anki\n\nChrome extension that adds Anki-style spaced repetition to LeetCode and auto-commits your progress to a GitHub repo.\n\n- After an Accepted, a small corner bar asks *how hard was it?* Rate 1 (easy) to 4 (very hard), by click or key. Spaced repetition does the rest and adapts to lapses\n- Verdicts read from LeetCode's own judge response, so Run results, stale history and quick problem switches can't be misrecorded. Runs are tracked separately (how many, how many came back wrong, time to a first draft and to passing the samples) and show in each problem's history\n- Goals (\"Google interview\", Blind 75, your own list) shown as a radial growth view on the new-tab page\n- \"Next up\" recommendations from a learner model ported from Drill (`~/Coding/embed`), each shown with its predicted solve rate and the evidence behind it\n- Per-attempt factors: active time (reading vs coding), failed submissions before AC, editorial/solution peeks, hints, time to AC\n- Auto-commits one commit per grade (solution + meta + dashboards + `drill/attempts.jsonl`) to a GitHub repo of your choice\n- Local-first: everything lives in `chrome.storage.local`; GitHub sync is additive\n\n## Install\n\n1. Clone this repo\n2. `chrome://extensions` → enable Developer mode → \"Load unpacked\" → select the `extension/` folder\n3. Click the extension icon → Options → paste a GitHub Personal Access Token (`repo` scope) and your tracker repo as `username/repo`\n4. Visit any `https://leetcode.com/problems/<slug>/` page and grade your attempt\n\n## Goals and recommendations\n\nOpen a new tab: the ring graph shows everything you've solved. There's no button to set a goal any more. Goals you made in earlier versions still show as pills above the graph: click one to switch to it, or click the active one to edit or delete it.\n\n**Next up** ranks unseen problems from LeetCode's catalog (refreshed weekly) with Drill's model:\n\n- 1-D Elo ability per topic.\n- A recall bonus on re-attempts that never inflates ability.\n- Near variants of recent misses, offered after an hour and within a week, using LeetCode's curated *Similar Questions*. They're only offered if you're likely to pass them.\n- A target of about 75% success.\n\n`lib/model.js` documents every constant and the Drill experiment it comes from. The footer reports whether past predictions were honest.\n\n## Importing your history\n\nOptions → **Import LeetCode history** pulls every submission from your LeetCode account using your existing login, so sign in to leetcode.com in Chrome first. It runs inside a LeetCode tab, opening one in the background if needed.\n\n- Imported solves count toward goals and fill in the growth view and the daily tracker. The recommender learns from them too.\n- Imported problems join your reviews a few a day (5 by default), longest-ago first, instead of all at once.\n- Re-running only adds what's new.\n\n## NeetCode\n\nYour NeetCode progress syncs automatically. Open neetcode.io while logged in and visit any practice list. A small read-only script on neetcode.io reads the completed list NeetCode keeps in your browser. Those entries are LeetCode slugs, so they map onto the same problems.\n\nNeetCode doesn't record dates, so synced problems form the trunk at the centre of the growth view and stay out of the daily tracker.\n\n- Goals can track **NeetCode 150** and **NeetCode 250** directly.\n- Next up links each problem to its NeetCode page.\n- Options → *Open problems on* chooses whether clicks go to LeetCode or NeetCode.\n- The list data is bundled in `extension/data/neetcode.json`. Refresh it with `node scripts/update-neetcode.mjs`.\n\n## The new-tab page\n\nIt's deliberately minimal: a large ring graph of your solved problems on flat grey, and a faint ⚙ in the corner.\n\nHow to read the graph:\n\n- **Rings** are difficulty: Easy inside, Medium in the middle, Hard outside. Each ring is one layer of evenly spaced dots.\n- **Arcs** are topics. A dot's colour is its topic, brighter where you've solved more.\n- **Lines** mean \"built on\". Each problem connects to the earlier problem in its topic it's most related to: a LeetCode *similar question* first, otherwise shared topics and NeetCode pattern. Along an arc, problems follow that tree, so a problem sits beside the one it built on, even on another ring. Faint lines through the middle link problems that span topics. Hover a problem to see what it grew from and why.\n- **Phases** sit under the graph (e.g. \"Company A 2026 · Company B 2026 · Unstructured\"). Pick one to light up the problems you first solved during it; the rest fade but keep their places. Set phases in Options → *Prep phases*. Anything outside a phase, or solved only on NeetCode (no dates), is *Unstructured*. To seed them on first run without committing your own timeline, copy `extension/data/phases.example.json` to `phases.local.json` (git-ignored).\n\n- **Rating a solve**: after an Accepted, the card in the middle of LeetCode shows the problem and its difficulty. Press 1–4 for how hard it felt (1 easy … 4 hard). The number flashes up, and the predictor learns from it. Every rated solve counts as solved. Esc keeps the solve without scheduling a review. If you opened the Editorial or Solutions before your Accepted, the card says so: that solve counts as help (the predictor treats it as a miss). If that's wrong, say a stray click on the tab, press **P** or *Not true* before rating and it counts as your own solve. Drag the card anywhere and it opens there next time; double-click it to put it back in the middle.\n- **Mistakes and first try** (`lib/mistakes.js`): after an Accepted that came after a miss (a wrong submission or a Run that failed), a second card opens as the rating card closes and asks what tripped you up. Press every key that applies: **1** off-by-one, **2** edge case, **3** misread, **4** typo, **5** wrong idea, **6** too slow (press one again to undo it). Enter or Esc closes it, and it closes by itself 20 seconds after your last key. Each pick saves straight away. The first four are careless slips, the ones practice should drive to zero. The Path view shows your **first-try rate** this week (Accepted with no wrong submission first; a failed Run you caught yourself doesn't count against it) and the change from last week, and what tripped you up over the last 30 days. The coach reads the tags and the rate, and the tracker repo's README shows both, with each problem's review table naming what tripped you up.\n- **Strength**: hover a topic's name for how likely you are to solve a typical Medium there and where it ranks (\"your 2nd weakest topic\"); an opened topic shows it in the middle. It's judged by how cleanly you solve: first-try Accepteds count most, wrong submissions before Accepted, a hard feel (your 1–4) or hints count for less. Runs count too: a Run that comes back with wrong output (or crashes) costs a third of a wrong submission, a compile error costs nothing. Nothing is drawn on the ring for it.\n- **Due now, by area**: old problems that are due are grouped by topic and subtopic (\"graphs · topological sort · 3 due\"), each with one fresh problem of the same kind to try instead (aimed at about a 60% chance, preferring LeetCode's *Similar Questions* and NeetCode's lists). A clean solve counts as reviewing the older problems it covers: same subtopic or listed as similar, no harder than it, at most two wrong submissions (failed Runs count a third), no editorial. They're rescheduled as if you'd reviewed them, and the cover is noted on the card (not in its history). Click an area to see the old problems in it.\n- **Codeforces** (opt-in): the extension is LeetCode only unless you tick *Use Codeforces* in Options → *Codeforces*; off, nothing is fetched from Codeforces and nothing from it is used anywhere. On, put your handle there too. Your submissions are read from Codeforces' public API (no login) every few minutes while you use the new tab and count as evidence for the predictor: a problem's rating is its difficulty, and its tags map onto the same concepts as LeetCode's, so practice on either site moves the same ability estimate. They're also in the Drill export, as Drill's own `cf:<contest>/<index>` items. The catalog ships as `extension/data/cf-catalog.json` (refresh with `node scripts/update-cf-catalog.mjs`) and updates weekly.\n- **On Codeforces**: with Codeforces on and your handle set, problem pages get a small bar like LeetCode's. The clock shows how long you've been on the problem (a sitting ends after 3 hours away); click it to restart it, say after getting distracted, and the Accepted card's time counts from there. **template** copies a starting file with fast input/output, a `solve()` to fill in, the test-case loop when the statement has several tests, and the samples at the bottom. It's Python written for PyPy by default (bytes input, answers written once at the end; submit as PyPy 3-64), or C++ (Options → *Codeforces*). When you submit, the extension spots it and watches the verdict through the API: *testing… (test 7)* while it runs, then *Wrong answer on test 4* and the like, or on Accepted the rating card: 1 easy to 4 hard, S to star, Esc to close, the same keys as LeetCode. How hard it felt and the time from opening the problem feed the predictor just like a LeetCode rating, and the solve shows in Today, the path and the tracker at once instead of at the next sync.\n- **Codeforces in the tracker**: with GitHub sync on, Codeforces goes into your tracker repo next to `leetcode/` and `quant/`. `codeforces/README.md` is a dashboard over all your history (solved count, by rating, top tags, the ICPC curriculum's progress, recent solves), and every problem you solve after connecting gets a folder like a LeetCode one: a README with its submissions (verdicts, wrong tries before Accepted, time from the first try), `meta.json`, and the accepted code, read from your submission page on codeforces.com (when it can't be read, the README links to it). History from before you connected stays in the dashboard only. The root README counts Codeforces too, and Codeforces days count in the new tab's daily activity and streak.\n- **Today**: a daily set under the graph, 4 problems by default (− / + on either Today changes it, 2 up to 30; it keeps the set and what you've done, dropping unfinished problems from the end or adding new ones): problems from your current units on the path aimed at about a 65% chance, one stretch (about 40%) and one review, the sister for a Due-now area, so it also shrinks your backlog. It's picked once a day from LeetCode problems you haven't tried (and Codeforces ones, when that's on), no difficulty or predicted chance is shown (you go in blind, like an interview), what you've got Accepted on since gets a ✓ and drops to the bottom of the list (even after a peek, or if you never rated it), and ↻ swaps one. ✕ (on hover) gets rid of a problem for good: it's swapped for another of the same kind, nothing picks it again (Today, the coach, suggestions, review sisters), there's an Undo for a few seconds, and Options → *Hidden problems* lists them to show again. The header shows the set's progress and everything you've solved today (\"3 of 4 · 6 solved today\"). Beside it, the **day streak** counts days in a row you solved at least one problem (today joins it with your first solve), and a 16-week calendar is shaded by how many you solved each day; hover a day for the count, the day's set and the problems' names.\n- **The path** (`lib/curriculum.js`): units of technique, each at a rating band, that open once the units they build on are done. LeetCode only (the default), it's 35 units from implementation and two pointers up to segment trees, lazy propagation, divide & conquer and harder DP: the ICPC syllabus minus the 18 units LeetCode has too few problems for (flows, FFT, suffix structures, heavy-light decomposition and the like; a test checks the list against the catalog). With Codeforces on it's the full 53-unit ICPC curriculum, with problems from both sites. Bands are on the Codeforces scale; a LeetCode problem's place on it comes from its difficulty (Easy ≈ 800–1200, Medium ≈ 1200–1900, Hard ≈ 1800–2600) and its acceptance rate within that. A unit is done after 5 clean solves in its band (few enough wrong submissions), 2 of them in its upper half, from the path's start day on. You work on two units at a time: the one you're furthest into and the next new one.\n- **Path view**: the pills over the graph flip between *All practice* (your ring), any goals, and *Path*. The path is drawn the way the practice ring is, wide and flat, sized to the window so the first four of today's problems sit under it without scrolling (it measures where they really end, so wrapped titles, short windows and browser zoom are fine; a longer set runs below, so − / + don't resize it): the count in the middle, the topics named around the outside, and the units as nodes, each in its topic's arc on a ring for how many units it builds on (basics inside, the hardest outside), linked to what it builds on. Every problem you solve is a small dot branching out from the unit it fits best, away from the middle, coloured by topic and brighter when recent, so each unit grows as you work on it. A problem that uses several techniques also links to each other unit it counts toward (DP on trees: DP to trees), bowing through the middle like the ring's cross-topic links, so varied practice builds a dense web; hover a unit to light up its connections. Units you can't start yet are faint specks and the ones opening next are dotted. No rings are drawn. Only new dots pop in. Hover a unit or a dot for what it is; click a unit for problems to try, a dot to open that problem. Below it: today's problems, your day streak with a 16-week calendar and your longest streak, and one line from the coach. *Full path* unfolds the curriculum as a labelled skill tree. The path starts from scratch: units count only solves from the day you first opened it. If you're past the basics, move that back in Options → *Path* and your history fills it in.\n- **Coach (Claude Code)**: Claude coaches the path through your own `claude` CLI, so there's no API key: it uses whatever account Claude Code is logged in with. With Codeforces off it coaches for LeetCode interviews (first-try correctness, edge cases, checking before submitting, speed); on, for the ICPC. It asks Opus by default; Options → *Coach* can switch it to Sonnet or Haiku. One-time setup, from the repo folder: `sh native/install.sh <extension id>` (Options → *Coach* shows the exact command with your id). That registers a small helper (`native/coach-host.mjs`) with Chrome, which the extension starts when it needs a plan; the helper runs `claude -p` with every tool off, no MCP servers, no saved session, in an empty temp folder, and with the plan's JSON schema. After a solve (at most every 20 minutes, and when Codeforces brings new submissions) Claude gets a summary: each unit's progress, your last 40 attempts (time, wrong submissions, failed Runs, how hard it felt, peeks), your strongest and weakest concepts, its previous plan, and a shortlist of problems to choose from. It sends back the units (or drills) to focus on, a higher solve target where you're shaky (3–10), up to three drill branches on the tree for a weakness it can point to, today's picks (listed in the coach panel, clickable, ✓ once solved, and in Today; it never says what they're about, which would spoil them), and a one- or two-sentence note shown over the tree, with past problems it names linked and its weak spots as small tags (what it saw is on hover). Everything is checked before it's used (unknown units, tags or problems are dropped, numbers clamped), and without the helper the curriculum runs on its own rules. `sh native/install.sh --uninstall` removes it.\n- **Subtopics**: click a topic's name to open it. Its problems slide round to fill the ring, split by subtopic (trees → LCA, BSTs, tree DP, construction, level order, DFS), each with its own count. Click a subtopic for a problem to try there; Esc or *← all topics* goes back.\n- **Stars**: ☆ on the rating bar (or **S**) marks a problem to come back to. *★ Starred* under the graph lights those up.\n- **Topic labels** are clickable: you get a suggested next problem on that arc (within your goal when it has some), and *another* steps through the top few.\n- The graph draws instantly from the last view and refreshes in the background.\n\nBelow the graph are the daily tracker, stats, Next up and your problem lists.\n\n- **Zoom** the growth view with a pinch or ⌘/Ctrl+scroll.\n- **Drag** to pan, **double-click** to zoom in, and use ⤢ to reset.\n- Plain scrolling still scrolls the page.\n\nColours come from theme tokens in `newtab/newtab.css`.\n\n## Problem catalog\n\n`extension/data/catalog.json` is a bundled snapshot of LeetCode's ~4,100 problems, so recommendations work the moment the extension is installed. The background refreshes it weekly, which takes about 5 seconds. To regenerate the snapshot:\n\n```bash\nnode scripts/update-catalog.mjs\n```\n\n## How the GitHub repo gets organized\n\n```\n<your-tracker-repo>/\n├── README.md             # auto-generated dashboard (due today, streak, totals)\n├── log.md                # chronological review log\n├── stats.json            # aggregate counts\n├── drill/attempts.jsonl  # every attempt in Drill's `attempts` schema\n└── <site>/<slug>/\n    ├── solution.<ext>    # latest editor contents at grade time\n    ├── meta.json         # SR state + full grade history\n    └── notes.md          # editable, optional\n```\n\nEvery grade is one commit. Commit message format: `<site>/<slug>: <button> (<old interval> → <new interval>)`.\nAn Accepted verdict you never graded is committed by an hourly sweep after 30 minutes.\n\n## Tests\n\n```bash\nnpm test     # scheduler, learner model, background flows, growth layout, prep phases\n```\n\n## Project layout\n\nSee `SPEC.md` for phases and `CLAUDE.md` for architecture.",
       "title": "LeetCode Anki",
       "kicker": "Tool · Chrome extension",
       "tier": "featured",
@@ -4038,7 +4246,60 @@
           "author": "ㅊ"
         }
       ],
-      "commitActivity": [],
+      "commitActivity": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        10,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
       "readme": "<div align=\"center\">\n\n# mcpm\n\n**A package manager for MCP servers.**\n\nInstall and manage [Model Context Protocol](https://modelcontextprotocol.io) servers in one command.\n\n[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)\n[![Rust](https://img.shields.io/badge/Built%20with-Rust-orange.svg)](https://www.rust-lang.org)\n\n</div>\n\n---\n\nStop hand-editing JSON config files. `mcpm` gives you a registry of MCP servers and wires them into your [Claude Code](https://claude.ai/code) (or any MCP-compatible tool) configuration automatically.\n\n```\n$ mcpm install github\nInstalling github ...\n\n  GITHUB_PERSONAL_ACCESS_TOKEN (GitHub personal access token): ghp_xxxx\n\n✓ Installed github to .mcp.json\n```\n\nThat's it. Start Claude Code and the server is ready.\n\n## Install\n\n### From source (requires Rust)\n\n```bash\ncargo install --git https://github.com/cmbenello/mcpm\n```\n\n### From releases\n\nDownload the latest binary from [Releases](https://github.com/cmbenello/mcpm/releases) and add it to your PATH.\n\n## Quick Start\n\n```bash\n# See what's available\nmcpm search database\n\n# Install a server to your project\nmcpm install postgres\n\n# Install globally (available in all projects)\nmcpm install github --global\n\n# Interactive setup — pick from the full list\nmcpm init\n\n# Or use a preset bundle\nmcpm init --preset webdev\n\n# Let mcpm scan your project and suggest servers\nmcpm suggest\n\n# Browse the registry in a beautiful TUI\nmcpm browse\n\n# Check everything is working\nmcpm doctor\n```\n\n## Commands\n\n### `mcpm search <query>`\n\nSearch the registry by name, description, or tags.\n\n```\n$ mcpm search database\n\n4 servers matching 'database':\n\n  postgres [stdio] Query and manage PostgreSQL databases\n  #database #sql #postgres\n  sqlite [stdio] Query and manage SQLite databases\n  #database #sql #sqlite #local\n  redis [stdio] Interact with Redis key-value stores\n  #database #redis #cache\n  notion [stdio] Read and write Notion pages and databases\n  #notion #docs #wiki\n```\n\n### `mcpm install <name>`\n\nInstall an MCP server. Prompts for any required parameters and environment variables.\n\n```bash\nmcpm install filesystem         # Install to .mcp.json (project-level)\nmcpm install github --global    # Install to ~/.claude/settings.json (global)\nmcpm install puppeteer --yes    # Accept all defaults (non-interactive)\n```\n\n### `mcpm remove <name>`\n\nRemove an MCP server from your config.\n\n```bash\nmcpm remove postgres            # Remove from .mcp.json\nmcpm remove github --global     # Remove from global config\n```\n\n### `mcpm list`\n\nList all installed MCP servers.\n\n```\n$ mcpm list\n\nProject (.mcp.json):\n  filesystem npx -y @modelcontextprotocol/server-filesystem .\n  postgres npx -y @modelcontextprotocol/server-postgres postgresql://localhost/mydb\n\nGlobal (~/.claude/settings.json):\n  github npx -y @modelcontextprotocol/server-github\n```\n\n### `mcpm info <name>`\n\nShow full details about a server — author, repository, parameters, environment variables, and available tools.\n\n```\n$ mcpm info filesystem\n\nfilesystem\nRead and write files on the local filesystem\n\n  Author: modelcontextprotocol\n  Repo:   https://github.com/modelcontextprotocol/servers\n  Type:   stdio\n  Tags:   files, local, core\n\n  Parameters:\n    path — Root directory to give the server access to (required) [default: .]\n\n  Tools:\n    - read_file\n    - write_file\n    - edit_file\n    - list_directory\n    - search_files\n    ...\n```\n\n### `mcpm init`\n\nInteractively select and install multiple servers at once. Great for setting up a new project.\n\n```bash\nmcpm init                    # Interactive multi-select\nmcpm init --global           # Install to global config\nmcpm init --preset webdev    # Install a curated bundle\n```\n\n**Available presets:**\n\n| Preset | Servers |\n|--------|---------|\n| `webdev` | filesystem, puppeteer, fetch, github |\n| `data` | postgres, sqlite, redis |\n| `devops` | docker, github, sentry |\n| `research` | memory, sequential-thinking, brave-search, fetch |\n| `fullstack` | filesystem, github, postgres, fetch, puppeteer, docker |\n\n### `mcpm suggest`\n\nScans your project and recommends MCP servers based on what it finds — languages, frameworks, config files, dependencies, and environment variables.\n\n```\n$ mcpm suggest\n\nScanning project...\n\nFound 3 suggestion(s) based on your project:\n\n  → filesystem — Node.js project detected (package.json)\n  → postgres — PostgreSQL DATABASE_URL found in .env\n  → github — Git repository detected\n\nRun mcpm suggest --install to install all, or mcpm install <name> to pick one.\n```\n\n```bash\nmcpm suggest --install    # Auto-install all suggestions\nmcpm suggest --global     # Install suggestions globally\n```\n\n### `mcpm browse`\n\nBrowse the entire MCP server registry in an interactive terminal UI. Navigate with arrow keys, search with `/`, and install with `Enter`.\n\n```\n┌──────────────────────────────────────────────────────────┐\n│ mcpm browse │ 15 servers                                 │\n├──────────────────┬───────────────────────────────────────┤\n│ Servers          │ Details                               │\n│                  │                                       │\n│ ▸ filesystem     │ filesystem [installed]                │\n│   github         │ Read and write files on the local     │\n│   postgres       │ filesystem                            │\n│   sqlite         │                                       │\n│   brave-search   │   Author: modelcontextprotocol        │\n│   puppeteer      │   Type:   stdio                       │\n│   slack          │   Tags:   #files #local #core         │\n│   memory         │                                       │\n│   ...            │   Tools:                              │\n│                  │     • read_file                       │\n│                  │     • write_file                      │\n│                  │     • list_directory                   │\n├──────────────────┴───────────────────────────────────────┤\n│ ↑↓ navigate  Enter/i install  / search  c clear  q quit │\n└──────────────────────────────────────────────────────────┘\n```\n\n### `mcpm doctor`\n\nCheck that your installed MCP servers are healthy (commands found on PATH, URLs valid).\n\n```\n$ mcpm doctor\n\nmcpm doctor\n\nProject (.mcp.json):\n  ✓ filesystem npx found\n  ✓ postgres npx found\n  ! docker uvx not found on PATH\n\n3 checked, 2 healthy, 1 warning(s)\n```\n\n### `mcpm update`\n\nFetch the latest server registry from GitHub.\n\n```bash\nmcpm update\n```\n\n## How It Works\n\n`mcpm` manages MCP server configurations in two places:\n\n| Scope | File | Flag |\n|-------|------|------|\n| **Project** | `.mcp.json` in your project root | (default) |\n| **Global** | `~/.claude/settings.json` | `--global` |\n\nWhen you run `mcpm install`, it:\n\n1. Looks up the server in the registry\n2. Prompts you for any required parameters (file paths, connection strings, etc.)\n3. Prompts for environment variables (API keys, tokens) if not already set\n4. Writes the config to `.mcp.json` or `~/.claude/settings.json`\n\nYour MCP-compatible tool (like Claude Code) picks up the config on the next session.\n\n## Available Servers\n\n| Server | Description |\n|--------|-------------|\n| `filesystem` | Read and write files on the local filesystem |\n| `github` | Interact with GitHub repos, issues, and PRs |\n| `postgres` | Query and manage PostgreSQL databases |\n| `sqlite` | Query and manage SQLite databases |\n| `brave-search` | Search the web using Brave Search API |\n| `puppeteer` | Control a headless browser |\n| `slack` | Send and read Slack messages |\n| `memory` | Persistent memory using a knowledge graph |\n| `fetch` | Fetch and convert web pages to markdown |\n| `sequential-thinking` | Structured sequential problem-solving |\n| `redis` | Interact with Redis key-value stores |\n| `docker` | Manage Docker containers and images |\n| `linear` | Manage Linear issues and projects |\n| `notion` | Read and write Notion pages and databases |\n| `sentry` | Query Sentry for errors and performance |\n\nRun `mcpm search \"\"` to see all available servers, or `mcpm info <name>` for details.\n\n## Adding a Server to the Registry\n\nWe welcome contributions! See [CONTRIBUTING.md](CONTRIBUTING.md) for how to add your MCP server to the registry.\n\nThe short version:\n\n1. Create `registry/servers/your-server.json` following the [server schema](#server-schema)\n2. Add an entry to `registry/index.json`\n3. Open a pull request\n\n### Server Schema\n\n```json\n{\n  \"name\": \"my-server\",\n  \"description\": \"What it does\",\n  \"author\": \"your-github-username\",\n  \"repository\": \"https://github.com/you/your-mcp-server\",\n  \"tags\": [\"relevant\", \"tags\"],\n  \"type\": \"stdio\",\n  \"config\": {\n    \"command\": \"npx\",\n    \"args\": [\"-y\", \"your-mcp-server-package\"]\n  },\n  \"parameters\": {\n    \"param_name\": {\n      \"description\": \"What this parameter is for\",\n      \"required\": true,\n      \"default\": \"optional-default\"\n    }\n  },\n  \"env\": {\n    \"API_KEY\": {\n      \"description\": \"Your API key\",\n      \"required\": true\n    }\n  },\n  \"tools\": [\"tool_1\", \"tool_2\"]\n}\n```\n\n## License\n\nMIT — see [LICENSE](LICENSE).",
       "kicker": "Dev tool · Rust",
       "tier": "selected",
@@ -4161,7 +4422,7 @@
       "private": false,
       "url": "https://github.com/cmbenello/oss-launch",
       "category": "uncategorized",
-      "summary": "Get an open-source project launch-ready: audit, checklist, launch posts, badges.",
+      "summary": "Launch kit for open-source projects: audit, checklist, launch posts, and badges.",
       "description": "Get your open source project launch-ready — audit, checklist, social posts, badges",
       "image": "https://opengraph.githubassets.com/1/cmbenello/oss-launch",
       "homepage": "",
@@ -4194,7 +4455,60 @@
           "author": "ㅊ"
         }
       ],
-      "commitActivity": [],
+      "commitActivity": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
       "readme": "<div align=\"center\">\n\n# oss-launch\n\n**Get your open source project launch-ready.**\n\nAudit, optimize, and generate launch posts for maximum GitHub stars.\n\n[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)\n[![Rust](https://img.shields.io/badge/Built%20with-Rust-orange.svg)](https://www.rust-lang.org)\n\n</div>\n\n---\n\nYou built something cool. Now make sure the world notices. `oss-launch` scans your repo and tells you exactly what to fix, generates ready-to-post launch copy for HN/Reddit/Twitter, and suggests badges for your README.\n\n```\n$ oss-launch audit\n\nLaunch Readiness: my-project\n\n  ✓ README (20+ lines)          10/10\n  ✓ Install section in README   10/10\n  ✓ Usage / Quick Start section 10/10\n  ✗ Visual demo (GIF/screenshot) 0/10\n  ✓ Badges                       5/5\n  ✓ One-liner install command   10/10\n  ✓ LICENSE file                  5/5\n  ...\n\n  Score: 78/91  Grade: B\n\n  To improve:\n    → Add a GIF or screenshot showing the tool in action\n```\n\n## Install\n\n```bash\ncargo install --git https://github.com/cmbenello/oss-launch\n```\n\n## Commands\n\n### `oss-launch audit`\n\nScore your repo's launch readiness on a 91-point scale. Checks README quality, install instructions, demo visuals, license, CI, badges, contributing guide, issue templates, and release workflow.\n\n```bash\noss-launch audit                  # Audit current directory\noss-launch audit /path/to/repo    # Audit a specific repo\noss-launch audit --json           # Machine-readable output\n```\n\n### `oss-launch checklist`\n\nActionable launch checklist with explanations for why each item matters.\n\n```\n$ oss-launch checklist\n\nLaunch Checklist: my-project\n\n  Pre-launch essentials:\n    ✓ README with install + usage + examples  The first thing anyone sees\n    ○ GIF or screenshot in README             Visual demos get 3x more clicks\n    ✓ One-liner install command               cargo install, npm i -g, brew, or curl | sh\n    ✓ LICENSE file                            MIT or Apache-2.0 recommended\n    ✓ Description in package manifest         Shows up in search results\n    ✓ CI passing with green badge             Trust signal — nobody stars broken projects\n\n  Polish:\n    ✓ CONTRIBUTING.md         Lowers the bar for first-time contributors\n    ✓ Issue templates         Bug reports and feature requests\n    ○ Release workflow        Auto-build binaries on tag push\n    ○ CHANGELOG.md            Shows the project is actively maintained\n\n  8/11 complete\n\n  → Ready to launch! Run oss-launch posts to generate posts.\n```\n\n### `oss-launch posts`\n\nGenerate ready-to-copy launch posts for every major platform.\n\n```bash\noss-launch posts                                        # Auto-detect project info\noss-launch posts --url https://github.com/user/repo     # Specify repo URL\noss-launch posts --json                                 # JSON output\n```\n\n**Generates posts for:**\n- **Hacker News** — Show HN title + body\n- **Reddit** — /r/programming, /r/rust, /r/opensource format\n- **Twitter/X** — Concise tweet with hashtags\n- **LinkedIn** — Professional announcement\n\nIncludes the tip: *Best times to post: Tuesday-Thursday, 9-11am ET.*\n\n### `oss-launch badges`\n\nSuggest badges for your README with copy-paste markdown.\n\n```bash\noss-launch badges --url https://github.com/user/repo\n```\n\nSuggests: License, CI status, language, GitHub stars, crates.io/npm badges.\n\n## What Gets Checked\n\n| Check | Points | Why it matters |\n|-------|--------|----------------|\n| README 20+ lines | 10 | First impression — too short = abandoned-looking |\n| Install section | 10 | If people can't install it in 10 seconds, they leave |\n| Usage/examples | 10 | Show don't tell — people need to see it work |\n| Visual demo (GIF) | 10 | GIFs get 3x more engagement than text |\n| One-liner install | 10 | `cargo install` or `curl \\| sh` — frictionless onboarding |\n| Badges | 5 | Trust signals at the top of your README |\n| LICENSE | 5 | No license = nobody can legally use it |\n| Description | 5 | Shows up in GitHub search and social previews |\n| CI pipeline | 5 | Green checkmark = project is maintained |\n| CONTRIBUTING.md | 5 | Lowers the bar for community contributions |\n| Issue templates | 5 | Structured bug reports and feature requests |\n| Release workflow | 5 | Auto-builds binaries = professional project |\n| .gitignore | 3 | Basic hygiene |\n| CHANGELOG | 3 | Signals active maintenance |\n\n## License\n\nMIT — see [LICENSE](LICENSE)."
     },
     {
@@ -4325,7 +4639,7 @@
       "private": false,
       "url": "https://github.com/cmbenello/Pongation",
       "category": "uncategorized",
-      "summary": "Finds the exit to a maze by bouncing a swarm of balls around it until one escapes.",
+      "summary": "Maze solver that bounces a swarm of balls around a maze until one finds the exit.",
       "description": "A method of finding an exit to a maze by bouncing a bunch of balls around the maze",
       "image": "https://opengraph.githubassets.com/1/cmbenello/Pongation",
       "homepage": "",
@@ -4587,7 +4901,7 @@
       "private": false,
       "url": "https://github.com/cmbenello/rust-benchmark-audit",
       "category": "uncategorized",
-      "summary": "Rust code that passes SWE-bench-style tests can still break a project's own safety and style policies. Measures that gap in LLM code-generation benchmarks.",
+      "summary": "Audit of LLM code-generation benchmarks showing that Rust code can pass SWE-bench-style tests and still break a project's own safety and style policies.",
       "description": "Evaluating policy compliance gaps in Rust LLM code generation benchmarks",
       "image": "https://opengraph.githubassets.com/1/cmbenello/rust-benchmark-audit",
       "homepage": "",
@@ -4660,7 +4974,60 @@
           "author": "mjgaughan"
         }
       ],
-      "commitActivity": [],
+      "commitActivity": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        4,
+        12,
+        12,
+        9,
+        9,
+        3,
+        0,
+        1,
+        1,
+        2,
+        3,
+        0,
+        2,
+        0,
+        1,
+        1,
+        7,
+        6,
+        13,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
       "readme": "TODO for pilot:\n[ ] run multi-sb evaluation \n[~] mutate rust-sb filtered rows \n[ ] run rust-sb evaluation \n[ ] write-up of pilot study \n\n# Replication Package\n\n> **Note:** This is a *mostly*-replication package for **\"Is it correct to be 'unsafe'? A pilot study of Rust safety in CodeGen SE benchmarks\"**. A true replication package would subset this directory and remove unused data, scripts, and printouts. These superfluous files are retained for posterity and ongoing development.\n\n---\n\n## `/data` — Benchmark Data & Mutations\n\nAll benchmark datasets and mutations used in the pilot analysis.\n\n| Directory | Contents |\n|---|---|\n| `0_benchmark-sets` | Full versions of the three unmutated benchmarks |\n| `1_manually_sampled_data` | Rows manually sampled from each dataset for project coding policies (per-benchmark and unified) |\n| `2_frozen_mutated_patches` | Claude-mutated sampled patches (`gold standard`, `panic`, `unsafe`, `unwrap`) |\n\n---\n\n## `/pipeline_scripts` — Analysis Pipeline Code\n\nAll code used in the analysis pipeline.\n\n- **`0_data_construction`** — Scripts for checking the presence of policy-risky language within gold standard patches. Includes `per-project-safety-constructs.txt`, which contains manual annotations to project safety policies.\n- **`1_analysis_runs_and_summary`** — Scripts for the analysis pipeline. See the README for more information.\n\n---\n\n## `/results` — Evaluation Harness Outputs\n\n| Directory | Contents |\n|---|---|\n| `20260225_results` | Final policy check results for gold-standard patches |\n| `20260309_harness_eval_results` | All results from the SWE-bench evaluation harness for `multilingual` and `plus-plus` |",
       "title": "Benchmarks Pass, Policies Fail",
       "kicker": "Research · Under review",

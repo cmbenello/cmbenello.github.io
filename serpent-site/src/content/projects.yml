@@ -19,13 +19,13 @@
   title: CrocSort
   kicker: Research · VLDB 2026
   summary: "Parallel external merge sort in Rust that finishes under tight memory budgets where PostgreSQL, DuckDB, and ClickHouse abort, by jointly planning memory and per-phase thread counts."
-  metric: First-authored · VLDB 2026
+  metric: First-author paper at VLDB 2026
   image: /images/projects/es.png
   stack: [Rust, External sorting, Parallelism]
   highlights:
-    - "Skew-resilient range partitioning that reuses the sparse indexes built during run generation"
-    - "Plans memory and run-generation / merge thread counts jointly instead of one global setting"
-    - "Follow-up paper (under review) predicts near-optimal configs on cloud and disaggregated storage"
+    - "Partitions key ranges to resist skew, reusing the sparse indexes built during run generation"
+    - "Plans memory and per-phase thread counts jointly instead of using one global setting"
+    - "Predicts near-optimal configs on cloud and disaggregated storage, in a follow-up paper under review"
   links:
     - { label: Paper code, url: "https://github.com/rotaki/ES" }
 
@@ -39,9 +39,9 @@
   image: /images/projects/gpu-sort.png
   stack: [CUDA, C++, GPUDirect Storage]
   highlights:
-    - "Within ~1% of the NVMe bandwidth floor end to end (~3.3 GB/s)"
-    - "Up to 20.1x faster than DuckDB and 34.5x faster than Polars on sort-heavy workloads"
-    - "Every run verified correct by a sortedness scan and a multiset hash"
+    - "Runs within ~1% of the NVMe bandwidth floor end to end (~3.3 GB/s)"
+    - "Beats DuckDB by up to 20.1x and Polars by up to 34.5x on sort-heavy workloads"
+    - "Verifies every run with a sortedness scan and a multiset hash"
 
 - repo: cmbenello/covtsp
   tier: featured
@@ -50,13 +50,13 @@
   kicker: Optimization · Python
   site: https://cmbenello.github.io/covtsp/
   summary: "Covering-TSP solver for transit networks built on real GTFS timetables. On the London Tube Challenge (all 272 stations) it finds a 16h45m route, an hour under the 17h45m world record, with LP-relaxation bounds to prove solution quality."
-  metric: 60 min under the Tube Challenge record
+  metric: 1 hour under the Tube Challenge record
   image: /images/projects/covtsp.gif
   stack: [Python, Graph search, LP relaxation, GTFS]
   highlights:
-    - "Solved London (16h45m), NYC (21h35m), and Berlin (7h53m) from their GTFS feeds"
-    - "Greedy pairing heuristic plus randomized search; a flow-based LP gives a provable lower bound"
-    - "Time-expanded graphs with 160K+ nodes, built automatically for any city"
+    - "Solves London (16h45m), NYC (21h35m), and Berlin (7h53m) from their GTFS feeds"
+    - "Combines a greedy pairing heuristic with randomized search, and proves a lower bound with a flow-based LP"
+    - "Builds time-expanded graphs with 160K+ nodes automatically for any city"
 
 - repo: cmbenello/bofa_hqla
   tier: featured
@@ -64,13 +64,13 @@
   title: HQLA Risk Platform
   kicker: Work · Bank of America
   summary: "AI risk-optimization platform for Bank of America's HQLA portfolio: competing LLM agents debate macro stress scenarios, which drive a probability-weighted rebalancing optimizer and a news feedback loop."
-  metric: Multi-agent debate → portfolio rebalancing
+  metric: Multi-agent debate drives rebalancing
   image: /images/projects/bofa_hqla.png
   stack: [Python, LLM agents, FastAPI, Next.js]
   highlights:
-    - "Multi-agent debate (MAD) generates and challenges macro stress scenarios"
-    - "Daily UST yield-curve ingestion from market, macro, and news data"
-    - "Next.js scenario explorer, Flask yield-curve dashboard, and React Native monitor"
+    - "Generates and challenges macro stress scenarios with multi-agent debate"
+    - "Ingests daily US Treasury yield curves from market, macro, and news data"
+    - "Ships a Next.js scenario explorer, a Flask yield-curve dashboard, and a React Native monitor"
 
 - repo: cmbenello/leetcode-anki
   tier: featured
@@ -96,7 +96,7 @@
   order: 2
   title: Benchmarks Pass, Policies Fail
   kicker: Research · Under review
-  summary: "Rust code that passes SWE-bench-style tests can still break a project's own safety and style policies. Measures that gap in LLM code-generation benchmarks."
+  summary: "Audit of LLM code-generation benchmarks showing that Rust code can pass SWE-bench-style tests and still break a project's own safety and style policies."
   stack: [Rust, LLM evaluation]
 
 - repo: cmbenello/mcpm
@@ -110,7 +110,7 @@
   tier: selected
   order: 4
   kicker: Dev tool · Rust
-  summary: "Scans a codebase and generates an optimized CLAUDE.md, so Claude Code starts with the context it needs."
+  summary: "CLAUDE.md generator that scans a codebase, so Claude Code starts with the context it needs."
   stack: [Rust, CLI]
 
 - repo: cmbenello/parallel-merge-sort
@@ -125,13 +125,13 @@
   tier: selected
   order: 6
   kicker: Simulation · Python
-  summary: "Finds the exit to a maze by bouncing a swarm of balls around it until one escapes."
+  summary: "Maze solver that bounces a swarm of balls around a maze until one finds the exit."
   stack: [Python]
 
 # ── Archive (listed for summaries; shown in the collapsed list) ───────────────
 
 - repo: cmbenello/oss-launch
-  summary: "Get an open-source project launch-ready: audit, checklist, launch posts, badges."
+  summary: "Launch kit for open-source projects: audit, checklist, launch posts, and badges."
 
 - repo: cmbenello/merge_tactics_RL
   summary: "Minimal 1v1 Merge Tactics arena with baseline bots, built as a self-play RL environment."
@@ -142,15 +142,15 @@
 - repo: cmbenello/query_exec
   summary: "Resource-adaptive query execution engine (CIDR 2025)."
 - repo: cmbenello/finm-325
-  summary: "Coursework for FINM 32500."
+  summary: "FINM 32500 coursework."
 - repo: cmbenello/finm-327
-  summary: "C++ coursework for FINM 32700."
+  summary: "FINM 32700 coursework, in C++."
 - repo: cmbenello/finm-367
-  summary: "Coursework for Risk and Portfolio Management (FINM 36700)."
+  summary: "FINM 36700 coursework: Risk and Portfolio Management."
 - repo: cmbenello/141-discussion
-  summary: "Midterm practice problems for my CMSC 141 discussion sections."
+  summary: "CMSC 141 midterm practice problems for my discussion sections."
 - repo: cmbenello/141-discussion-final
-  summary: "Final-exam practice problems for my CMSC 141 discussion sections."
+  summary: "CMSC 141 final-exam practice problems for my discussion sections."
 - repo: cmbenello/Advent-of-Code
   summary: "Advent of Code solutions."
 - repo: cmbenello/epfl-scripts

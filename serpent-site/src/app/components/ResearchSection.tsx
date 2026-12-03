@@ -1,4 +1,4 @@
-import { RESEARCH_SUMMARY, PUBLICATIONS, ADVISORS } from "../data/page-data";
+import { RESEARCH_SUMMARY, PUBLICATIONS } from "../data/page-data";
 
 type Publication = (typeof PUBLICATIONS)[number];
 
@@ -65,15 +65,7 @@ export default function ResearchSection() {
     <section className="relative z-0 grid gap-x-10 gap-y-8 lg:grid-cols-12">
       <div className="space-y-3 lg:col-span-12 entrance" style={{ animationDelay: "900ms" }}>
         <h2 className="text-2xl sm:text-3xl lg:text-4xl font-semibold tracking-tight">Research</h2>
-        <p className="text-lg sm:text-xl leading-relaxed">
-          {RESEARCH_SUMMARY} Advised by{" "}
-          {ADVISORS.map((advisor, i) => (
-            <span key={advisor.name}>
-              {advisor.name} <span className="opacity-75">({advisor.lab})</span>
-              {i < ADVISORS.length - 1 ? " and " : "."}
-            </span>
-          ))}
-        </p>
+        <p className="max-w-[70ch] text-base sm:text-[17px] leading-[1.7] opacity-90">{RESEARCH_SUMMARY}</p>
       </div>
 
       <div className="lg:col-span-6">

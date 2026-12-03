@@ -1,6 +1,6 @@
 export const ABOUT_PARAGRAPHS = [
-  "I'm a software engineer and systems researcher at the University of Chicago. I just finished a Software Development Engineer internship at AWS on Amazon Redshift's data-sharing query path, and I'll join Chicago Trading Company as a Software Engineering Intern in summer 2027.",
-  "I build large-scale systems, from parallel external sorting in Rust to GPU query processing in CUDA, and I've published in VLDB and CIDR with Prof. Aaron Elmore (UChicago ChiData Lab) and Prof. Anastasia Ailamaki (EPFL DIAS Lab).",
+  "I'm a software engineer and systems researcher at the University of Chicago. I just finished an internship at AWS, where I worked on the Amazon Redshift data-sharing query path. I'll join Chicago Trading Company as a software engineering intern in summer 2027.",
+  "I build data systems, from parallel external sorting in Rust to GPU query processing in CUDA. I've published at VLDB and CIDR with Prof. Aaron Elmore (ChiData Lab, UChicago), and I researched GPU compression with Prof. Anastasia Ailamaki (DIAS Lab, EPFL).",
 ];
 
 // Previous, longer About text:
@@ -10,7 +10,7 @@ export const ABOUT_PARAGRAPHS = [
 export const EDUCATION = [
   {
     school: "University of Chicago",
-    degree: "Master's degree",
+    degree: "MS",
     field: "Financial Mathematics",
     dates: "Jun 2025 - Dec 2027",
     notes: "",
@@ -28,15 +28,15 @@ export const EDUCATION = [
     degree: "",
     field: "",
     dates: "2015 - 2021",
-    notes: "Mathematics: A*; Further Mathematics: A*; Computer Science: D1",
+    notes: "Mathematics A*, Further Mathematics A*, Computer Science D1",
   },
 ];
 
 export const HIGHLIGHTS = [
-  "Incoming SWE Intern, Chicago Trading Company (summer 2027)",
-  "First-author paper at VLDB 2026 (CrocSort)",
-  "2026 Wayne Booth Prize, UChicago's top graduate teaching award",
-  "Three papers under review: sorting, LLM query rewriting, Rust code\u2011gen benchmarks",
+  "Joining Chicago Trading Company as a software engineering intern in summer 2027",
+  "Published CrocSort at VLDB 2026 as first author",
+  "Won the 2026 Wayne Booth Prize, UChicago's top graduate teaching award",
+  "Submitted three papers now under review: sorting, query rewriting, code generation",
 ];
 
 // Previous "Current Work" list:
@@ -56,21 +56,21 @@ export const EXPERIENCE = [
     company: "Chicago Trading Company",
     dates: "Summer 2027",
     logo: "/logos/ctc.png",
-    description: "Incoming software engineering intern in Chicago.",
+    description: "Joining the Chicago office as a software engineering intern in summer 2027.",
     highlights: [],
     skills: [],
   },
   {
     title: "Software Development Engineer Intern",
     company: "AWS Redshift",
-    dates: "Aug 2026 - Nov 2026",
+    dates: "Aug – Nov 2026",
     logo: "/logos/aws.png",
     description:
-      "Made Redshift data sharing hold up under concurrency by moving shared-table metadata linking to after workload-management admission.",
+      "Made Redshift data sharing hold up under concurrency by moving shared-table metadata linking after workload-management admission.",
     highlights: [
-      "Over 10x lower median planning time in a 200-stream TPC-DS benchmark",
-      "Shipped as a 9-change C/C++ stack behind config flags, with zero result differences across a 185,000-query cross-cluster comparison",
-      "Link-once follow-up cut median client latency by roughly a third to a half",
+      "Cut median planning time more than 10x in a 200-stream TPC-DS benchmark",
+      "Shipped the fix as 9 C/C++ changes behind config flags, with zero result differences across 185,000 queries",
+      "Designed a link-once follow-up that cut median client latency by a third to a half",
     ],
     skills: ["C++", "Query Optimization", "Distributed Systems", "Concurrency"],
     papers: [
@@ -80,14 +80,14 @@ export const EXPERIENCE = [
   {
     title: "Database Research Assistant",
     company: "ChiData Research Lab",
-    dates: "Apr 2023 - Present",
+    dates: "Apr 2023 – Present",
     logo: "/logos/chidata.png",
     description:
-      "External sorting and query execution research with Prof. Aaron Elmore: two published papers (VLDB, CIDR) and one under review.",
+      "Published two papers (VLDB, CIDR) on external sorting and query execution with Prof. Aaron Elmore, with a third under review.",
     highlights: [
-      "First author of CrocSort (VLDB 2026): finishes under memory budgets where PostgreSQL, DuckDB, and ClickHouse abort",
-      "Predicting near-optimal sort configurations on cloud and disaggregated hardware, within ~3% of optimal",
-      "Small String Optimization: 3x faster random access and 40% less memory",
+      "Co-developed CrocSort (VLDB 2026, first author), which finishes under memory budgets where PostgreSQL, DuckDB, and ClickHouse abort",
+      "Predicted sort configurations within ~3% of optimal on cloud and disaggregated hardware",
+      "Implemented small-string optimization for 3x faster random access and 40% less memory",
     ],
     skills: ["Rust", "Databases", "Parallel Programming", "Performance Modelling"],
     papers: [
@@ -99,28 +99,28 @@ export const EXPERIENCE = [
   {
     title: "Software Engineering Intern",
     company: "Alter Domus",
-    dates: "Mar - Aug 2026",
+    dates: "Mar – Aug 2026",
     logo: "/logos/alterdomus.png",
     description:
       "Made the LLM systems behind a financial asset-management platform more accurate, cheaper, and faster.",
     highlights: [
-      "Extraction accuracy on 100+ page financial filings from ~50% to 92-97%",
-      "5x lower inference cost through context optimization and pipeline restructuring",
-      "LLM-as-a-judge benchmarks for faithfulness, numerical accuracy, and completeness",
+      "Raised extraction accuracy on 100+ page financial filings from ~50% to 92–97%",
+      "Cut inference cost 5x by optimizing context and restructuring the pipeline",
+      "Built LLM-as-a-judge benchmarks for faithfulness, numerical accuracy, and completeness",
     ],
     skills: ["Python", "LLM Evaluation", "RAG", "Document Processing"],
   },
   {
     title: "Machine Learning Engineer Intern",
     company: "PayPal",
-    dates: "Mar - Jun 2026",
+    dates: "Mar – Jun 2026",
     logo: "/logos/paypal.png",
     description:
       "Built a self-supervised transaction foundation model so one pretrained model could replace per-market fraud models in new markets.",
     highlights: [
-      "AUC 0.974 / F1 0.822 on downstream fraud detection at a 0.12% fraud rate",
-      "87 ablations on a SLURM cluster; per-field masking alone added +1.9% AUC and +16.8% F1",
-      "Cold start: AUC 0.65 from just 50 labeled users, where the XGBoost baseline was at chance",
+      "Reached AUC 0.974 and F1 0.822 on fraud detection at a 0.12% fraud rate",
+      "Ran 87 ablations on a SLURM cluster; per-field masking alone added 1.9% AUC and 16.8% F1",
+      "Beat the XGBoost baseline on cold start: AUC 0.65 from 50 labeled users, where XGBoost was at chance",
     ],
     skills: ["PyTorch", "Transformers", "Self-Supervised Learning", "SLURM"],
   },
@@ -128,14 +128,14 @@ export const EXPERIENCE = [
   {
     title: "Machine Learning Engineer Intern",
     company: "Bank of America",
-    dates: "Sept - Dec 2025",
+    dates: "Sep – Dec 2025",
     logo: "/logos/bofa.png",
     description:
       "Built AI infrastructure for managing Bank of America's HQLA (high-quality liquid assets) portfolio.",
     highlights: [
-      "Multi-agent LLM debate that generates and stress-tests macro scenarios into portfolio reallocations",
-      "Daily US Treasury yield-curve pipeline from market, macro, and news data",
-      "FastAPI service with Next.js, Flask, and React Native front ends",
+      "Built a multi-agent LLM debate that turns stress-tested macro scenarios into portfolio reallocations",
+      "Ingested market, macro, and news data into a daily US Treasury yield-curve pipeline",
+      "Exposed the platform through FastAPI, with Next.js, Flask, and React Native front ends",
     ],
     skills: ["LLM Agents", "Python", "Risk Modeling", "Next.js"],
     link: { label: "View Repository", url: "https://github.com/cmbenello/bofa_hqla" },
@@ -143,23 +143,23 @@ export const EXPERIENCE = [
   {
     title: "GPU Systems Researcher",
     company: "EPFL",
-    dates: "Jun - Sep 2025",
+    dates: "Jun – Sep 2025",
     logo: "/logos/epfl.png",
     description:
-      "GPU-accelerated compression for analytical databases at EPFL's DIAS Lab with Prof. Anastasia Ailamaki.",
+      "Researched GPU-accelerated compression for analytical databases with Prof. Anastasia Ailamaki at EPFL's DIAS Lab.",
     highlights: [
-      "Macroblock-based GPU decompression made out-of-memory queries 1.5-3x faster",
-      "Cost models across I/O, decompression, and compute that started a new research direction",
+      "Sped up out-of-memory queries 1.5–3x with macroblock-based GPU decompression",
+      "Built cost models across I/O, decompression, and compute that started a new research direction",
     ],
     skills: ["CUDA", "C++", "Python", "GPU Computing"],
   },
   {
     title: "Teaching Assistant",
     company: "UChicago CS & Mathematics",
-    dates: "Sep 2022 - March 2026",
+    dates: "Sep 2022 – Mar 2026",
     logo: "/logos/uchicago-cs.jpg",
     description:
-      "Won the 2026 Wayne Booth Prize, UChicago's top graduate teaching award, after TAing 11 CS and math course-sections.",
+      "Won the 2026 Wayne Booth Prize, UChicago's top graduate teaching award, after TAing 11 CS and math course sections.",
     highlights: [],
     courses: [
       "Database Systems (Head TA, 3x)",
@@ -173,7 +173,7 @@ export const EXPERIENCE = [
   {
     title: "Lead Residential Assistant",
     company: "University of Chicago",
-    dates: "2022 -2024",
+    dates: "2022 – 2024",
     logo: "/logos/uchicago.png",
     description:
       "Led 8 RAs over three summers supporting ~1,000 high-school students in UChicago's summer programme.",
@@ -186,11 +186,11 @@ export const EXPERIENCE = [
   {
     title: "Business Analyst",
     company: "TSM",
-    dates: "Jul - Sep 2023",
+    dates: "Jul – Sep 2023",
     logo: "/logos/tsm.png",
-    description: "Business strategy internship at a leading esports organization.",
+    description: "Worked on business strategy at TSM, a leading esports organization.",
     highlights: [
-      "Sole subject-matter expert on a new-title entry strategy, presented to executives",
+      "Presented a new-title entry strategy to executives as the sole subject-matter expert",
       "Directed three video campaigns at 6.5x the channel's usual viewership (2.3M subscribers)",
     ],
     skills: ["Market Research", "Strategy", "Content Strategy"],
@@ -198,7 +198,7 @@ export const EXPERIENCE = [
 ];
 
 export const RESEARCH_SUMMARY =
-  "Database internals, external sorting, and GPU data processing.";
+  "I research database internals, external sorting, and GPU data processing with Prof. Aaron Elmore (ChiData Lab, UChicago). At EPFL, I researched GPU compression with Prof. Anastasia Ailamaki (DIAS Lab).";
 
 // Previous Research Focus / Highlights lists (shown in full before Dec 2026):
 // Focus: "Large-scale data processing", "Database internals", "High-performance systems", "GPU-accelerated compression"
@@ -245,11 +245,6 @@ export const PUBLICATIONS = [
     note: "",
     link: "https://vldb.org/cidrdb/papers/2025/p2-otaki.pdf",
   },
-];
-
-export const ADVISORS = [
-  { name: "Prof. Aaron Elmore", lab: "ChiData Lab, UChicago" },
-  { name: "Prof. Anastasia Ailamaki", lab: "DIAS Lab, EPFL" },
 ];
 
 export const formatMetaLine = (parts: Array<string | undefined>) =>

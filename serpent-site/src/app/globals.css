@@ -1,8 +1,5 @@
 @import "tailwindcss";
 
-/* Screens tall enough for the largest type without panels overflowing. */
-@custom-variant tall (@media (min-height: 860px));
-
 :root {
   --background: #ffffff;
   --foreground: #171717;
