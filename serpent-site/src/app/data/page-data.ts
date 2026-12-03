@@ -1,7 +1,11 @@
 export const ABOUT_PARAGRAPHS = [
-  "I'm a software engineer and systems researcher at the University of Chicago. I recently finished a Software Development Engineer internship at Amazon Web Services in Palo Alto, working on Amazon Redshift's data-sharing query path, and I'll be joining Chicago Trading Company as a Software Engineering Intern in summer 2027. My background spans database internals, high-performance computing, and full-stack development.",
-  "I design and implement large-scale systems - from parallel sorting algorithms in Rust to GPU-accelerated query processing in CUDA to production AI pipelines in Python. I've published in VLDB and CIDR, working with Professor Aaron Elmore at UChicago's ChiData Lab and Professor Anastasia Ailamaki at EPFL's DIAS Lab.",
+  "I'm a software engineer and systems researcher at the University of Chicago. I just finished a Software Development Engineer internship at AWS on Amazon Redshift's data-sharing query path, and I'll join Chicago Trading Company as a Software Engineering Intern in summer 2027.",
+  "I build large-scale systems, from parallel external sorting in Rust to GPU query processing in CUDA, and I've published in VLDB and CIDR with Prof. Aaron Elmore (UChicago ChiData Lab) and Prof. Anastasia Ailamaki (EPFL DIAS Lab).",
 ];
+
+// Previous, longer About text:
+// "I'm a software engineer and systems researcher at the University of Chicago. I recently finished a Software Development Engineer internship at Amazon Web Services in Palo Alto, working on Amazon Redshift's data-sharing query path, and I'll be joining Chicago Trading Company as a Software Engineering Intern in summer 2027. My background spans database internals, high-performance computing, and full-stack development."
+// "I design and implement large-scale systems - from parallel sorting algorithms in Rust to GPU-accelerated query processing in CUDA to production AI pipelines in Python. I've published in VLDB and CIDR, working with Professor Aaron Elmore at UChicago's ChiData Lab and Professor Anastasia Ailamaki at EPFL's DIAS Lab."
 
 export const EDUCATION = [
   {
@@ -28,14 +32,20 @@ export const EDUCATION = [
   },
 ];
 
-export const CURRENT_WORK = [
-  "Incoming Software Engineering Intern at Chicago Trading Company (summer 2027)",
-  "Research: a controlled study of LLM-based SQL query rewriting (under review)",
-  "Research: adaptive sort configuration across disaggregated and cloud-native hardware",
-  "Research: GPU-accelerated compression for analytical databases",
-  "Research: a policy gap in Rust LLM code-generation benchmarks (under review)",
-  "CovTSP: near-optimal transit coverage solver using real GTFS network data",
+export const HIGHLIGHTS = [
+  "Incoming SWE Intern, Chicago Trading Company (summer 2027)",
+  "First-author paper at VLDB 2026 (CrocSort)",
+  "2026 Wayne Booth Prize, UChicago's top graduate teaching award",
+  "Three papers under review: sorting, LLM query rewriting, Rust code\u2011gen benchmarks",
 ];
+
+// Previous "Current Work" list:
+// "Incoming Software Engineering Intern at Chicago Trading Company (summer 2027)",
+// "Research: a controlled study of LLM-based SQL query rewriting (under review)",
+// "Research: adaptive sort configuration across disaggregated and cloud-native hardware",
+// "Research: GPU-accelerated compression for analytical databases",
+// "Research: a policy gap in Rust LLM code-generation benchmarks (under review)",
+// "CovTSP: near-optimal transit coverage solver using real GTFS network data",
 
 // Short versions: one line of context, then 2-3 specifics. The full-length
 // text for every entry is kept in the commented archive at the bottom of this
@@ -187,20 +197,17 @@ export const EXPERIENCE = [
   },
 ];
 
-export const RESEARCH_FOCUS = [
-  "Large-scale data processing",
-  "Database internals",
-  "High-performance systems",
-  "GPU-accelerated compression",
-];
+export const RESEARCH_SUMMARY =
+  "Database internals, external sorting, and GPU data processing.";
 
-export const RESEARCH_HIGHLIGHTS = [
-  "Predictive modelling for CrocSort configuration on disaggregated and cloud-native hardware - finding diminishing returns in thread counts and near-optimal config selection without brute-force sweeps",
-  "Resource-adaptive query execution with paged memory management",
-  "GPU-accelerated compression: decompression strategies, workload modelling, and cost-based trade-offs",
-  "Policy gap in Rust code generation benchmarks: showing that code passing SWE-bench tests can still violate project-defined safety and style policies",
-  "Exploring external sort on GPUs, disaggregated hardware, and cloud-native environments - understanding how storage/compute separation and elastic resources reshape sorting performance",
-];
+// Previous Research Focus / Highlights lists (shown in full before Dec 2026):
+// Focus: "Large-scale data processing", "Database internals", "High-performance systems", "GPU-accelerated compression"
+// Highlights:
+// "Predictive modelling for CrocSort configuration on disaggregated and cloud-native hardware - finding diminishing returns in thread counts and near-optimal config selection without brute-force sweeps",
+// "Resource-adaptive query execution with paged memory management",
+// "GPU-accelerated compression: decompression strategies, workload modelling, and cost-based trade-offs",
+// "Policy gap in Rust code generation benchmarks: showing that code passing SWE-bench tests can still violate project-defined safety and style policies",
+// "Exploring external sort on GPUs, disaggregated hardware, and cloud-native environments - understanding how storage/compute separation and elastic resources reshape sorting performance",
 
 export const PUBLICATIONS = [
   {
@@ -241,8 +248,8 @@ export const PUBLICATIONS = [
 ];
 
 export const ADVISORS = [
-  "Professor Aaron Elmore (ChiData Lab, University of Chicago)",
-  "Professor Anastasia Ailamaki (DIAS Lab, EPFL)",
+  { name: "Prof. Aaron Elmore", lab: "ChiData Lab, UChicago" },
+  { name: "Prof. Anastasia Ailamaki", lab: "DIAS Lab, EPFL" },
 ];
 
 export const formatMetaLine = (parts: Array<string | undefined>) =>

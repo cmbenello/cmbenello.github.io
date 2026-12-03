@@ -296,7 +296,7 @@ function ArrowIcon({ className = "" }: { className?: string }) {
 }
 
 function Kicker({ children }: { children: ReactNode }) {
-  return <p className="text-[11px] uppercase tracking-[0.22em] opacity-60">{children}</p>;
+  return <p className="text-[11px] uppercase tracking-[0.22em] opacity-75">{children}</p>;
 }
 
 function Metric({ children }: { children: ReactNode }) {
@@ -310,7 +310,7 @@ function Metric({ children }: { children: ReactNode }) {
 
 function Stack({ items }: { items?: string[] }) {
   if (!items?.length) return null;
-  return <p className="text-[11px] tracking-wide opacity-55">{items.join(" · ")}</p>;
+  return <p className="text-[11px] tracking-wide opacity-70">{items.join(" · ")}</p>;
 }
 
 function ProjectImage({ project, className = "" }: { project: Project; className?: string }) {
@@ -359,7 +359,7 @@ function CardShell({
 
 function LiveBadge() {
   return (
-    <span className="inline-flex shrink-0 items-center gap-1 text-[11px] uppercase tracking-[0.2em] opacity-60 transition-opacity group-hover:opacity-100">
+    <span className="inline-flex shrink-0 items-center gap-1 text-[11px] uppercase tracking-[0.2em] opacity-75 transition-opacity group-hover:opacity-100">
       Live site <ArrowIcon className="h-3 w-3" />
     </span>
   );
@@ -408,7 +408,7 @@ function HeroCard({ project, onOpen }: { project: Project; onOpen: OpenHandler }
             {project.metric && <Metric>{project.metric}</Metric>}
             <Stack items={project.stack} />
           </div>
-          <span className="inline-flex items-center gap-1 text-xs uppercase tracking-[0.2em] opacity-60 transition-opacity group-hover:opacity-100">
+          <span className="inline-flex items-center gap-1 text-xs uppercase tracking-[0.2em] opacity-75 transition-opacity group-hover:opacity-100">
             {project.site ? "Live site" : "Details"} <ArrowIcon className="h-3.5 w-3.5" />
           </span>
         </div>
@@ -616,7 +616,7 @@ export default function ProjectsSection({ data }: ProjectsSectionProps) {
       <div className="flex flex-wrap items-end justify-between gap-4 pj-reveal-header">
         <div className="space-y-1.5">
           <h2 className="text-2xl font-semibold tracking-tight sm:text-3xl lg:text-4xl">Projects</h2>
-          <p className="text-sm opacity-60">Research systems, tools, and things I built to scratch an itch.</p>
+          <p className="text-base opacity-80">Research systems, tools, and things I built to scratch an itch.</p>
         </div>
         {contributions ? (
           <button
@@ -627,7 +627,7 @@ export default function ProjectsSection({ data }: ProjectsSectionProps) {
           >
             <div className="text-right">
               <p className="text-sm font-semibold tabular-nums">{contributionTotal.toLocaleString()}</p>
-              <p className="whitespace-nowrap text-[10px] uppercase tracking-[0.22em] opacity-60">contributions this year</p>
+              <p className="whitespace-nowrap text-[10px] uppercase tracking-[0.22em] opacity-70">contributions this year</p>
             </div>
             <svg
               aria-hidden="true"
@@ -670,7 +670,7 @@ export default function ProjectsSection({ data }: ProjectsSectionProps) {
       {/* Selected: text cards */}
       {selected.length > 0 && (
         <div className="space-y-4">
-          <h3 className="text-xs uppercase tracking-[0.32em] opacity-65 pj-reveal-header">More projects</h3>
+          <h3 className="text-xs uppercase tracking-[0.32em] opacity-75 pj-reveal-header">More projects</h3>
           <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
             {selected.map((project) => (
               <div key={project.repo} className="pj-reveal-card" style={reveal()}>
@@ -688,7 +688,7 @@ export default function ProjectsSection({ data }: ProjectsSectionProps) {
             type="button"
             onClick={() => setArchiveOpen((v) => !v)}
             aria-expanded={archiveOpen}
-            className="flex w-full items-center gap-3 py-2 text-left text-xs uppercase tracking-[0.32em] opacity-65 transition-opacity hover:opacity-100"
+            className="flex w-full items-center gap-3 py-2 text-left text-xs uppercase tracking-[0.32em] opacity-75 transition-opacity hover:opacity-100"
           >
             <span>All repositories</span>
             <span className="opacity-60">{archive.length}</span>
@@ -714,9 +714,9 @@ export default function ProjectsSection({ data }: ProjectsSectionProps) {
                     <span className="truncate font-medium opacity-90 group-hover:underline group-hover:underline-offset-4">
                       {titleOf(project)}
                     </span>
-                    <span className="hidden truncate opacity-60 sm:block">{summaryOf(project)}</span>
-                    <span className="hidden truncate text-xs opacity-50 sm:block">{project.language}</span>
-                    <span className="text-right text-xs tabular-nums opacity-50">{yearOf(project)}</span>
+                    <span className="hidden truncate opacity-75 sm:block">{summaryOf(project)}</span>
+                    <span className="hidden truncate text-xs opacity-65 sm:block">{project.language}</span>
+                    <span className="text-right text-xs tabular-nums opacity-65">{yearOf(project)}</span>
                   </a>
                 </li>
               ))}
@@ -806,7 +806,7 @@ export default function ProjectsSection({ data }: ProjectsSectionProps) {
                   {activeProject.metric && <Metric>{activeProject.metric}</Metric>}
                   <Stack items={activeProject.stack} />
                   {activeProject.pushedAt && (
-                    <span className="text-[11px] tracking-wide opacity-45">Last updated {activeProject.pushedAt}</span>
+                    <span className="text-[11px] tracking-wide opacity-60">Last updated {activeProject.pushedAt}</span>
                   )}
                 </div>
               </div>
@@ -824,7 +824,7 @@ export default function ProjectsSection({ data }: ProjectsSectionProps) {
 
               {readmeBlocks.length ? (
                 <div className="rounded-2xl p-5" style={{ border: "1px solid var(--panel-border)" }}>
-                  <p className="text-xs uppercase tracking-[0.26em] opacity-60">README</p>
+                  <p className="text-xs uppercase tracking-[0.26em] opacity-70">README</p>
                   <div className="mt-3 space-y-3 text-sm opacity-85">{readmeBlocks}</div>
                 </div>
               ) : null}
@@ -859,7 +859,7 @@ export default function ProjectsSection({ data }: ProjectsSectionProps) {
           >
             <div className="flex items-center justify-between px-6 py-4" style={{ borderBottom: "1px solid var(--panel-border)" }}>
               <div>
-                <p className="text-xs uppercase tracking-[0.28em] opacity-60">{data.user ?? "cmbenello"}</p>
+                <p className="text-xs uppercase tracking-[0.28em] opacity-70">{data.user ?? "cmbenello"}</p>
                 <h3 className="text-2xl font-semibold">Activity</h3>
               </div>
               <button
@@ -877,7 +877,7 @@ export default function ProjectsSection({ data }: ProjectsSectionProps) {
             >
               <div className="flex items-baseline gap-2">
                 <span className="text-3xl font-semibold tabular-nums">{contributionTotal.toLocaleString()}</span>
-                <span className="text-sm opacity-55">contributions this year</span>
+                <span className="text-sm opacity-70">contributions this year</span>
               </div>
 
               {contributionWeeks.length > 0 && (
@@ -945,7 +945,7 @@ export default function ProjectsSection({ data }: ProjectsSectionProps) {
 
               {recentActivity.length > 0 && (
                 <div>
-                  <p className="mb-3 text-xs uppercase tracking-[0.28em] opacity-65">Recent Activity</p>
+                  <p className="mb-3 text-xs uppercase tracking-[0.28em] opacity-75">Recent Activity</p>
                   <ul className="space-y-2.5">
                     {recentActivity.map((commit, i) => (
                       <li
@@ -953,7 +953,7 @@ export default function ProjectsSection({ data }: ProjectsSectionProps) {
                         className="grid gap-x-3 text-xs"
                         style={{ gridTemplateColumns: "5rem auto 1fr 3rem" }}
                       >
-                        <span className="self-start pt-px tabular-nums opacity-40">{commit.date}</span>
+                        <span className="self-start pt-px tabular-nums opacity-55">{commit.date}</span>
                         <span className="self-start truncate pt-px opacity-70">{commit.projectName}</span>
                         <a
                           href={commit.url}
@@ -963,7 +963,7 @@ export default function ProjectsSection({ data }: ProjectsSectionProps) {
                         >
                           {commit.message}
                         </a>
-                        <span className="self-start pt-px text-right font-mono opacity-30">{commit.sha}</span>
+                        <span className="self-start pt-px text-right font-mono opacity-45">{commit.sha}</span>
                       </li>
                     ))}
                   </ul>

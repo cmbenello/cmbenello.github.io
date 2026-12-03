@@ -89,7 +89,7 @@ export default function ExperienceTimeline({
                   >
                     {entry.title}
                   </span>
-                  <span className="block text-sm opacity-55">
+                  <span className="block text-sm opacity-70">
                     {entry.company}
                     <span className="mx-1.5 opacity-40">·</span>
                     {entry.dates}
@@ -116,7 +116,7 @@ export default function ExperienceTimeline({
               )}
               <div>
                 <h3 className="text-2xl font-semibold tracking-tight">{selected.title}</h3>
-                <p className="mt-0.5 text-base opacity-65">
+                <p className="mt-0.5 text-base opacity-75">
                   {selected.company}
                   <span className="mx-2 opacity-40">·</span>
                   {selected.dates}
@@ -144,7 +144,7 @@ export default function ExperienceTimeline({
 
             {selected.courses && selected.courses.length > 0 && (
               <div className="mt-5">
-                <p className="mb-2 text-xs uppercase tracking-[0.2em] opacity-50">
+                <p className="mb-2 text-xs uppercase tracking-[0.2em] opacity-65">
                   Classes TA'd
                 </p>
                 <ul className="space-y-1.5 text-sm leading-relaxed opacity-80">
@@ -163,7 +163,7 @@ export default function ExperienceTimeline({
 
             <div className="mt-auto pt-6">
               {selected.skills.length > 0 && (
-                <p className="mb-2 text-xs uppercase tracking-[0.2em] opacity-50">
+                <p className="mb-2 text-xs uppercase tracking-[0.2em] opacity-65">
                   Skills
                 </p>
               )}
@@ -194,7 +194,7 @@ export default function ExperienceTimeline({
               )}
               {selected.papers && selected.papers.length > 0 && (
                 <div className="mt-5">
-                  <p className="mb-2 text-xs uppercase tracking-[0.2em] opacity-50">Papers</p>
+                  <p className="mb-2 text-xs uppercase tracking-[0.2em] opacity-65">Papers</p>
                   <div className="flex flex-wrap gap-2">
                     {selected.papers.map((paper) => (
                       <div key={paper.label} className="flex items-center gap-1.5">
@@ -213,7 +213,7 @@ export default function ExperienceTimeline({
                           </a>
                         ) : (
                           <span
-                            className="inline-flex items-center gap-2 rounded-lg border px-3.5 py-2 text-sm opacity-50 cursor-default"
+                            className="inline-flex items-center gap-2 rounded-lg border px-3.5 py-2 text-sm opacity-70 cursor-default"
                             style={{ borderColor: "var(--panel-border)" }}
                           >
                             <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
@@ -223,12 +223,12 @@ export default function ExperienceTimeline({
                           </span>
                         )}
                         {paper.note && (
-                          <span className="rounded-full border px-2 py-0.5 text-xs opacity-60" style={{ borderColor: "var(--panel-border)" }}>
+                          <span className="rounded-full border px-2 py-0.5 text-xs opacity-75" style={{ borderColor: "var(--panel-border)" }}>
                             {paper.note}
                           </span>
                         )}
                         {paper.wip && (
-                          <span className="rounded-full border px-2 py-0.5 text-xs opacity-60" style={{ borderColor: "var(--accent-3)", color: "var(--accent-3)" }}>
+                          <span className="rounded-full border px-2 py-0.5 text-xs opacity-75" style={{ borderColor: "var(--accent-3)", color: "var(--accent-3)" }}>
                             WIP
                           </span>
                         )}

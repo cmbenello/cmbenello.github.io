@@ -25,7 +25,7 @@ import FluidWaveBackground from "./FluidWaveBackground";
 const NAV_ITEMS = [
   { label: "About" },
   { label: "Experience" },
-  { label: "Research + Publications" },
+  { label: "Research" },
   { label: "Projects" },
 ];
 
@@ -372,13 +372,19 @@ export default function PageShell({ children }: PageShellProps) {
         stroke: "rgba(230, 225, 216, 0.55)",
         mist: "rgba(230, 225, 216, 0.22)",
       };
+  // Readability over the animated backgrounds: a light wash of the page colour
+  // dims the busiest detail, and a halo in the same colour separates each
+  // glyph from whatever is behind it. Both stay translucent so the
+  // backgrounds still read through.
+  const haloRgb = isLight ? "246, 231, 198" : "30, 33, 40";
   const contentPanelStyle = {
     textShadow: isLight
-      ? "0 1px 3px rgba(0, 0, 0, 0.12), 0 1px 12px rgba(0, 0, 0, 0.08)"
-      : "0 1px 3px rgba(0, 0, 0, 0.5), 0 2px 16px rgba(0, 0, 0, 0.4)",
+      ? `0 0 1px rgba(${haloRgb}, 0.9), 0 0 6px rgba(${haloRgb}, 0.9), 0 0 16px rgba(${haloRgb}, 0.7)`
+      : `0 0 1px rgba(${haloRgb}, 0.9), 0 0 6px rgba(${haloRgb}, 0.85), 0 0 18px rgba(${haloRgb}, 0.65)`,
   } as const;
   const contentScrimStyle = {
-    backgroundImage: "none",
+    backgroundColor: `rgba(${haloRgb}, ${isLight ? 0.38 : 0.34})`,
+    transition: "background-color 700ms ease",
   } as const;
   const navStep = NAV_BUTTON_SIZE + NAV_STACK_GAP;
   const navProgress = activeIndex;
