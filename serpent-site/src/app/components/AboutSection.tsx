@@ -4,7 +4,20 @@ export default function AboutSection() {
   return (
     <section className="grid gap-x-10 gap-y-6 lg:grid-cols-12">
       <div className="lg:col-span-12 space-y-3">
-        <p className="text-xs sm:text-sm uppercase tracking-[0.35em] opacity-75 entrance" style={{ animationDelay: "900ms" }}>01 About</p>
+        <div className="flex items-center justify-between gap-4 entrance" style={{ animationDelay: "900ms" }}>
+          <p className="text-xs sm:text-sm uppercase tracking-[0.35em] opacity-75">01 About</p>
+          {/* The simple, quick-to-skim version of the site; it links back here. */}
+          <a
+            href="/job"
+            className="-my-2 inline-flex items-center gap-2 rounded-lg border px-4 py-2 text-sm opacity-85 transition-opacity duration-150 hover:opacity-100"
+            style={{ borderColor: "var(--panel-border)" }}
+          >
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" aria-hidden="true">
+              <path d="M4 6h16M4 12h16M4 18h10" />
+            </svg>
+            Simple version
+          </a>
+        </div>
         <h1 className="text-4xl sm:text-5xl font-semibold tracking-tight entrance" style={{ animationDelay: "1050ms" }}>
           Charles Benello
         </h1>
