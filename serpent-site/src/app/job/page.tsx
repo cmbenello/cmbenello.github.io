@@ -40,10 +40,6 @@ const BIO_NAMES = new RegExp(`(${Object.keys(BIO_LINKS).join("|")})`);
 // Roles that only the full version shows.
 const OMITTED_ROLES = ["Lead Residential Assistant", "Business Analyst"];
 
-// Charles doesn't want this internship mentioned here for now, so its role and
-// any sentence of the About text that names it are left out.
-const HIDDEN_COMPANY = "Chicago Trading Company";
-
 // The projects on the resume, in the same order.
 const RESUME_PROJECTS = ["cmbenello/gpu-research", "cmbenello/covtsp"];
 
@@ -64,16 +60,19 @@ const publications = [
   ...PUBLICATIONS.filter((pub) => !isPublished(pub.venue)),
 ];
 
+// This page covers finished and current work only. Incoming roles stay on the
+// full version, along with any sentence of the About text that names them.
+const isIncoming = (role: { title: string }) => /incoming/i.test(role.title);
+const incomingCompanies = EXPERIENCE.filter(isIncoming).map((role) => role.company);
+
 const about = ABOUT_PARAGRAPHS.map((paragraph) =>
   paragraph
     .split(/(?<=\.) /)
-    .filter((sentence) => !sentence.includes(HIDDEN_COMPANY))
+    .filter((sentence) => !incomingCompanies.some((company) => sentence.includes(company)))
     .join(" "),
 );
 
-const roles = EXPERIENCE.filter(
-  (role) => role.company !== HIDDEN_COMPANY && !OMITTED_ROLES.includes(role.title),
-);
+const roles = EXPERIENCE.filter((role) => !isIncoming(role) && !OMITTED_ROLES.includes(role.title));
 
 const projects = (projectsData.projects as Project[])
   .filter((p) => RESUME_PROJECTS.includes(p.repo) && !p.private)
