@@ -1,7 +1,10 @@
 export const ABOUT_PARAGRAPHS = [
-  "I'm a software engineer and systems researcher at the University of Chicago. I just finished an internship at AWS, where I worked on the Amazon Redshift data-sharing query path. I'll join Chicago Trading Company as a software engineering intern in summer 2027.",
+  "I'm a software engineer and systems researcher at the University of Chicago. I just finished an internship at AWS, where I worked on the Amazon Redshift data-sharing query path.",
   "I build data systems, from parallel external sorting in Rust to GPU query processing in CUDA. I've published at VLDB and CIDR with Prof. Aaron Elmore (ChiData Lab, UChicago), and I researched GPU compression with Prof. Anastasia Ailamaki (DIAS Lab, EPFL).",
 ];
+
+// Until Dec 31 2026 the first line ended with:
+// "I'll join Chicago Trading Company as a software engineering intern in summer 2027."
 
 // Before the Dec 3 2026 rewrite for scanning (fsdatalab "readable text" rules):
 // "I'm a software engineer and systems researcher at the University of Chicago. I just finished a Software Development Engineer internship at AWS on Amazon Redshift's data-sharing query path, and I'll join Chicago Trading Company as a Software Engineering Intern in summer 2027."
@@ -38,11 +41,13 @@ export const EDUCATION = [
 ];
 
 export const HIGHLIGHTS = [
-  "Joining Chicago Trading Company as a software engineering intern in summer 2027",
   "Published CrocSort at VLDB 2026 as first author",
   "Won the 2026 Wayne Booth Prize, UChicago's top graduate teaching award",
   "Submitted three papers now under review: sorting, query rewriting, code generation",
 ];
+
+// Until Dec 31 2026, first in this list:
+// "Joining Chicago Trading Company as a software engineering intern in summer 2027",
 
 // Before the Dec 3 2026 rewrite for scanning (fsdatalab "readable text" rules):
 // "Incoming SWE Intern, Chicago Trading Company (summer 2027)",
@@ -64,15 +69,16 @@ export const HIGHLIGHTS = [
 // The first short version (dates, descriptions, bullets before the Dec 3 2026
 // rewrite for scanning) is kept in EXPERIENCE_SHORT_V1, also at the bottom.
 export const EXPERIENCE = [
-  {
-    title: "Software Engineering Intern (Incoming)",
-    company: "Chicago Trading Company",
-    dates: "Summer 2027",
-    logo: "/logos/ctc.png",
-    description: "Joining the Chicago office as a software engineering intern in summer 2027.",
-    highlights: [],
-    skills: [],
-  },
+  // Until Dec 31 2026, first in this list:
+  // {
+  //   title: "Software Engineering Intern (Incoming)",
+  //   company: "Chicago Trading Company",
+  //   dates: "Summer 2027",
+  //   logo: "/logos/ctc.png",
+  //   description: "Joining the Chicago office as a software engineering intern in summer 2027.",
+  //   highlights: [],
+  //   skills: [],
+  // },
   {
     title: "Software Development Engineer Intern",
     company: "AWS Redshift",
