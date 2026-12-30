@@ -40,6 +40,10 @@ const BIO_NAMES = new RegExp(`(${Object.keys(BIO_LINKS).join("|")})`);
 // Roles that only the full version shows.
 const OMITTED_ROLES = ["Lead Residential Assistant", "Business Analyst"];
 
+// Charles doesn't want this internship mentioned here for now, so its role and
+// any sentence of the About text that names it are left out.
+const HIDDEN_COMPANY = "Chicago Trading Company";
+
 // The projects on the resume, in the same order.
 const RESUME_PROJECTS = ["cmbenello/gpu-research", "cmbenello/covtsp"];
 
@@ -60,7 +64,16 @@ const publications = [
   ...PUBLICATIONS.filter((pub) => !isPublished(pub.venue)),
 ];
 
-const roles = EXPERIENCE.filter((role) => !OMITTED_ROLES.includes(role.title));
+const about = ABOUT_PARAGRAPHS.map((paragraph) =>
+  paragraph
+    .split(/(?<=\.) /)
+    .filter((sentence) => !sentence.includes(HIDDEN_COMPANY))
+    .join(" "),
+);
+
+const roles = EXPERIENCE.filter(
+  (role) => role.company !== HIDDEN_COMPANY && !OMITTED_ROLES.includes(role.title),
+);
 
 const projects = (projectsData.projects as Project[])
   .filter((p) => RESUME_PROJECTS.includes(p.repo) && !p.private)
@@ -144,7 +157,7 @@ export default function Job() {
           MS student in Financial Mathematics at the University of Chicago, graduating December 2027
         </p>
         <div className="mt-6 space-y-3 text-pretty text-[17px] leading-relaxed">
-          {ABOUT_PARAGRAPHS.map((paragraph) => (
+          {about.map((paragraph) => (
             <p key={paragraph}>
               {paragraph
                 .split(BIO_NAMES)
@@ -174,6 +187,28 @@ export default function Job() {
         </ul>
       </header>
 
+      <Section title="Experience">
+        {roles.map((role) => {
+          // The best result, or the description when there isn't one.
+          const result: string | undefined = role.highlights[0];
+          const line = result ? `${result}.` : role.description;
+          return (
+            <Entry
+              key={`${role.company}-${role.dates}`}
+              label={role.dates}
+              heading={
+                <>
+                  {role.company}
+                  <span className="font-normal">, {role.title}</span>
+                </>
+              }
+            >
+              {line}
+            </Entry>
+          );
+        })}
+      </Section>
+
       <Section title="Publications">
         {publications.map((pub) => (
           <Entry
@@ -197,30 +232,6 @@ export default function Job() {
             {pub.note ? <span className="whitespace-nowrap">({pub.note})</span> : null}
           </Entry>
         ))}
-      </Section>
-
-      <Section title="Experience">
-        {roles.map((role) => {
-          // An incoming role has nothing to report yet. For the rest, show the
-          // best result, or the description when there isn't one.
-          const incoming = role.title.includes("(Incoming)");
-          const result: string | undefined = role.highlights[0];
-          const line = result ? `${result}.` : role.description;
-          return (
-            <Entry
-              key={`${role.company}-${role.dates}`}
-              label={role.dates}
-              heading={
-                <>
-                  {role.company}
-                  <span className="font-normal">, {role.title}</span>
-                </>
-              }
-            >
-              {incoming ? null : line}
-            </Entry>
-          );
-        })}
       </Section>
 
       <Section title="Projects">
