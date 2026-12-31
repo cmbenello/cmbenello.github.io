@@ -1,6 +1,7 @@
 "use client";
 
-import { useEffect, useLayoutEffect, useRef } from "react";
+import { useEffect, useLayoutEffect, useRef, type RefObject } from "react";
+import type { Wake } from "./serpent/wake";
 
 type Dot = {
   x: number;
@@ -95,6 +96,8 @@ type SerpentBackgroundProps = {
   starWarpDirection?: StarWarpDirection;
   starWarpEntering?: boolean;
   paused?: boolean;
+  /** a serpent for the dots to part around, in place of the unseen one here */
+  wake?: RefObject<Wake>;
 };
 
 type Rgb = [number, number, number];
@@ -207,6 +210,7 @@ export default function SerpentBackground({
   starWarpDirection = "up",
   starWarpEntering = false,
   paused = false,
+  wake: wakeRef,
 }: SerpentBackgroundProps) {
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
   const ctxRef = useRef<CanvasRenderingContext2D | null>(null);
@@ -815,11 +819,14 @@ export default function SerpentBackground({
         lifeAge = 0;
         totalDuration = lifeDuration + respawnDelay;
       }
-      const lifePaused = lifeAge >= lifeDuration;
+      const body = wakeRef?.current;
+      const lifePaused = body !== undefined || lifeAge >= lifeDuration;
 
-      const growT = clamp(lifeAge / growDuration, 0, 1);
+      const growT = body ? 1 : clamp(lifeAge / growDuration, 0, 1);
       const fadeDuration = Math.min(0.6, lifeDuration * 0.25);
-      const fadeOutT = clamp((lifeAge - (lifeDuration - fadeDuration)) / fadeDuration, 0, 1);
+      const fadeOutT = body
+        ? 0
+        : clamp((lifeAge - (lifeDuration - fadeDuration)) / fadeDuration, 0, 1);
       const growEase = 1 - Math.pow(1 - growT, 2);
       const fadeEase = 1 - Math.pow(1 - fadeOutT, 2);
       const visibility = growEase * (1 - fadeEase);
@@ -831,7 +838,7 @@ export default function SerpentBackground({
         : Math.max(1, Math.round(1 + (segmentCount - 1) * growEase));
 
       const snakeSpeed = min * 0.12;
-      const samples: Sample[] = [];
+      const samples: Sample[] = body?.samples ?? [];
       if (!lifePaused) {
         const selfAvoidRadius = segmentSpacing * 4.2;
         const pathAvoidRadius = selfAvoidRadius * 1.2;
@@ -1051,8 +1058,8 @@ export default function SerpentBackground({
         }
       }
 
-      const bodyRadius = min * 0.008 * growthWidth;
-      const bodyLength = segmentSpacing * (0.9 + 1.7 * growEase);
+      const bodyRadius = body ? body.radius : min * 0.008 * growthWidth;
+      const bodyLength = body ? body.radius * 2.6 : segmentSpacing * (0.9 + 1.7 * growEase);
       const strength = 80 * visibility;
       const returnStrength = 0.42;
       const baseReturn = 0.012;
@@ -1428,7 +1435,7 @@ export default function SerpentBackground({
         ctx.globalCompositeOperation = "destination-out";
         const r = bodyRadius * (5 + 6 * growthWidth);
         const grad = ctx.createRadialGradient(head.x, head.y, r * 0.1, head.x, head.y, r);
-        grad.addColorStop(0, `rgba(0, 0, 0, ${0.12 * overlayAlpha})`);
+        grad.addColorStop(0, `rgba(0, 0, 0, ${0.12 * overlayAlpha * head.w})`);
         grad.addColorStop(1, "rgba(0, 0, 0, 0)");
         ctx.fillStyle = grad;
         ctx.beginPath();
@@ -1450,7 +1457,7 @@ export default function SerpentBackground({
           head.y,
           glowRadius,
         );
-        glow.addColorStop(0, formatRgba(paletteState.glow, 0.04 * visibility));
+        glow.addColorStop(0, formatRgba(paletteState.glow, 0.04 * visibility * head.w));
         glow.addColorStop(1, "rgba(0, 0, 0, 0)");
         ctx.fillStyle = glow;
         ctx.beginPath();
@@ -1490,7 +1497,7 @@ export default function SerpentBackground({
       resizeRef.current = null;
       ctxRef.current = null;
     };
-  }, []);
+  }, [wakeRef]);
 
   // Re-measure canvas when frame margin changes
   useEffect(() => {
