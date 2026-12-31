@@ -68,6 +68,9 @@ export const HIGHLIGHTS = [
 // file (EXPERIENCE_FULL) — copy details back from there when needed.
 // The first short version (dates, descriptions, bullets before the Dec 3 2026
 // rewrite for scanning) is kept in EXPERIENCE_SHORT_V1, also at the bottom.
+//
+// The full version shows `highlights`. /job shows `details`: longer, and with the
+// key result of each bullet between ** marks, which /job sets in bold.
 export const EXPERIENCE = [
   // Until Dec 31 2026, first in this list:
   // {
@@ -91,6 +94,12 @@ export const EXPERIENCE = [
       "Shipped the fix as 9 C/C++ changes behind config flags, with zero result differences across 185,000 queries",
       "Designed a link-once follow-up that cut median client latency by a third to a half",
     ],
+    details: [
+      "**Cut median planning time by over 10x** in a 200-stream TPC-DS benchmark, by planning from published row counts instead of linked shared-table metadata",
+      "Moved metadata linking to after workload-management admission, capping how much runs at once; shipped as **9 C/C++ changes** behind config flags",
+      "Fixed the correctness bugs the new ordering exposed, then validated it with over 60,000 regression tests and **zero result differences across 185,000 queries**",
+      "Designed a follow-up that keeps rerouted and retried queries from linking metadata twice, cutting median client latency **by a third to a half** in benchmarks",
+    ],
     skills: ["C++", "Query Optimization", "Distributed Systems", "Concurrency"],
     papers: [
       { label: "An Experimental Study of LLM-Based Query Rewriting - Under review" },
@@ -107,6 +116,11 @@ export const EXPERIENCE = [
       "First author of CrocSort (VLDB 2026), which finishes under memory budgets where PostgreSQL, DuckDB, and ClickHouse abort",
       "Predicted sort configurations within ~3% of optimal on cloud and disaggregated hardware",
       "Implemented small-string optimization for 3x faster random access and 40% less memory",
+    ],
+    details: [
+      "Co-first author of **CrocSort (VLDB 2026)**, a parallel external merge sort in Rust that finishes under memory budgets where PostgreSQL, DuckDB, and ClickHouse abort",
+      "Modeled CrocSort's memory and thread settings on cloud and disaggregated hardware, landing **within about 3% of optimal** without brute-force sweeps",
+      "Sped up random access **3x** and cut memory use **40%** with small-string optimization, which stores short keys inside nodes instead of on the heap",
     ],
     skills: ["Rust", "Databases", "Parallel Programming", "Performance Modelling"],
     papers: [
@@ -127,6 +141,11 @@ export const EXPERIENCE = [
       "Cut inference cost 5x by optimizing context and restructuring the pipeline",
       "Built LLM-as-a-judge benchmarks for faithfulness, numerical accuracy, and completeness",
     ],
+    details: [
+      "Raised extraction accuracy **from about 50% to 92–97%** on financial filings over 100 pages, using an LLM pipeline with enforced schemas and cross-reference checks",
+      "Built an **LLM-as-a-judge benchmark suite** that scores faithfulness, numerical accuracy, and completeness across thousands of financial documents",
+      "Cut inference cost **5x** and sped up responses by optimizing context; also personalized the client-facing AI assistant for each client's portfolio",
+    ],
     skills: ["Python", "LLM Evaluation", "RAG", "Document Processing"],
   },
   {
@@ -140,6 +159,11 @@ export const EXPERIENCE = [
       "Reached AUC 0.974 and F1 0.822 on fraud detection at a 0.12% fraud rate",
       "Ran 87 ablations on a SLURM cluster; per-field masking alone added 1.9% AUC and 16.8% F1",
       "Beat the XGBoost baseline on cold start: AUC 0.65 from 50 labeled users, where XGBoost was at chance",
+    ],
+    details: [
+      "Trained a 5M-parameter foundation model on **14.5M unlabeled transactions**, so one model could stand in for separate fraud models in each new market",
+      "Reached **AUC 0.974 and F1 0.822** at a 0.12% fraud rate; from just 50 labeled users it still scored AUC 0.65, where XGBoost was at chance",
+      "Ran **87 ablations** on a SLURM cluster; per-field masking alone added 16.8% F1",
     ],
     skills: ["PyTorch", "Transformers", "Self-Supervised Learning", "SLURM"],
   },
@@ -156,6 +180,10 @@ export const EXPERIENCE = [
       "Ingested market, macro, and news data into a daily US Treasury yield-curve pipeline",
       "Exposed the platform through FastAPI, with Next.js, Flask, and React Native front ends",
     ],
+    details: [
+      "Built a **multi-agent LLM debate** that stress-tests macro scenarios and suggests how to reallocate the bank's high-quality liquid assets",
+      "Shipped a daily US Treasury yield-curve pipeline, a FastAPI service, and **Next.js, Flask, and React Native** front ends for scenarios and monitoring",
+    ],
     skills: ["LLM Agents", "Python", "Risk Modeling", "Next.js"],
     link: { label: "View Repository", url: "https://github.com/cmbenello/bofa_hqla" },
   },
@@ -170,6 +198,10 @@ export const EXPERIENCE = [
       "Sped up out-of-memory queries 1.5–3x with macroblock-based GPU decompression",
       "Built cost models across I/O, decompression, and compute that started a new research direction",
     ],
+    details: [
+      "Made out-of-memory queries **1.5–3x faster** with CUDA decompression that streams compressed macroblocks through GPU memory, not host RAM",
+      "Modeled contention between I/O, decompression, and compute on TPC-DS, which **opened a new research direction** in cost-based compression",
+    ],
     skills: ["CUDA", "C++", "Python", "GPU Computing"],
   },
   {
@@ -180,6 +212,10 @@ export const EXPERIENCE = [
     description:
       "Won the 2026 Wayne Booth Prize, UChicago's top graduate teaching award, after TAing 11 CS and math course sections.",
     highlights: [],
+    details: [
+      "Won the **2026 Wayne Booth Prize**, UChicago's top graduate teaching award",
+      "TA'd **11 course sections**, including Database Systems (three times as Head TA), Systems Programming, Intro to CS, Calculus, and Proofs in Analysis",
+    ],
     courses: [
       "Database Systems (Head TA, 3x)",
       "Systems Programming I and II",

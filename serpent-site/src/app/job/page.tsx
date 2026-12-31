@@ -3,6 +3,7 @@ import { Source_Serif_4 } from "next/font/google";
 import { Fragment, type ReactNode } from "react";
 import projectsData from "../../content/projects-data.json";
 import { ABOUT_PARAGRAPHS, EDUCATION, EXPERIENCE, PUBLICATIONS } from "../data/page-data";
+import { RouteFigure, SortFigure } from "./figures";
 
 /*
   The simple version of the site, for someone skimming: one white page laid out
@@ -10,7 +11,8 @@ import { ABOUT_PARAGRAPHS, EDUCATION, EXPERIENCE, PUBLICATIONS } from "../data/p
   version with the main site's sun and clouds was dropped).
 
   The copy comes from page-data.ts and projects.yml, so editing those updates
-  both versions. Only the constants below are specific to this page.
+  both versions. Only the constants below, and each role's `details` in
+  page-data.ts, are specific to this page.
 */
 
 export const metadata: Metadata = {
@@ -19,7 +21,7 @@ export const metadata: Metadata = {
     "Software engineer and database systems researcher. MS student at the University of Chicago, graduating December 2027.",
 };
 
-const serif = Source_Serif_4({ subsets: ["latin"] });
+const serif = Source_Serif_4({ subsets: ["latin"], style: ["normal", "italic"] });
 
 const LINKS = [
   { label: "Resume", href: "/Charles_Benello_Resume.pdf" },
@@ -41,7 +43,10 @@ const BIO_NAMES = new RegExp(`(${Object.keys(BIO_LINKS).join("|")})`);
 const OMITTED_ROLES = ["Lead Residential Assistant", "Business Analyst"];
 
 // The projects on the resume, in the same order.
-const RESUME_PROJECTS = ["cmbenello/gpu-research", "cmbenello/covtsp"];
+const RESUME_PROJECTS = [
+  { repo: "cmbenello/gpu-research", tagline: "terabyte-scale sorting on one GPU", figure: <SortFigure /> },
+  { repo: "cmbenello/covtsp", tagline: "transit route solver", figure: <RouteFigure /> },
+];
 
 type Project = {
   repo: string;
@@ -52,6 +57,7 @@ type Project = {
   kicker?: string;
   site?: string;
   summary?: string;
+  highlights?: string[];
 };
 
 const isPublished = (venue: string) => venue !== "Under review";
@@ -74,20 +80,38 @@ const about = ABOUT_PARAGRAPHS.map((paragraph) =>
 
 const roles = EXPERIENCE.filter((role) => !isIncoming(role) && !OMITTED_ROLES.includes(role.title));
 
-const projects = (projectsData.projects as Project[])
-  .filter((p) => RESUME_PROJECTS.includes(p.repo) && !p.private)
-  .sort((a, b) => RESUME_PROJECTS.indexOf(a.repo) - RESUME_PROJECTS.indexOf(b.repo));
+const projects = RESUME_PROJECTS.flatMap(({ repo, ...extra }) => {
+  const project = (projectsData.projects as Project[]).find((p) => p.repo === repo && !p.private);
+  return project ? [{ ...project, ...extra }] : [];
+});
 
 const degrees = EDUCATION.filter((item) => item.degree);
 
 // globals.css locks page scrolling and follows dark mode for the full-screen
 // site, so undo both here. The crimson is the main site's.
 const PAGE_CSS = `
-  :root { --ink: #1f1f1f; --muted: #595959; --crimson: #c02a32; }
+  :root { --ink: #1f1f1f; --body: #404040; --muted: #595959; --crimson: #c02a32; }
   html, body { height: auto; overflow: visible; }
   body { background: #fff; color: var(--ink); color-scheme: light; }
   a:focus-visible { outline: 2px solid var(--crimson); outline-offset: 3px; }
 `;
+
+// The shared copy is plain text: set "10x" as 10×, and curl its apostrophes.
+const typeset = (text: string) => text.replace(/(\d)x\b/g, "$1×").replace(/'/g, "’");
+
+// ...and the part between ** marks in bold.
+const withBold = (text: string) =>
+  typeset(text)
+    .split("**")
+    .map((part, i) =>
+      i % 2 ? (
+        <strong key={i} className="font-semibold text-(--ink)">
+          {part}
+        </strong>
+      ) : (
+        part
+      ),
+    );
 
 function TextLink({ href, children }: { href: string; children: ReactNode }) {
   // Everything but email opens a new tab, like the links on the full version.
@@ -106,32 +130,53 @@ function TextLink({ href, children }: { href: string; children: ReactNode }) {
 function Section({ title, children }: { title: string; children: ReactNode }) {
   return (
     <section className="mt-10">
-      <h2 className="border-b border-black/15 pb-1.5 text-xl font-semibold">{title}</h2>
-      <ul className="mt-4 space-y-4">{children}</ul>
+      <h2 className="border-b border-black/15 text-xl font-semibold">
+        <span className="-mb-px inline-block border-b-2 border-(--crimson) pb-1.5">{title}</span>
+      </h2>
+      <ul className="mt-5 space-y-5">{children}</ul>
     </section>
   );
 }
 
-// One row: a venue or date on the left, then a heading with a line of text under it.
+// One row: a venue or date on the left, then a heading with its details under it.
 function Entry({
   label,
   strongLabel,
+  logo,
   heading,
   children,
 }: {
   label?: string;
   strongLabel?: boolean;
+  logo?: string;
   heading: ReactNode;
   children?: ReactNode;
 }) {
   return (
     <li className="sm:grid sm:grid-cols-[150px_minmax(0,1fr)] sm:items-baseline sm:gap-x-5">
-      <p className={`text-sm ${strongLabel ? "font-semibold" : "text-(--muted)"}`}>{label}</p>
+      <div className={`flex flex-row-reverse items-center justify-end gap-2.5 sm:mb-0 sm:block ${logo ? "mb-1.5" : ""}`}>
+        <p className={`text-sm ${strongLabel ? "font-semibold" : "text-(--muted)"}`}>{label}</p>
+        {logo ? (
+          // next/image can't optimize in a static export, and these are tiny anyway.
+          // eslint-disable-next-line @next/next/no-img-element
+          <img src={logo} alt="" className="h-7 w-auto sm:mt-2.5 sm:h-10" />
+        ) : null}
+      </div>
       <div className="text-pretty">
         <h3 className="font-semibold">{heading}</h3>
-        {children ? <p className="mt-0.5 text-(--muted)">{children}</p> : null}
+        {children}
       </div>
     </li>
+  );
+}
+
+function Bullets({ items }: { items: string[] }) {
+  return (
+    <ul className="mt-1.5 list-disc space-y-1 pl-[1.1em] text-(--body) marker:text-(--crimson)">
+      {items.map((item) => (
+        <li key={item}>{withBold(item)}</li>
+      ))}
+    </ul>
   );
 }
 
@@ -158,7 +203,7 @@ export default function Job() {
         <div className="mt-6 space-y-3 text-pretty text-[17px] leading-relaxed">
           {about.map((paragraph) => (
             <p key={paragraph}>
-              {paragraph
+              {typeset(paragraph)
                 .split(BIO_NAMES)
                 .map((part) =>
                   BIO_LINKS[part] ? (
@@ -187,25 +232,21 @@ export default function Job() {
       </header>
 
       <Section title="Experience">
-        {roles.map((role) => {
-          // The best result, or the description when there isn't one.
-          const result: string | undefined = role.highlights[0];
-          const line = result ? `${result}.` : role.description;
-          return (
-            <Entry
-              key={`${role.company}-${role.dates}`}
-              label={role.dates}
-              heading={
-                <>
-                  {role.company}
-                  <span className="font-normal">, {role.title}</span>
-                </>
-              }
-            >
-              {line}
-            </Entry>
-          );
-        })}
+        {roles.map((role) => (
+          <Entry
+            key={`${role.company}-${role.dates}`}
+            label={role.dates}
+            logo={role.logo}
+            heading={
+              <>
+                {role.company}
+                <span className="font-normal italic">, {role.title}</span>
+              </>
+            }
+          >
+            <Bullets items={role.details ?? role.highlights} />
+          </Entry>
+        ))}
       </Section>
 
       <Section title="Publications">
@@ -216,19 +257,21 @@ export default function Job() {
             strongLabel={isPublished(pub.venue)}
             heading={pub.link ? <TextLink href={pub.link}>{pub.title}</TextLink> : pub.title}
           >
-            {pub.authors.map((author, i) => (
-              <Fragment key={author}>
-                <span
-                  className={`whitespace-nowrap ${
-                    author.startsWith("Charles Benello") ? "font-semibold text-(--ink)" : ""
-                  }`}
-                >
-                  {author}
-                </span>
-                {i < pub.authors.length - 1 ? ", " : " "}
-              </Fragment>
-            ))}
-            {pub.note ? <span className="whitespace-nowrap">({pub.note})</span> : null}
+            <p className="mt-0.5 text-(--muted)">
+              {pub.authors.map((author, i) => (
+                <Fragment key={author}>
+                  <span
+                    className={`whitespace-nowrap ${
+                      author.startsWith("Charles Benello") ? "font-semibold text-(--ink)" : ""
+                    }`}
+                  >
+                    {author}
+                  </span>
+                  {i < pub.authors.length - 1 ? ", " : " "}
+                </Fragment>
+              ))}
+              {pub.note ? <span className="whitespace-nowrap">({pub.note})</span> : null}
+            </p>
           </Entry>
         ))}
       </Section>
@@ -238,9 +281,20 @@ export default function Job() {
           <Entry
             key={project.repo}
             label={project.kicker}
-            heading={<TextLink href={project.site ?? project.url}>{project.title ?? project.name}</TextLink>}
+            heading={
+              <>
+                <TextLink href={project.site ?? project.url}>{project.title ?? project.name}</TextLink>
+                <span className="font-normal italic">, {project.tagline}</span>
+              </>
+            }
           >
-            {project.summary}
+            <div className="mt-1.5 sm:grid sm:grid-cols-[minmax(0,1fr)_220px] sm:gap-x-7">
+              <div>
+                <p className="text-(--body)">{typeset(project.summary ?? "")}</p>
+                <Bullets items={(project.highlights ?? []).slice(0, 2)} />
+              </div>
+              <div className="mt-4 sm:mt-1">{project.figure}</div>
+            </div>
           </Entry>
         ))}
       </Section>
@@ -253,7 +307,7 @@ export default function Job() {
             heading={
               <>
                 {item.school}
-                <span className="font-normal">
+                <span className="font-normal italic">
                   , {item.degree} in {item.field}
                 </span>
               </>
