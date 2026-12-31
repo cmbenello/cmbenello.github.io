@@ -59,7 +59,9 @@
   title: CovTSP
   kicker: Optimization · Python
   site: https://cmbenello.github.io/covtsp/
-  summary: "Covering-TSP solver for transit networks built on real GTFS timetables. On the London Tube Challenge (all 272 stations) it finds a 16h45m route, an hour under the 17h45m world record, with LP-relaxation bounds to prove solution quality."
+  summary: "Covering-TSP solver for transit networks built on real GTFS timetables. On the London Tube Challenge (all 272 stations) it finds a 16h45m route, over an hour under the 17h46m Guinness World Record, with LP-relaxation bounds to prove solution quality."
+  # Until Dec 31 2026 (17h45m was not the Guinness figure, which is 17h46m48s):
+  # was: summary: "Covering-TSP solver for transit networks built on real GTFS timetables. On the London Tube Challenge (all 272 stations) it finds a 16h45m route, an hour under the 17h45m world record, with LP-relaxation bounds to prove solution quality."
   metric: 1 hour under the Tube Challenge record
   # was: metric: 60 min under the Tube Challenge record
   image: /images/projects/covtsp.gif
