@@ -6,12 +6,16 @@
 
 import { newProgram, layout, type GL, type Program, type View } from "./gl";
 import type { Plates, PlateSource, Print } from "./plates";
-import { clamp, lerp, smoothstep } from "./spine";
+import { clamp, lerp, smoothstep } from "./math";
+import type { Spot } from "./quiet";
 
 export const CLOUD_PLATES: readonly PlateSource[] = [2, 3, 4, 6, 7, 8, 9, 10].map((n) => ({
   src: `/clouds/cloud${n}.webp`,
   peak: false,
 }));
+
+/** the long flat ones with a firm outline, which are the best to wrap round */
+const LONG = [6, 4, 3, 6, 1] as const;
 
 const TAU = Math.PI * 2;
 /** ink by theme: [night, day] */
@@ -73,6 +77,9 @@ void main() {
 export class Clouds {
   readonly prints: Print[] = [];
 
+  /** which of the prints hang where there is no text */
+  readonly open: number[] = [];
+
   private clouds: Cloud[] = [];
   private w = 1;
   private h = 1;
@@ -104,11 +111,12 @@ export class Clouds {
     return this.clouds.length > 0;
   }
 
-  /** @param spots places the serpent can go, for a few big clouds to hang in front of */
-  scatter(w: number, h: number, spots: readonly { x: number; y: number }[]) {
+  /** @param spots blank places on the page, the roomiest first, for a few big clouds */
+  scatter(w: number, h: number, spots: readonly Spot[]) {
     this.w = w;
     this.h = h;
     this.clouds = [];
+    this.open.length = 0;
     const base = Math.max(6, Math.round(w / 150));
     const layers = [
       { count: base + 4, scale: 1, speed: 3.4, opacity: 0.44, front: 0.55 },
@@ -117,26 +125,34 @@ export class Clouds {
       { count: base + 13, scale: 0.4, speed: 1.2, opacity: 0.2, front: 0 },
     ];
     const pad = h * 0.08;
-    let spare = [...spots];
+    const spare = [...spots];
+    const small = Math.min(w, h);
     for (const layer of layers) {
       for (let i = 0; i < layer.count; i++) {
-        const plate = Math.floor(Math.random() * CLOUD_PLATES.length);
+        // a few of the biggest go where there is room, for the serpent to wrap round
+        const spot = layer.scale > 0.7 && i % 2 === 0 ? spare.shift() : undefined;
+        const plate = spot
+          ? LONG[this.open.length % LONG.length]
+          : Math.floor(Math.random() * CLOUD_PLATES.length);
         const aspect = this.plates.plates[this.first + plate]?.aspect ?? 1.5;
-        // a few of the biggest go where the serpent will be
-        const spot = layer.scale > 0.7 && i % 2 === 0 ? spare.pop() : undefined;
         const down = spot
           ? (spot.y - pad) / (h - pad * 2)
           : clamp(Math.pow(Math.random(), 1.6), 0.04, 0.98);
+        if (spot) this.open.push(this.clouds.length);
         this.clouds.push({
           plate,
           x: spot ? spot.x : Math.random() * w,
           y: pad + down * (h - pad * 2),
-          scale:
-            (0.72 + Math.random() * 0.55) *
-            layer.scale *
-            (aspect < 0.9 ? 1.1 : 1) *
-            (spot ? 0.86 : clamp(1 - down * 0.45, 0.55, 1)),
-          speed: layer.speed * (0.5 + Math.random() * 0.6) * (Math.random() > 0.2 ? 1 : -1),
+          scale: spot
+            ? clamp(spot.room * 2.9, 190, 430) / (small * 0.4)
+            : (0.72 + Math.random() * 0.55) *
+              layer.scale *
+              (aspect < 0.9 ? 1.1 : 1) *
+              clamp(1 - down * 0.45, 0.55, 1),
+          // and those stay about where they are
+          speed: spot
+            ? 0
+            : layer.speed * (0.5 + Math.random() * 0.6) * (Math.random() > 0.2 ? 1 : -1),
           drift: 3.5 + Math.random() * 5.5,
           sway: 0.06 + Math.random() * 0.1,
           opacity:
@@ -150,7 +166,6 @@ export class Clouds {
         });
       }
     }
-    spare = [];
   }
 
   /** @param t seconds, for the slow swaying */
@@ -188,8 +203,7 @@ export class Clouds {
     const line = lerp(LINE[1], LINE[0], night);
     const wash = lerp(WASH[1], WASH[0], night);
     for (const cloud of this.clouds) {
-      const plate = this.plates.plates[this.first + cloud.plate];
-      if (!plate) continue;
+      const plate = this.plates.plates[this.first + cloud.plate] ?? { aspect: 2 };
       cloud.x += cloud.speed * dt;
       const size = small * 0.4 * cloud.scale;
       const width = plate.aspect > 1 ? size : size * plate.aspect;

@@ -26,7 +26,7 @@ export type Program = {
 };
 
 /** texture units, by the sampler that reads them */
-const UNITS = { uAir: 0, uPlates: 1, uSerpent: 2, uVeil: 3 } as const;
+const UNITS = { uAir: 0, uPlates: 1, uPicture: 2, uVeil: 3 } as const;
 export const unit = (gl: GL, name: keyof typeof UNITS) => gl.activeTexture(gl.TEXTURE0 + UNITS[name]);
 
 const COMMON = `#version 300 es
@@ -128,9 +128,11 @@ export const layout = (
   program: Program,
   parts: readonly (readonly [string, number])[],
   perInstance = false,
+  /** floats to skip first */
+  from = 0,
 ) => {
   const stride = parts.reduce((sum, [, size]) => sum + size, 0) * 4;
-  let offset = 0;
+  let offset = from * 4;
   for (const [name, size] of parts) {
     const at = program.attribute(name);
     if (at >= 0) {

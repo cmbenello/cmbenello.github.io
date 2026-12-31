@@ -1,5 +1,5 @@
 /*
-  The air the serpent swims through: a small, coarse fluid simulation. The
+  The air the serpent comes up through: a small, coarse fluid simulation. The
   body pushes it aside, drags it along and leaves eddies behind. Whatever is
   loose on the pages (stars, clouds, mist, wind) goes where the air takes it,
   then settles back.
@@ -21,9 +21,12 @@ const REACH = 2.8;
 const PUSH = 1.5;
 /** and how much of that room the air fills again once it has passed */
 const CLOSE = 0.4;
+/** how fast it can make room, or fill it: this share of it per second, so that
+    nothing bursts apart where the body breaks through */
+const EASE = 0.9;
 /** how much of its speed its skin gives to the air beside it */
 const SKIN = 0.42;
-/** a dash between pages stirs no harder than this, px/s */
+/** it stirs no harder than this, px/s, even when it breaks through */
 const BRISK = 130;
 /** keeps eddies from being smoothed away by the coarse grid */
 const CURL = 5;
@@ -119,7 +122,9 @@ export class Air {
         }
       }
     }
+    const { was } = this;
     for (let c = 0; c < n; c++) {
+      full[c] = Math.min(was[c] + EASE * dt, Math.max(was[c] - EASE * dt, full[c]));
       if (weight[c] === 0) continue;
       const share = 1 - Math.exp(-dt * 16 * full[c]);
       u[c] += ((a[c] / weight[c]) * SKIN - u[c]) * share;

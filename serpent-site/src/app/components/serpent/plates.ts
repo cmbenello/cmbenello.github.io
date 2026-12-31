@@ -5,7 +5,7 @@
 */
 
 import { newProgram, layout, unit, type GL, type Program, type View } from "./gl";
-import { clamp } from "./spine";
+import { clamp } from "./math";
 
 export type PlateSource = { src: string; peak: boolean };
 
@@ -14,6 +14,9 @@ export type Plate = {
   aspect: number;
   /** how solid it is, in a coarse grid of MASK x MASK */
   mask: Uint8ClampedArray;
+  /** where it starts and ends in each column of that grid, -1 (top) to 1 */
+  top: Float32Array;
+  foot: Float32Array;
 };
 
 /** One use of a plate. */
@@ -49,12 +52,12 @@ void main() {
 
 const BAKE = `
 in vec2 vUv;
-uniform sampler2D uSerpent; // the picture
+uniform sampler2D uPicture; // the picture
 uniform sampler2D uVeil;    // for a peak, how high it stands in each column
 uniform float uPeak;
 out vec4 baked;
 void main() {
-  vec4 raw = texture(uSerpent, vUv);
+  vec4 raw = texture(uPicture, vUv);
   if (uPeak > .5) {
     // peaks are lines only: everything under the ridge is rock, down to the
     // foot, where it melts away
@@ -170,6 +173,27 @@ const maskOf = (img: HTMLImageElement, ridge: Float32Array | null) => {
   return mask;
 };
 
+/** Finds the upper and lower outline of a picture, passing over the small bumps. */
+const outlineOf = (mask: Uint8ClampedArray) => {
+  const top = new Float32Array(MASK);
+  const foot = new Float32Array(MASK);
+  for (let x = 0; x < MASK; x++) {
+    let y0 = 0;
+    let y1 = MASK - 1;
+    while (y0 < MASK && mask[y0 * MASK + x] < 128) y0++;
+    while (y1 >= y0 && mask[y1 * MASK + x] < 128) y1--;
+    top[x] = y0 > y1 ? 0 : (y0 / MASK) * 2 - 1;
+    foot[x] = y0 > y1 ? 0 : ((y1 + 1) / MASK) * 2 - 1;
+  }
+  const near = (row: Float32Array, x: number) =>
+    Array.from({ length: 7 }, (_, k) => row[clamp(x + k - 3, 0, MASK - 1)]);
+  const over = (row: Float32Array, most: (...of: number[]) => number) => {
+    const wide = row.map((_, x) => most(...near(row, x)));
+    return wide.map((_, x) => near(wide, x).reduce((sum, v) => sum + v / 7, 0));
+  };
+  return { top: over(top, Math.min), foot: over(foot, Math.max) };
+};
+
 export class Plates {
   /** filled in as they arrive */
   readonly plates: (Plate | null)[];
@@ -211,7 +235,7 @@ export class Plates {
     const { gl } = this;
     const ridge = this.sources[i].peak ? ridgeOf(img) : null;
 
-    const picture = (name: "uSerpent" | "uVeil") => {
+    const picture = (name: "uPicture" | "uVeil") => {
       const it = gl.createTexture()!;
       unit(gl, name);
       gl.bindTexture(gl.TEXTURE_2D, it);
@@ -220,7 +244,7 @@ export class Plates {
       gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
       return it;
     };
-    const raw = picture("uSerpent");
+    const raw = picture("uPicture");
     gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, img);
     gl.generateMipmap(gl.TEXTURE_2D);
     gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR);
@@ -247,7 +271,8 @@ export class Plates {
     gl.viewport(0, 0, gl.drawingBufferWidth, gl.drawingBufferHeight);
     this.stale = true;
 
-    this.plates[i] = { aspect: img.naturalWidth / img.naturalHeight, mask: maskOf(img, ridge) };
+    const mask = maskOf(img, ridge);
+    this.plates[i] = { aspect: img.naturalWidth / img.naturalHeight, mask, ...outlineOf(mask) };
   }
 
   /** A set of prints that are drawn together. */

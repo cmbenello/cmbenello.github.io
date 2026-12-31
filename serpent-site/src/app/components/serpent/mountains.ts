@@ -18,7 +18,7 @@ import {
 } from "../MountainBackground";
 import { newProgram, layout, type GL, type Program, type View } from "./gl";
 import type { PlateSource, Print } from "./plates";
-import { clamp, lerp, smoothstep } from "./spine";
+import { clamp, lerp, smoothstep } from "./math";
 
 export const PEAK_PLATES: readonly PlateSource[] = [1, 2, 3, 4].map((n) => ({
   src: `/moutains/mountain${n}.webp`,

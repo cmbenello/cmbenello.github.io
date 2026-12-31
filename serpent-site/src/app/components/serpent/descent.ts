@@ -1,15 +1,16 @@
 /*
   Moving between pages. The pages scroll natively; the scenery behind them
-  drifts at a fraction of that speed and cross-fades, so one page sinks into
-  the next instead of cutting to it.
+  hardly moves. It thins out and the next comes up in its place, so that the
+  change can be felt more than seen.
 */
 
-import { clamp, smoothstep } from "./spine";
+import { clamp, smoothstep } from "./math";
 
 /** how far the scenery moves per page, as a share of the frame's height */
-export const DRIFT = 0.4;
-/** pages away at which a scene has faded out completely */
-export const REACH = 0.8;
+export const DRIFT = 0.12;
+/** pages away at which a scene starts to fade, and at which it has gone */
+const HOLD = 0.06;
+export const REACH = 0.7;
 
 /** Which page is in view, as a number that slides between 0, 1, 2, 3. */
 export const pagePosition = (
@@ -35,7 +36,7 @@ export const pagePosition = (
  */
 export const sceneAt = (away: number, h: number, still: boolean): [number, number, number] => [
   still ? 0 : -away * DRIFT * h,
-  1 - smoothstep(0.25, REACH, Math.abs(away)),
+  1 - smoothstep(HOLD, REACH, Math.abs(away)),
   still ? 0 : clamp(away, -1, 1),
 ];
 

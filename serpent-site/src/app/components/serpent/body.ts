@@ -1,4 +1,4 @@
-/** The serpent as the scenery feels it: points along its body, nose first. */
+/** The serpent as the scenery feels it: points along its body wherever it touches. */
 export type Body = {
   /** how many entries of each list are in use */
   count: number;

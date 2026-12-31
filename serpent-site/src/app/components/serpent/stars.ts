@@ -10,7 +10,6 @@ const VERTEX = `
 in vec2 aHome;
 in vec4 aLook;    // radius, alpha, angle, a number of its own
 in vec2 aTwinkle; // speed and phase; no speed for the specks
-uniform float uNear;
 out vec2 vAlpha;
 flat out float vTurn, vRadius, vSize, vBend, vStar;
 
@@ -28,8 +27,7 @@ void main() {
   float alpha = aLook.y * (vStar > .5 ? .7 * (.65 + .35 * sin(uTime * aTwinkle.x + aTwinkle.y)) : 1.);
   float night = alpha * (vStar > .5 ? 1. : 1.5) + stir * .14 * near;
   float day = vStar > .5 ? alpha : (alpha * 1.32 + stir * .08) * step(own, .7);
-  float seen = feather(aHome.y) * (uNear > .5 ? step(.9, near) : 1.);
-  vAlpha = vec2(night, day) * seen;
+  vAlpha = vec2(night, day) * feather(aHome.y);
 
   // dashes turn with the wind, by the shorter way round; still air has no direction
   float toward = stir > 0. ? atan(wind.y, wind.x) - aLook.z : 0.;
@@ -114,14 +112,12 @@ export class Stars {
     gl.bufferData(gl.ARRAY_BUFFER, data, gl.STATIC_DRAW);
   }
 
-  /** @param near only the few that float in front of the serpent */
-  draw(view: View, scene: readonly number[], near = false) {
+  draw(view: View, scene: readonly number[]) {
     const { gl } = this;
     const n = view.night;
     const red = [225 / 255, 77 / 255, 82 / 255];
     this.program.use(view, {
       uScene: scene,
-      uNear: near ? 1 : 0,
       uSpeck: red.map((c) => c + (1 - c) * n),
       uStar: red.map((c) => 1 - ((1 - c) / 2) * (1 - n)),
     });

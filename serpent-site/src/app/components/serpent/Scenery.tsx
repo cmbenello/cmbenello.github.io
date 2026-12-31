@@ -2,28 +2,27 @@
 
 /*
   What lies behind the pages: stars, then clouds, then mountains, and the
-  serpent that swims through all of it, seen from above. It is one creature
-  across the whole site. It stirs the air as it goes, slips behind clouds and
-  ridges, leads the way when the page changes, and grows from a plain snake
-  into a dragon.
+  serpent that hides in all of it. Only its back is ever seen, where it breaks
+  through the stars, winds round a cloud or comes up between the ridges. It
+  stirs what it touches, and goes under when the page changes.
 */
 
 import { useEffect, useRef, useState, type RefObject } from "react";
 import { Air } from "./air";
 import type { Body } from "./body";
 import { CLOUD_PLATES, Clouds, cloudInk } from "./clouds";
-import { Creature } from "./creature";
 import { DRIFT, REACH, sceneAt } from "./descent";
-import { drawSerpent } from "./draw";
 import { unit, type View } from "./gl";
 import { Mountains, PEAK_PLATES, peakInk } from "./mountains";
 import { Pace } from "./pace";
 import { Plates, picture } from "./plates";
 import { Quiet } from "./quiet";
+import { Skin } from "./skin";
 import { Serpent } from "./snake";
-import { clamp, lerp, smoothstep } from "./spine";
+import { clamp, smoothstep } from "./math";
 import { Stars } from "./stars";
 import { DAY, NIGHT, ThemeFade } from "./theme";
+import { Veil } from "./veil";
 
 const MAX_DPR = 2;
 /** pages scrolled before it sets off for the next one */
@@ -43,7 +42,8 @@ const outfit = (gl: WebGL2RenderingContext) => {
     cloudRun: plates.run(),
     mountains: new Mountains(gl, CLOUD_PLATES.length),
     peakRun: plates.run(),
-    creature: new Creature(gl),
+    veil: new Veil(gl),
+    skin: new Skin(gl),
   };
 };
 
@@ -91,13 +91,32 @@ export default function Scenery({
       onFail();
       return;
     }
-    const { plates, stars, clouds, cloudRun, mountains, peakRun, creature } = kit;
+    const { plates, stars, clouds, cloudRun, mountains, peakRun, veil, skin } = kit;
     const body = bodyRef.current;
 
     const still = window.matchMedia("(prefers-reduced-motion: reduce)");
     const air = new Air();
     const quiet = new Quiet();
-    const serpent = new Serpent(quiet);
+    const serpent = new Serpent(quiet, {
+      clouds: () =>
+        clouds.open.flatMap((i) => {
+          const plate = plates.plates[clouds.prints[i]?.plate];
+          const print = () => clouds.prints[i];
+          return plate ? [{ print, plate, hides: (x, y) => plates.covers(print(), x, y) }] : [];
+        }),
+      ridge: (x, y) => {
+        let hidden = 0;
+        for (const p of mountains.prints) hidden = Math.max(hidden, plates.covers(p, x, y));
+        return hidden;
+      },
+      mist: () => h * 0.86,
+      scene: (page) => {
+        const [slid, seen] = sceneAt(position.current - page, h, still.matches);
+        return [slid, seen];
+      },
+      card: ({ el, y0 }) =>
+        el.getBoundingClientRect().top - frame.getBoundingClientRect().top - y0,
+    });
     const pace = new Pace();
     const fade = new ThemeFade(NIGHT);
     const field = gl.createTexture();
@@ -111,7 +130,6 @@ export default function Scenery({
     const arrived = [0, 0, 0, 1];
     const wanted = [true, false, false, true];
     const ready = [true, false, false, true];
-    let t = 0;
     /** the page it is on, or on its way to */
     let page = 0;
     let before = position.current;
@@ -133,13 +151,6 @@ export default function Scenery({
     gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
     gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
     gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
-
-    serpent.cover = (x, y) => {
-      const prints = page === CLOUDS ? clouds.prints : page === MOUNTAINS ? mountains.prints : [];
-      let hidden = quiet.behind(x, y);
-      for (const p of prints) hidden = Math.max(hidden, plates.covers(p, x, y));
-      return hidden;
-    };
 
     /** Fetches a scene's pictures, the first time they are needed. */
     const want = (scene: number) => {
@@ -182,14 +193,17 @@ export default function Scenery({
     };
     const measureSoon = (delay = 260) => {
       window.clearTimeout(measureTimer);
-      measureTimer = window.setTimeout(() => measure(0), delay);
+      measureTimer = window.setTimeout(() => {
+        measure(0);
+        if (!still.matches) serpent.makeWay();
+      }, delay);
     };
 
     const setPage = (next: number, dir: -1 | 0 | 1) => {
       page = next;
       measure(dir);
       if (dir !== 0 && !still.matches) {
-        serpent.travel(next, dir);
+        serpent.travel(next);
         return;
       }
       serpent.settle(next);
@@ -229,24 +243,22 @@ export default function Scenery({
         mountains.drawMist(v, scenes[MOUNTAINS], clock[MOUNTAINS], still.matches);
       }
 
-      if (!serpent.visible || restless) return;
-      // its markings add ink, so it eases off as they grow in, to stay as faint as it
-      // began; on a phone it can't help passing behind the text, so it is fainter there
-      const strength =
-        lerp(0.54, 0.58, theme.night) *
-        lerp(1, 0.75, Math.min(1, serpent.stage)) *
-        (w < 600 ? 0.8 : 1);
-      creature.begin(serpent.bounds(), dpr);
-      drawSerpent(creature.ctx, serpent.spine, serpent.hair, serpent.stage, t, theme, strength);
-      creature.lay(view, () => {
-        if (inView(CLOUDS)) cloudRun.draw(view, scenes[CLOUDS], null);
-        if (inView(MOUNTAINS)) {
-          const v = { ...view, t: clock[MOUNTAINS] };
-          peakRun.draw(v, scenes[MOUNTAINS], null, mountains.top);
-          mountains.drawMist(v, scenes[MOUNTAINS], clock[MOUNTAINS], still.matches, true);
-        }
-      });
-      if (inView(STARS)) stars.draw(view, scenes[STARS], true);
+      if (restless) return;
+      const { below, arches, slid } = serpent;
+      if (below.seen > 0.01) skin.draw(view, [below], slid, theme);
+      if (!serpent.visible) return;
+      const box = serpent.bounds();
+      if (box) {
+        veil.draw(view, box, () => {
+          if (inView(CLOUDS)) cloudRun.draw(view, scenes[CLOUDS], null);
+          if (inView(MOUNTAINS)) {
+            const v = { ...view, t: clock[MOUNTAINS] };
+            peakRun.draw(v, scenes[MOUNTAINS], null, mountains.top);
+            mountains.drawMist(v, scenes[MOUNTAINS], clock[MOUNTAINS], still.matches, true);
+          }
+        });
+      }
+      skin.draw(view, arches, slid, theme);
     };
 
     const tick = (now: number) => {
@@ -264,7 +276,6 @@ export default function Scenery({
         if (Math.abs(moved) > 0.9 || now - born < 700) {
           setPage(Math.round(at), 0);
         } else {
-          if (!still.matches) serpent.carry(slide);
           if (moved > 0 && at > page + LEAD) setPage(Math.min(page + 1, Math.ceil(at)), 1);
           else if (moved < 0 && at < page - LEAD) setPage(Math.max(page - 1, Math.floor(at)), -1);
         }
@@ -289,9 +300,8 @@ export default function Scenery({
         restless = false;
       }
       if (!still.matches) {
-        t += dt;
-        serpent.step(dt);
-        serpent.press(body, dt, slide);
+        serpent.step(dt, at);
+        serpent.press(body);
         if (at < 3 && dt > 0) air.step(dt, body, slide);
       }
       draw(now);
@@ -319,12 +329,13 @@ export default function Scenery({
       gl.viewport(0, 0, canvas.width, canvas.height);
       air.resize(w, h);
       mountains.resize(w, h);
+      serpent.size(w, h);
       // a phone's address bar sliding away is no reason to shuffle the sky
       if (wider) {
         stars.scatter(w, h);
         scatterClouds();
+        serpent.settle(page);
       }
-      serpent.resize(w, h);
       measure(0);
       restless = still.matches;
       resume();

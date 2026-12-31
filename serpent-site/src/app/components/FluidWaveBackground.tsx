@@ -43,10 +43,12 @@ const MIST_CAP = 1400;
 const PREWARM_S = 3; // sim-seconds stepped before first paint
 const RESIZE_PREWARM_S = 2.5;
 /* the swimmer: how much of its speed the water beside it takes on, how fast
-   that happens, and the most it is ever shoved (px per sim second) */
+   that happens, the most it is ever shoved, and how fast it has to move to
+   throw up spray (px per sim second) */
 const SWIM_PULL = 0.62;
-const SWIM_GRIP = 0.045;
+const SWIM_GRIP = 0.03;
 const SWIM_MAX = 620;
+const SWIM_SPLASH = 380;
 
 /* ── component ─────────────────────────────────────────────────── */
 
@@ -461,7 +463,8 @@ export default function FluidWaveBackground({
             }
           }
         }
-        if (near > 0 && near < 5 && rnd() < sdt * Math.min(speed, SWIM_MAX) * 0.02) {
+        const splash = Math.min(speed, SWIM_MAX) - SWIM_SPLASH;
+        if (splash > 0 && near > 0 && near < 5 && rnd() < sdt * splash * 0.05) {
           const side = rnd() < 0.5 ? -1 : 1;
           const l = speed || 1;
           spawnMist(
