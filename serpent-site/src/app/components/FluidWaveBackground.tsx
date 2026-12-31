@@ -1,6 +1,7 @@
 "use client";
 
-import { useEffect, useRef, type CSSProperties } from "react";
+import { useEffect, useRef, type CSSProperties, type RefObject } from "react";
+import type { Body } from "./serpent/body";
 
 type FluidWaveBackgroundProps = {
   frameMargin?: number;
@@ -13,6 +14,10 @@ type FluidWaveBackgroundProps = {
   timeScale?: number;
   /** additive glow blending; set false on light backgrounds */
   additive?: boolean;
+  /** whoever is swimming in it, in px of the frame */
+  body?: RefObject<Body>;
+  /** px the whole scene has been moved down by */
+  drift?: RefObject<number>;
 };
 
 /* ── constants ─────────────────────────────────────────────────── */
@@ -37,6 +42,11 @@ const SUBSTEPS = 2;
 const MIST_CAP = 1400;
 const PREWARM_S = 3; // sim-seconds stepped before first paint
 const RESIZE_PREWARM_S = 2.5;
+/* the swimmer: how much of its speed the water beside it takes on, how fast
+   that happens, and the most it is ever shoved (px per sim second) */
+const SWIM_PULL = 0.62;
+const SWIM_GRIP = 0.045;
+const SWIM_MAX = 620;
 
 /* ── component ─────────────────────────────────────────────────── */
 
@@ -48,6 +58,8 @@ export default function FluidWaveBackground({
   particleCount = 3200,
   timeScale = 0.2,
   additive = true,
+  body,
+  drift,
 }: FluidWaveBackgroundProps) {
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
   const pausedRef = useRef(paused);
@@ -377,13 +389,13 @@ export default function FluidWaveBackground({
       }
     }
 
-    const spawnMist = (x: number, y: number, vx0: number, vy0: number) => {
+    const spawnMist = (x: number, y: number, vx0: number, vy0: number, life = 0.9 + rnd() * 1.4) => {
       const m = mHead;
       mHead = (mHead + 1) % MIST_CAP;
       mOn[m] = 1; mX[m] = x; mY[m] = y;
       mVX[m] = vx0 * 0.75 + (rnd() - 0.5) * 260;
       mVY[m] = vy0 * 0.75 + (rnd() - 0.5) * 180;
-      mAge[m] = 0; mLife[m] = 0.9 + rnd() * 1.4;
+      mAge[m] = 0; mLife[m] = life;
     };
 
     function stepMist(dt: number) {
@@ -402,6 +414,62 @@ export default function FluidWaveBackground({
         mX[m] += mVX[m] * dt;
         mY[m] += mVY[m] * dt;
         if (mY[m] > floorY - 4) mOn[m] = 0;
+      }
+    }
+
+    /* Whoever swims through shoves the water aside and drags it along; where
+       it breaks the surface it throws up spray. */
+    function swim(sdt: number) {
+      const it = body?.current;
+      if (!it) return;
+      const down = drift?.current ?? 0;
+      for (let k = 0; k < it.count; k++) {
+        const up = it.up[k];
+        if (up < 0.05) continue;
+        const bx = it.x[k], by = it.y[k] - down;
+        const skin = it.half[k] + s0 * 0.35;
+        const reach = skin + s0;
+        let bvx = it.vx[k] / timeScale, bvy = it.vy[k] / timeScale;
+        const speed = Math.sqrt(bvx * bvx + bvy * bvy);
+        if (speed > SWIM_MAX) {
+          bvx *= SWIM_MAX / speed; bvy *= SWIM_MAX / speed;
+        }
+        const x0 = Math.max(0, ((bx - reach) / h + GOFF) | 0);
+        const x1 = Math.min(gx - 1, ((bx + reach) / h + GOFF) | 0);
+        const y0 = Math.max(0, ((by - reach) / h + 2) | 0);
+        const y1 = Math.min(gy - 1, ((by + reach) / h + 2) | 0);
+        let near = 0;
+        for (let cy = y0; cy <= y1; cy++) {
+          for (let cx = x0; cx <= x1; cx++) {
+            const cid = cy * gx + cx;
+            for (let e = cellStart[cid]; e < cellStart[cid + 1]; e++) {
+              const j = cellEntries[e];
+              const dx = px[j] - bx, dy = py[j] - by;
+              const d2 = dx * dx + dy * dy;
+              if (d2 >= reach * reach || d2 < 1e-6) continue;
+              near++;
+              const d = Math.sqrt(d2);
+              if (d < skin) {
+                /* moved, not thrown: its past moves with it */
+                const push = ((skin - d) / d) * 0.25 * up;
+                px[j] += dx * push; ppx[j] += dx * push;
+                py[j] += dy * push; ppy[j] += dy * push;
+              }
+              const grip = SWIM_GRIP * (1 - d / reach) * up;
+              vx[j] += (bvx * SWIM_PULL - vx[j]) * grip;
+              vy[j] += (bvy * SWIM_PULL - vy[j]) * grip;
+            }
+          }
+        }
+        if (near > 0 && near < 5 && rnd() < sdt * Math.min(speed, SWIM_MAX) * 0.02) {
+          const side = rnd() < 0.5 ? -1 : 1;
+          const l = speed || 1;
+          spawnMist(
+            bx - (bvy / l) * side * skin, by + (bvx / l) * side * skin,
+            bvx * 0.5 - (bvy / l) * side * 90, Math.min(-120, bvy * 0.7) - rnd() * 120,
+            0.4 + rnd() * 0.5,
+          );
+        }
       }
     }
 
@@ -436,6 +504,7 @@ export default function FluidWaveBackground({
           }
           vx[i] = nvx; vy[i] = nvy;
         }
+        swim(sdt);
       }
       stepMist(dt);
     }
@@ -659,7 +728,7 @@ export default function FluidWaveBackground({
       observer?.disconnect();
       window.removeEventListener("resize", onResize);
     };
-  }, [lineColor, particleCount, timeScale, additive]);
+  }, [lineColor, particleCount, timeScale, additive, body, drift]);
 
   useEffect(() => {
     if (!paused) resumeRef.current();

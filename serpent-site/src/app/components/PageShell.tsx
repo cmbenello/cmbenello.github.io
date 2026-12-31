@@ -2,6 +2,9 @@
 
 import {
   Children,
+  Suspense,
+  lazy,
+  useCallback,
   useEffect,
   useLayoutEffect,
   useRef,
@@ -10,19 +13,13 @@ import {
   type ReactNode,
 } from "react";
 
-import CloudBackground, {
-  DARK_CLOUD_PALETTE,
-  LIGHT_CLOUD_PALETTE,
-} from "./CloudBackground";
-import MountainBackground from "./MountainBackground";
-import SerpentBackground, {
-  DEFAULT_PALETTE,
-  LIGHT_PALETTE,
-} from "./SerpentBackground";
+import { DEFAULT_PALETTE, LIGHT_PALETTE } from "./SerpentBackground";
 import FluidWaveBackground from "./FluidWaveBackground";
-import SerpentLayer from "./serpent/SerpentLayer";
+import Scenery from "./serpent/Scenery";
+import { newBody } from "./serpent/body";
 import { REACH, pagePosition, placeScene } from "./serpent/descent";
-import type { Wake } from "./serpent/wake";
+
+const PlainScene = lazy(() => import("./serpent/PlainScene"));
 
 const NAV_ITEMS = [
   { label: "About" },
@@ -31,6 +28,8 @@ const NAV_ITEMS = [
   { label: "Projects" },
 ];
 
+/** the page with the water, which has a canvas of its own */
+const WATER = 3;
 const DEFAULT_FRAME_MARGIN = 32;
 const NAV_BUTTON_SIZE = 26;
 const NAV_DOT_SIZE = 10;
@@ -38,9 +37,6 @@ const NAV_GAP = 4;
 const NAV_STACK_GAP = 16;
 /** how long the scenery takes to catch up with the scroll, ms */
 const SCENERY_LAG_MS = 90;
-/** the stars without a frame of their own, which would drift off with them */
-const STARS = { ...DEFAULT_PALETTE, border: "rgba(0, 0, 0, 0)" };
-const STARS_LIGHT = { ...LIGHT_PALETTE, border: "rgba(0, 0, 0, 0)" };
 const clamp = (value: number, min: number, max: number) =>
   Math.min(max, Math.max(min, value));
 const clamp01 = (value: number) => clamp(value, 0, 1);
@@ -60,7 +56,6 @@ export default function PageShell({ children }: PageShellProps) {
   const [labelsReady, setLabelsReady] = useState(false);
   const [panelHeight, setPanelHeight] = useState(0);
   const [effectsPaused, setEffectsPaused] = useState(false);
-  const [bgVisible, setBgVisible] = useState(false);
   /** bit i is set while page i's scenery can be seen */
   const [scenesInView, setScenesInView] = useState(1);
   const [frameMargin, setFrameMargin] = useState(DEFAULT_FRAME_MARGIN);
@@ -70,8 +65,13 @@ export default function PageShell({ children }: PageShellProps) {
   const sceneRefs = useRef<(HTMLDivElement | null)[]>([]);
   /** the page in view, sliding between 0, 1, 2, 3 as it scrolls */
   const positionRef = useRef(0);
-  /** where the serpent is, for the stars to part around */
-  const wakeRef = useRef<Wake>({ samples: [], radius: 0 });
+  /** where the serpent is, for the water to feel */
+  const bodyRef = useRef(newBody());
+  /** px the water has drifted down */
+  const waterRef = useRef(0);
+  /** true when this browser can't draw the serpent's world */
+  const [plain, setPlain] = useState(false);
+  const goPlain = useCallback(() => setPlain(true), []);
   const navigatingRef = useRef(false);
   const pauseSourcesRef = useRef<Set<string>>(new Set());
   const themePauseTimeoutRef = useRef<number | null>(null);
@@ -110,12 +110,6 @@ export default function PageShell({ children }: PageShellProps) {
         iconShadow: "drop-shadow(0 4px 14px rgba(230, 225, 216, 0.28))",
         iconRing: "rgba(230, 225, 216, 0.2)",
       };
-  const cloudPalette = isLight ? LIGHT_CLOUD_PALETTE : DARK_CLOUD_PALETTE;
-
-  useEffect(() => {
-    const id = setTimeout(() => setBgVisible(true), 50);
-    return () => clearTimeout(id);
-  }, []);
 
   useEffect(() => {
     const id = setTimeout(() => setLabelsReady(true), 1600);
@@ -277,7 +271,9 @@ export default function PageShell({ children }: PageShellProps) {
         const away = positionRef.current - i;
         if (Math.abs(away) < REACH) inView |= 1 << i;
         const scene = sceneRefs.current[i];
-        if (scene) placeScene(scene, away, panelHeight, still.matches);
+        if (!scene) continue;
+        const slid = placeScene(scene, away, panelHeight, still.matches);
+        if (i === WATER) waterRef.current = slid;
       }
       setScenesInView(inView);
     };
@@ -338,27 +334,13 @@ export default function PageShell({ children }: PageShellProps) {
       if (snapTimer) clearTimeout(snapTimer);
       window.cancelAnimationFrame(raf);
     };
-  }, [panelCount, panelHeight, snaps]);
+  }, [panelCount, panelHeight, snaps, plain]);
 
   const maxIndex = Math.max(0, panelCount - 1);
-  // The cloud plates download once the page has settled, or sooner if needed.
-  const cloudsReady = labelsReady;
   const inView = (page: number) => (scenesInView & (1 << page)) !== 0;
   const mainBackgroundColor = isLight
     ? LIGHT_PALETTE.background
     : DEFAULT_PALETTE.background;
-  const mountainToneBoost = isLight
-    ? { mist: 1.5, stroke: 1.4 }
-    : { mist: 1.6, stroke: 1.1 };
-  const mountainPalette = isLight
-    ? {
-        stroke: "rgba(192, 42, 50, 0.72)",
-        mist: "rgba(192, 42, 50, 0.24)",
-      }
-    : {
-        stroke: "rgba(230, 225, 216, 0.55)",
-        mist: "rgba(230, 225, 216, 0.22)",
-      };
   // Readability over the animated backgrounds: a light wash of the page colour
   // dims the busiest detail, and a halo in the same colour separates each
   // glyph from whatever is behind it. Both stay translucent so the
@@ -378,48 +360,26 @@ export default function PageShell({ children }: PageShellProps) {
   const waveColor = isLight
     ? "rgba(140, 28, 36, 1)"
     : "rgba(255, 255, 255, 0.85)";
-  // what lies behind each page
-  const scenery = [
+  // the outer box clips to the frame; the inner one drifts inside it
+  const scene = (page: number, what: ReactNode) => (
     <div
-      key="stars"
-      style={{ opacity: bgVisible ? 1 : 0, transition: "opacity 600ms ease" }}
+      key={page}
+      aria-hidden="true"
+      className="pointer-events-none absolute overflow-hidden"
+      style={{ inset: frameMargin + 1 }}
     >
-      <SerpentBackground
-        palette={isLight ? STARS_LIGHT : STARS}
-        frameMargin={frameMargin}
-        starVisibility={1}
-        backgroundOpacity={0}
-        paused={effectsPaused || !inView(0)}
-        wake={wakeRef}
-      />
-    </div>,
-    <CloudBackground
-      key="clouds"
-      frameMargin={frameMargin}
-      active={cloudsReady || inView(1)}
-      palette={cloudPalette}
-      skyOpacity={0}
-      paused={effectsPaused || !inView(1)}
-    />,
-    <MountainBackground
-      key="mountains"
-      frameMargin={frameMargin}
-      stroke={mountainPalette.stroke}
-      mist={mountainPalette.mist}
-      mistBoost={mountainToneBoost.mist}
-      strokeBoost={mountainToneBoost.stroke}
-      dashOpacityBoost={isLight ? 0.55 : 1}
-      paused={effectsPaused || !inView(2)}
-    />,
-    <FluidWaveBackground
-      key="waves"
-      frameMargin={frameMargin}
-      opacity={isLight ? 0.9 : 0.7}
-      lineColor={waveColor}
-      additive={!isLight}
-      paused={effectsPaused || !inView(3)}
-    />,
-  ].slice(0, panelCount);
+      <div
+        ref={(el) => { sceneRefs.current[page] = el; }}
+        className="absolute"
+        style={{
+          inset: -(frameMargin + 1),
+          visibility: page === 0 ? "visible" : "hidden",
+        }}
+      >
+        {what}
+      </div>
+    </div>
+  );
   return (
     <main
       className="relative h-screen overflow-hidden"
@@ -473,34 +433,42 @@ export default function PageShell({ children }: PageShellProps) {
           : "rgba(84, 128, 164, 0.24)",
       }) as CSSProperties}
     >
-      {scenery.map((scene, i) => (
-        // the outer box clips to the frame; the inner one drifts inside it
-        <div
-          key={NAV_ITEMS[i].label}
-          aria-hidden="true"
-          className="pointer-events-none absolute overflow-hidden"
-          style={{ inset: frameMargin + 1 }}
-        >
-          <div
-            ref={(el) => { sceneRefs.current[i] = el; }}
-            className="absolute"
-            style={{
-              inset: -(frameMargin + 1),
-              visibility: i === 0 ? "visible" : "hidden",
-            }}
-          >
-            {scene}
-          </div>
-        </div>
-      ))}
-      <div style={{ opacity: bgVisible ? 1 : 0, transition: "opacity 600ms ease" }}>
-        <SerpentLayer
-          frameMargin={frameMargin}
-          isLight={isLight}
-          position={positionRef}
-          sections={sectionRefs}
-          wake={wakeRef}
-        />
+      {/* fades in on the same clock as the frame and the text */}
+      <div className="fade-in" style={{ animationDelay: "700ms" }}>
+        {plain ? (
+          <Suspense fallback={null}>
+            {[0, 1, 2].map((page) => scene(
+              page,
+              <PlainScene
+                page={page}
+                frameMargin={frameMargin}
+                isLight={isLight}
+                paused={effectsPaused || !inView(page)}
+              />,
+            ))}
+          </Suspense>
+        ) : (
+          <Scenery
+            frameMargin={frameMargin}
+            isLight={isLight}
+            position={positionRef}
+            sections={sectionRefs}
+            body={bodyRef}
+            onFail={goPlain}
+          />
+        )}
+        {scene(
+          WATER,
+          <FluidWaveBackground
+            frameMargin={frameMargin}
+            opacity={isLight ? 0.9 : 0.7}
+            lineColor={waveColor}
+            additive={!isLight}
+            paused={effectsPaused || !inView(WATER)}
+            body={bodyRef}
+            drift={waterRef}
+          />,
+        )}
       </div>
 
       <div className="pointer-events-none fixed inset-0 z-20">

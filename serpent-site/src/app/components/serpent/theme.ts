@@ -6,7 +6,6 @@ export type Theme = {
   /** must equal the page background: the serpent is filled with it */
   paper: Rgb;
   ink: Rgb;
-  eye: Rgb;
   /** 1 = pale ink on a dark page, 0 = dark ink on a pale page */
   night: number;
 };
@@ -14,14 +13,12 @@ export type Theme = {
 export const NIGHT: Theme = {
   paper: [30, 33, 40],
   ink: [230, 225, 216],
-  eye: [108, 170, 232],
   night: 1,
 };
 
 export const DAY: Theme = {
   paper: [246, 231, 198],
   ink: [192, 42, 50],
-  eye: [192, 42, 50],
   night: 0,
 };
 
@@ -79,7 +76,6 @@ export class ThemeFade {
     return {
       paper: mix(this.from.paper, this.to.paper, k),
       ink: mix(this.from.ink, this.to.ink, k),
-      eye: mix(this.from.eye, this.to.eye, k),
       night: this.from.night + (this.to.night - this.from.night) * k,
     };
   }
