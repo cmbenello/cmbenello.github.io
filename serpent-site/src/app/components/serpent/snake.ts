@@ -18,6 +18,8 @@ const SLIDE = 50;
 const RADIUS = 13;
 /** how far up the page an arch seems to lean for each px it comes toward the reader */
 const LEAN = 0.8;
+/** the steepest an arch lies across the sky, radians: any more and one leg hides behind the other */
+const LEVEL = 0.26;
 /** seconds that a stretch stays up */
 const STAY = [7, 10] as const;
 /** seconds between one stretch coming up and the next */
@@ -208,7 +210,8 @@ export class Serpent {
     for (let i = 0; i < 160; i++) {
       const x = between(0.06, 0.94) * w;
       const y = between(0.08, 0.95) * h;
-      const heading = between(-0.55, 0.55) + (Math.random() < 0.5 ? Math.PI : 0);
+      const way = Math.random() < 0.5 ? 0 : Math.PI;
+      const heading = way + between(-0.45, 0.45);
       const bend = between(-1, 1) / (420 * scale);
       const gap = between(250, 320) * scale;
       const bows: Bow[] = [];
@@ -218,10 +221,10 @@ export class Serpent {
         const b: Bow = {
           x: x + Math.cos(heading + (bend * s) / 2) * s,
           y: y + Math.sin(heading + (bend * s) / 2) * s,
-          heading: heading + bend * s,
-          bend: bend + between(-1, 1) / (300 * scale),
-          half: between(68, 104) * scale,
-          tall: between(58, 92) * scale,
+          heading: way + clamp(heading - way + bend * s, -LEVEL, LEVEL),
+          bend: between(-1, 1) / (520 * scale),
+          half: between(66, 96) * scale,
+          tall: between(68, 98) * scale,
           deep: radius + 5,
           out: [0, -LEAN, 1],
           speed: SLIDE,

@@ -590,7 +590,7 @@ export default function PageShell({ children }: PageShellProps) {
           })}
         </nav>
 
-        <div className="pointer-events-auto absolute bottom-4 right-4 sm:bottom-6 sm:right-6 lg:bottom-8 lg:right-8 entrance" style={{ animationDelay: "1100ms" }}>
+        <div data-floating className="pointer-events-auto absolute bottom-4 right-4 sm:bottom-6 sm:right-6 lg:bottom-8 lg:right-8 entrance" style={{ animationDelay: "1100ms" }}>
           <button
             type="button"
             onClick={() => setIsLight((prev) => !prev)}

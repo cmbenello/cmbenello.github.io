@@ -177,7 +177,7 @@ export default function Scenery({
       const section = sections.current[CLOUDS];
       if (section) {
         const box = frame.getBoundingClientRect();
-        map.measure(section, box.left, section.getBoundingClientRect().top, w, h);
+        map.measure(section, box, w, h, section.getBoundingClientRect().top - box.top);
       }
       clouds.scatter(w, h, map.spots(6, Math.min(w, h) * 0.26));
     };
@@ -189,7 +189,7 @@ export default function Scenery({
       const box = frame.getBoundingClientRect();
       const its = section.getBoundingClientRect();
       const top = coming > 0 ? its.top : coming < 0 ? its.bottom - h : box.top;
-      quiet.measure(section, box.left, top, w, h);
+      quiet.measure(section, box, w, h, top - box.top);
     };
     const measureSoon = (delay = 260) => {
       window.clearTimeout(measureTimer);

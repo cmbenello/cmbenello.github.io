@@ -60,9 +60,12 @@ export class Quiet {
 
   /**
    * Reads where the content of a section sits.
-   * @param left,top the window position that counts as the map's corner
+   * @param frame what the map covers
+   * @param shift px that the section still has to scroll up before it is in place
    */
-  measure(section: Element, left: number, top: number, w: number, h: number) {
+  measure(section: Element, frame: DOMRect, w: number, h: number, shift = 0) {
+    const { left } = frame;
+    const top = frame.top + shift;
     this.w = w;
     this.h = h;
     const cols = (this.cols = Math.ceil(w / CELL) + 1);
@@ -104,6 +107,11 @@ export class Quiet {
       }
     };
     look(section);
+    // what floats over the pages doesn't scroll with them
+    for (const el of document.querySelectorAll("[data-floating]")) {
+      const r = el.getBoundingClientRect();
+      block(new DOMRect(r.left, r.top + shift, r.width, r.height));
+    }
 
     spread(room, cols);
   }
