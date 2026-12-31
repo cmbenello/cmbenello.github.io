@@ -6,6 +6,7 @@
     "dev": "next dev",
     "sync:github": "node scripts/sync-github.mjs",
     "build": "next build",
+    "postbuild": "node scripts/add-slash-pages.mjs",
     "start": "next start",
     "lint": "eslint"
   },
