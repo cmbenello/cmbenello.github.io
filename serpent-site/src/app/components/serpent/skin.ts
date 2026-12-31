@@ -1,69 +1,64 @@
 /*
-  Draws the body: a plain round one, softly lit from one side, with only a hint
-  of scales. Where it dips under the surface it came through, or passes behind
-  something, it is gone from sight.
+  Draws it, seen from above: a smooth round body, softly lit from one side,
+  with a hint of scales, and a head that goes from a snake's to a dragon's.
+  What lies under the surface, or behind something, is out of sight.
 */
 
-import { RINGS, type Arch } from "./arch";
+import { ornaments, type Figure } from "./figure";
 import { newProgram, layout, type GL, type Program, type View } from "./gl";
 import type { Theme } from "./theme";
 
 /** how strong its ink is, 0..1 */
-const STRENGTH = 0.6;
-const SIDES = 20;
+const STRENGTH = 0.62;
+
 /** numbers per cross-section */
-const RING = 20;
-/** the nearer it is the bigger it looks; at this many px it would be twice as big */
-const CLOSE = 440;
+export const RING = 14;
+/** which of them is which */
+export const X = 0, Y = 1, LIFT = 2, WIDE = 3, TX = 4, TY = 5, SLOPE = 6, ALONG = 7,
+  REACH = 8, FLARE = 9, SEEN = 10, SHEET = 11, SOFT = 12, SHADE = 13;
+
 const PARTS = (end: "A" | "B") =>
-  [[`aSpot${end}`, 4], [`aWay${end}`, 4], [`aBack${end}`, 4], [`aShow${end}`, 4], [`aFloor${end}`, 4]] as const;
+  [[`aSpot${end}`, 4], [`aWay${end}`, 4], [`aShow${end}`, 4], [`aHide${end}`, 2]] as const;
 
 const VERTEX = `
-in vec4 aSpotA, aSpotB; // middle, radius
-in vec4 aWayA, aWayB;   // direction, px along the body
-in vec4 aBackA, aBackB; // which way its back faces, px above the surface
-in vec4 aShowA, aShowB; // behind, shown, soft, grain
-in vec4 aFloorA, aFloorB; // the spot below it, its shadow, 1 if it lies deep
+in vec4 aSpotA, aSpotB; // middle, px above the surface, half its width
+in vec4 aWayA, aWayB;   // direction, slope, px from the snout
+in vec4 aShowA, aShowB; // half the ribbon's width, how fast it widens, how visible it is, how solid the surface is
+in vec2 aHideA, aHideB; // how softly it goes under, its shadow
 uniform float uShadow;
-out vec3 vAt, vFace;
-out vec4 vBody;         // turn, px along, radius, px above the surface
-out vec4 vShow;
-out float vFlat;
+out vec4 vSpot, vWay, vShow;
+out vec2 vHide;
+out vec2 vAt;
+out float vSide;
 
 void main() {
   bool far = gl_VertexID % 2 == 1;
-  vec4 spot = far ? aSpotB : aSpotA, way = far ? aWayB : aWayA, back = far ? aBackB : aBackA;
-  float side = float(gl_VertexID / 2) / ${SIDES.toFixed(1)} * 2. - 1.;
+  vSpot = far ? aSpotB : aSpotA;
+  vWay = far ? aWayB : aWayA;
+  vShow = far ? aShowB : aShowA;
+  vHide = far ? aHideB : aHideA;
+  float side = gl_VertexID < 2 ? -1. : 1.;
+  vec2 across = vec2(-vWay.y, vWay.x);
   if (uShadow > .5) {
     // it falls away from the light, wider and fainter the higher the body is
-    vec4 ground = far ? aFloorB : aFloorA;
-    float high = max(back.w, 0.);
-    float wide = spot.w * 1.25 + high * .12;
-    vAt = vec3(ground.xy + vec2(.36, .3) * high + normalize(vec2(-way.y, way.x) + 1e-5) * side * wide, -2000.);
-    vBody = vec4(side, 0., spot.w, back.w);
-    vShow = vec4(0., ground.z, ground.w, 0.);
-    vFace = vec3(0., 0., 1.);
-    vFlat = 1.;
-    gl_Position = place(vAt.xy);
-    return;
+    float high = max(vSpot.z, 0.);
+    vSide = side;
+    vAt = vSpot.xy + vec2(.42, .5) * high + across * side * (vSpot.w * 1.2 + 2. + high * .16);
+  } else {
+    vSide = side * vShow.x;
+    vAt = vSpot.xy + across * vSide;
   }
-  float turn = side * 3.14159265;
-  vFace = back.xyz * cos(turn) + cross(way.xyz, back.xyz) * sin(turn);
-  vAt = spot.xyz + vFace * (spot.w > 0. ? spot.w + .75 : 0.);
-  vBody = vec4(turn, way.w, spot.w, back.w);
-  vShow = far ? aShowB : aShowA;
-  vFlat = length(way.xy);
-  gl_Position = place(vAt.xy);
-  gl_Position.z = -vAt.z / 4000.;
+  gl_Position = place(vAt);
 }`;
 
 const FRAGMENT = `
-in vec3 vAt, vFace;
-in vec4 vBody, vShow;
-in float vFlat;
-uniform sampler2D uVeil;
+in vec4 vSpot, vWay, vShow;
+in vec2 vHide, vAt;
+in float vSide;
+uniform sampler2D uVeil; // how solid what is here is, and the mist
 uniform vec3 uInk, uPaper;
-uniform float uShadow;
+uniform float uShadow, uR, uGrown;
+uniform vec2 uHas;       // horns, whiskers
 out vec4 ink;
 
 const vec3 LIGHT = vec3(-.52, -.6, .61);
@@ -83,45 +78,150 @@ float noise(vec2 p) {
 }
 
 // rows of scales, each row half a scale round from the last; the round edges
-// point toward the tail. Gives how much line there is here, and how far down
-// its scale this is.
+// point toward the tail. Gives how much line there is, and how far down its
+// scale this is.
 vec2 scales(float turn, float along, float r, float face) {
   float tall = SPAN * r * STRETCH;
   float row = floor(along / tall);
   vec2 q = vec2(2. * (fract(turn / SPAN + .5 * mod(row, 2.)) - .5), (along / tall - row) / .97);
   float l = max(length(q), 1e-3);
-  vec2 slope = q / l * vec2(2. / (SPAN * r * max(face, .28)), 1. / (.97 * tall * max(vFlat, .3)));
+  vec2 slope = q / l * vec2(2. / (SPAN * r * max(face, .28)), 1. / (.97 * tall));
   float off = abs(l - 1.) / length(slope);
-  // only their tips catch the light
   float tip = smoothstep(.4, 1.1, q.y);
   float line = clamp(.5 + (.42 * mix(.6, 1.3, tip) - off) * uDpr, 0., 1.);
   return vec2(line * tip, l < 1. ? q.y : 0.);
 }
 
+float bump(float d, float wide) { return exp(-d * d / (wide * wide)); }
+
+// where the bones show under the skin; p is in half-widths of the body, from
+// the snout back and out from the middle
+float relief(vec2 p) {
+  float g = uGrown, y = abs(p.y);
+  // brows, from the nostrils back over the eyes
+  float back = mix(2.5, 3.1, g);
+  float t = clamp((p.x - .35) / (back - .35), 0., 1.);
+  float brow = mix(mix(.24, .3, g), mix(.62, .7, g), pow(t, 1.2));
+  float h = mix(.1, .2, g) * bump(y - brow, .17) * smoothstep(.2, .8, p.x) * smoothstep(back + .5, back - .5, p.x);
+  // the cheeks behind them
+  h += mix(.08, .13, g) * bump(length((p - vec2(mix(2.3, 3.3, g), sign(p.y) * .78)) * vec2(.8, 1.)), .42);
+  return h * smoothstep(5.5, 3., p.x);
+}
+
+// distance to a curve through a, bent toward b, to c, and how far along it that is
+vec2 curve(vec2 p, vec2 a, vec2 b, vec2 c) {
+  vec2 best = vec2(1e3, 0.);
+  vec2 last = a;
+  for (int i = 1; i <= 9; i++) {
+    float t = float(i) / 9.;
+    vec2 here = mix(mix(a, b, t), mix(b, c, t), t);
+    vec2 way = here - last;
+    float k = clamp(dot(p - last, way) / dot(way, way), 0., 1.);
+    float d = distance(p, last + way * k);
+    if (d < best.x) best = vec2(d, t - (1. - k) / 9.);
+    last = here;
+  }
+  return best;
+}
+
+float shownAt(float above) {
+  // what is under the surface shows only where the surface has thinned out
+  float up = smoothstep(0., vHide.x, above);
+  vec4 veil = texture(uVeil, vec2(vAt.x, uSize.y - vAt.y) / uSize);
+  float solid = max(vShow.w, veil.r);
+  return mix(1. - solid, 1., up) * vShow.z * (1. - veil.g);
+}
+
+float tone(vec3 n) {
+  float facing = dot(n, LIGHT);
+  return mix(1. - smoothstep(-.1, 1.2, facing), smoothstep(-.7, 1., facing), uNight);
+}
+
+vec4 over(vec4 top, vec4 below) { return top + below * (1. - top.a); }
+vec4 stain(float a) {
+  const float FILL = .94;
+  return vec4(uPaper * FILL * (1. - a) + uInk * a, FILL * (1. - a) + a);
+}
+
 void main() {
+  float r = vSpot.w;
   if (uShadow > .5) {
-    float high = max(vBody.w, 0.);
-    float dark = pow(1. - vBody.x * vBody.x, 1.5) * smoothstep(-.6, .8, vBody.w / vBody.z) * vShow.y / (1. + high / 130.);
-    ink = mix(vec4(uInk, 1.) * dark * .1, vec4(uPaper, 1.) * dark * .72, uNight * (1. - vShow.z));
+    float high = max(vSpot.z, 0.);
+    float dark = pow(max(1. - vSide * vSide, 0.), 1.4) * smoothstep(-.7, .9, vSpot.z / max(r, 1.)) * vHide.y / (1. + high / 120.);
+    ink = mix(vec4(uInk, 1.) * dark * .1, vec4(uPaper, 1.) * dark * .78, uNight);
     return;
   }
-  vec3 n = normalize(vFace);
-  if (n.z <= 0.) discard;
-  float r = vBody.z;
-  float rim = (1. - sqrt(max(0., 1. - n.z * n.z)) * (r + .75) / r) * r; // px in from its outline
-  float above = vBody.w + r * n.z + (noise(vAt.xy * .55) + noise(vAt.xy * 1.3) - 1.) * vShow.w;
-  float hidden = texture(uVeil, vec2(vAt.x, uSize.y - vAt.y) / uSize).a * vShow.x;
-  float seen = clamp(rim * uDpr + .5, 0., 1.) * smoothstep(0., vShow.z, above) * (1. - hidden) * vShow.y;
-  if (seen < .004) discard;
+  vec2 t = normalize(vWay.xy), n = vec2(-t.y, t.x);
+  vec2 p = vec2(vWay.w, vSide) / uR;
+  float grain = (noise(vAt * .55) + noise(vAt * 1.3) - 1.) * 7. * vShow.w;
+  float head = smoothstep(5.5, 3., p.x);
+  ink = vec4(0.);
 
-  float facing = dot(n, LIGHT);
-  float tone = mix(1. - smoothstep(-.1, 1.2, facing), smoothstep(-.7, 1., facing), uNight);
-  vec2 scale = scales(vBody.x, vBody.y, r, n.z);
-  float edge = clamp(1.4 - rim, 0., 1.);
-  float a = max(scale.x * tone * .46, edge * (.16 + .5 * tone));
-  a = max(a, tone * .32 * (.74 + .42 * scale.y)) * ${STRENGTH};
-  const float FILL = .93;
-  ink = vec4(uPaper * FILL * (1. - a) + uInk * a, FILL * (1. - a) + a) * seen;
+  // the body
+  float q = vSide / max(r, .01);
+  float rim = (r - abs(vSide)) / sqrt(1. + vShow.y * vShow.y); // px in from its outline
+  float cover = clamp(rim * uDpr + .5, 0., 1.);
+  if (cover > 0.) {
+    q = clamp(q, -.999, .999);
+    float s = sqrt(1. - q * q), flat_ = mix(1., .78, head);
+    vec3 nl = vec3(flat_ * vShow.y - vWay.z * s, flat_ * q, s);
+    if (head > 0.) {
+      const float E = .04;
+      vec2 g = vec2(relief(p + vec2(E, 0.)) - relief(p - vec2(E, 0.)), relief(p + vec2(0., E)) - relief(p - vec2(0., E))) / (2. * E);
+      nl += vec3(g.x, -g.y, 0.) * s;
+    }
+    nl = normalize(nl);
+    vec3 nw = vec3(t * nl.x + n * nl.y, nl.z);
+    float lit = tone(nw);
+    vec2 scale = scales(asin(q), vWay.w, max(r, uR * .5), s) * smoothstep(1.5, 4.5, p.x);
+    float edge = clamp(1.4 - rim, 0., 1.);
+    float a = max(scale.x * lit * .46, edge * (.2 + .5 * lit));
+    a = max(a, lit * .34 * (.76 + .4 * scale.y));
+
+    if (head > 0.) {
+      // eyes and nostrils
+      vec2 e = vec2(p.x, abs(p.y)) - mix(vec2(1.32, .57), vec2(2.05, .55), uGrown);
+      float tilt = mix(.3, .42, uGrown);
+      e = vec2(e.x * cos(tilt) + e.y * sin(tilt), e.y * cos(tilt) - e.x * sin(tilt)) / vec2(.27, .1);
+      float eye = smoothstep(1.25, .75, length(e));
+      vec2 o = (vec2(p.x, abs(p.y)) - mix(vec2(.36, .24), vec2(.42, .3), uGrown)) / vec2(.12, .065);
+      eye = max(eye, .7 * smoothstep(1.3, .7, length(o)));
+      a = mix(a, mix(.95, .02, uNight), eye);
+    }
+    float shown = shownAt(vSpot.z + r * flat_ * s + grain);
+    ink = stain(a * ${STRENGTH}) * cover * shown;
+  }
+
+  // horns, swept back from behind the brows
+  if (uHas.x > 0. && p.x > 1.5 && p.x < 9.) {
+    vec2 m = vec2(p.x, abs(p.y));
+    float g = uHas.x;
+    vec2 a = vec2(mix(2.35, 2.75, uGrown), .5), b = a + vec2(1.5, .75) * g, c = a + vec2(3.9, .8) * g;
+    vec2 d = curve(m, a, b, c);
+    float wide = mix(.2, .03, pow(d.y, .8)) * mix(.75, 1., g);
+    float off = (wide - d.x) * uR;
+    float cover = clamp(off * uDpr + .5, 0., 1.);
+    if (cover > 0.) {
+      float edge = clamp(1.3 - off, 0., 1.);
+      float a = mix(.3 + .4 * edge, .42 + .3 * edge, uNight);
+      // they grow out of the brows
+      ink = over(stain(a * ${STRENGTH}) * cover * smoothstep(0., .16, d.y) * shownAt(vSpot.z + uR * 1.1 + grain), ink);
+    }
+  }
+
+  // whiskers, trailing from the snout
+  if (uHas.y > 0. && p.x > .4 && p.x < 11.) {
+    float hand = sign(p.y), x = p.x - .5, len = 9. * uHas.y;
+    float k = clamp(x / len, 0., 1.);
+    float sway = sin(x * .95 - uTime * 2.1 + hand * .8) * .3 * k + sin(x * .5 - uTime * 1.3 + hand) * .3 * k;
+    float home = .5 + 1.5 * (1. - exp(-x / 1.5)) - .35 * k + sway;
+    float slant = 1. / sqrt(1. + pow(exp(-x / 1.5), 2.));
+    float off = abs(abs(p.y) - home) * slant * uR;
+    float wide = max(mix(.06, .02, k) * uR, .3);
+    float cover = clamp((wide - off) * uDpr + .5, 0., 1.) * smoothstep(0., .1, x) * smoothstep(1., .85, k);
+    if (cover > 0.) ink = over(vec4(uInk, 1.) * .5 * ${STRENGTH} * cover * shownAt(vSpot.z + uR * .3 + grain), ink);
+  }
+  if (ink.a < .003) discard;
 }`;
 
 export class Skin {
@@ -129,6 +229,7 @@ export class Skin {
   private readonly shape: WebGLVertexArrayObject;
   private readonly buffer: WebGLBuffer;
   private data = new Float32Array(0);
+  private order: number[] = [];
 
   constructor(private readonly gl: GL) {
     this.program = newProgram(gl, VERTEX, FRAGMENT);
@@ -136,97 +237,46 @@ export class Skin {
     this.buffer = gl.createBuffer()!;
     gl.bindVertexArray(this.shape);
     gl.bindBuffer(gl.ARRAY_BUFFER, this.buffer);
-    layout(gl, this.program, PARTS("A"), true);
-    layout(gl, this.program, PARTS("B"), true, RING);
+    layout(gl, this.program, [...PARTS("A"), ...PARTS("B")], true);
     gl.bindVertexArray(null);
   }
 
-  /** @param slid px the body has slid along, which moves its scales */
-  draw(view: View, arches: readonly Arch[], slid: number, theme: Theme) {
-    const { gl } = this;
-    const most = arches.length * (RINGS + 2) * RING;
-    if (this.data.length < most) this.data = new Float32Array(most);
-    const { data } = this;
-    let k = 0;
-    for (const arch of arches) {
-      if (arch.age < 0) continue;
-      k = this.write(arch, slid, k);
+  /** @param rings cross-sections from the snout back, RING numbers each */
+  draw(view: View, rings: Float32Array, count: number, figure: Figure, theme: Theme) {
+    const { gl, order } = this;
+    // from the lowest part to the highest, for where it passes over itself
+    order.length = 0;
+    let shade = 0;
+    for (let i = 0; i + 1 < count; i++) {
+      const a = i * RING;
+      const b = a + RING;
+      const lift = Math.max(rings[a + LIFT], rings[b + LIFT]) + figure.radius * 1.6;
+      if (lift <= 0 && rings[a + SHEET] > 0.99) continue;
+      if (Math.max(rings[a + SEEN], rings[b + SEEN]) < 0.004) continue;
+      shade = Math.max(shade, rings[a + SHADE]);
+      order.push(i);
     }
-    const count = k / RING - 1;
-    if (count < 1) return;
-    gl.bindBuffer(gl.ARRAY_BUFFER, this.buffer);
-    gl.bufferData(gl.ARRAY_BUFFER, data.subarray(0, k), gl.DYNAMIC_DRAW);
-    gl.clear(gl.DEPTH_BUFFER_BIT);
-    const of = (c: readonly number[]) => c.map((v) => v / 255);
-    const pass = (shadow: number) => this.program.use(view, {
-      uShadow: shadow,
-      uInk: of(theme.ink),
-      uPaper: of(theme.paper),
+    if (order.length === 0) return;
+    order.sort((a, b) => rings[a * RING + LIFT] - rings[b * RING + LIFT]);
+    const most = order.length * RING * 2;
+    if (this.data.length < most) this.data = new Float32Array(most + RING * 64);
+    order.forEach((i, k) => {
+      this.data.set(rings.subarray(i * RING, (i + 2) * RING), k * RING * 2);
     });
+    gl.bindBuffer(gl.ARRAY_BUFFER, this.buffer);
+    gl.bufferData(gl.ARRAY_BUFFER, this.data.subarray(0, most), gl.DYNAMIC_DRAW);
+    const of = (c: readonly number[]) => c.map((v) => v / 255);
     gl.bindVertexArray(this.shape);
-    if (arches.some((arch) => arch.look.shadow > 0)) {
-      pass(1);
-      gl.drawArraysInstanced(gl.TRIANGLE_STRIP, 0, (SIDES + 1) * 2, count);
+    for (const shadow of shade > 0.01 ? [1, 0] : [0]) {
+      this.program.use(view, {
+        uShadow: shadow,
+        uInk: of(theme.ink),
+        uPaper: of(theme.paper),
+        uR: figure.radius,
+        uGrown: figure.grown,
+        uHas: ornaments(figure.grown),
+      });
+      gl.drawArraysInstanced(gl.TRIANGLE_STRIP, 0, 4, order.length);
     }
-    gl.enable(gl.DEPTH_TEST);
-    pass(0);
-    gl.drawArraysInstanced(gl.TRIANGLE_STRIP, 0, (SIDES + 1) * 2, count);
-    gl.disable(gl.DEPTH_TEST);
-  }
-
-  /** One stretch, pinched shut at both ends so that nothing joins it to the next. */
-  private write(arch: Arch, slid: number, from: number) {
-    const { data } = this;
-    const { x, y, z, out, floor, look } = arch;
-    let k = from;
-    let along = slid;
-    const ring = (i: number, radius: number) => {
-      const a = Math.max(0, i - 1);
-      const b = Math.min(RINGS - 1, i + 1);
-      let tx = x[b] - x[a];
-      let ty = y[b] - y[a];
-      let tz = z[b] - z[a];
-      let l = Math.hypot(tx, ty, tz) || 1;
-      tx /= l;
-      ty /= l;
-      tz /= l;
-      // its back, square to the way it runs
-      let ox = out[i * 3];
-      let oy = out[i * 3 + 1];
-      let oz = out[i * 3 + 2];
-      const lean = ox * tx + oy * ty + oz * tz;
-      ox -= tx * lean;
-      oy -= ty * lean;
-      oz -= tz * lean;
-      l = Math.hypot(ox, oy, oz) || 1;
-      data[k] = x[i];
-      data[k + 1] = y[i];
-      data[k + 2] = z[i];
-      data[k + 3] = radius * (1 + z[i] / CLOSE);
-      data[k + 4] = tx;
-      data[k + 5] = ty;
-      data[k + 6] = tz;
-      data[k + 7] = along;
-      data[k + 8] = ox / l;
-      data[k + 9] = oy / l;
-      data[k + 10] = oz / l;
-      data[k + 11] = arch.lift[i];
-      data[k + 12] = arch.behind[i];
-      data[k + 13] = look.deep ? 0 : arch.seen;
-      data[k + 14] = look.soft;
-      data[k + 15] = look.grain;
-      data[k + 16] = floor[i * 2];
-      data[k + 17] = floor[i * 2 + 1];
-      data[k + 18] = radius > 0 ? look.shadow * arch.seen : 0;
-      data[k + 19] = look.deep ? 1 : 0;
-      k += RING;
-    };
-    ring(0, 0);
-    for (let i = 0; i < RINGS; i++) {
-      if (i > 0) along -= Math.hypot(x[i] - x[i - 1], y[i] - y[i - 1], z[i] - z[i - 1]);
-      ring(i, look.radius);
-    }
-    ring(RINGS - 1, 0);
-    return k;
   }
 }

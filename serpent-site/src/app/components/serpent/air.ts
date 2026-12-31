@@ -18,7 +18,7 @@ const SETTLE = 2.2;
 /** how far the body is felt, in half-widths */
 const REACH = 2.8;
 /** how much of its volume it pushes aside; more than real, so it can be seen */
-const PUSH = 1.5;
+const PUSH = 2.1;
 /** and how much of that room the air fills again once it has passed */
 const CLOSE = 0.4;
 /** how fast it can make room, or fill it: this share of it per second, so that
@@ -205,9 +205,11 @@ export class Air {
     this.advect(this.gx, this.gy, this.a, this.b, dt, slide);
     [this.gx, this.a] = [this.a, this.gx];
     [this.gy, this.b] = [this.b, this.gy];
-    const { gx, gy } = this;
-    const back = Math.exp(-dt / SETTLE);
+    const { gx, gy, full } = this;
     for (let c = 0; c < n; c++) {
+      // nothing closes in on the body before it has gone by
+      const free = Math.max(0, 1 - full[c] * 2.2);
+      const back = 1 - (dt / SETTLE) * free * free;
       gx[c] = (gx[c] - u[c] * dt) * back;
       gy[c] = (gy[c] - v[c] * dt) * back;
       field[c * 4] = gx[c];

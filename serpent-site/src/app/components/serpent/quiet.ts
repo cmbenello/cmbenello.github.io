@@ -53,6 +53,8 @@ export class Quiet {
   private w = 1;
   private h = 1;
   private room = new Float32Array(1).fill(FAR);
+  /** the same, as if there were no cards */
+  private free = new Float32Array(1).fill(FAR);
   /** 1 where a card would hide whatever is behind it */
   private card = new Uint8Array(1);
   /** the cards themselves, px */
@@ -71,6 +73,7 @@ export class Quiet {
     const cols = (this.cols = Math.ceil(w / CELL) + 1);
     const rows = (this.rows = Math.ceil(h / CELL) + 1);
     const room = (this.room = new Float32Array(cols * rows).fill(FAR));
+    const free = (this.free = new Float32Array(cols * rows).fill(FAR));
     const card = (this.card = new Uint8Array(cols * rows));
     this.cards.length = 0;
 
@@ -83,7 +86,7 @@ export class Quiet {
       const r1 = Math.min(rows - 1, Math.round((r.bottom - top) / CELL));
       for (let y = r0; y <= r1; y++) {
         room.fill(0, y * cols + c0, y * cols + c1 + 1);
-        if (el) card.fill(1, y * cols + c0, y * cols + c1 + 1);
+        (el ? card : free).fill(el ? 1 : 0, y * cols + c0, y * cols + c1 + 1);
       }
       if (!el) return;
       this.cards.push({ x0: r.left - left, y0: r.top - top, x1: r.right - left, y1: r.bottom - top, el });
@@ -114,6 +117,7 @@ export class Quiet {
     }
 
     spread(room, cols);
+    spread(free, cols);
   }
 
   private cell(x: number, y: number) {
@@ -126,6 +130,12 @@ export class Quiet {
   at = (x: number, y: number) => {
     const edge = Math.min(x, y, this.w - x, this.h - y);
     return edge <= 0 ? edge : Math.min(edge, this.room[this.cell(x, y)]);
+  };
+
+  /** px to the nearest text; what is on a card doesn't count, as the card is in front of it */
+  text = (x: number, y: number) => {
+    const edge = Math.min(x, y, this.w - x, this.h - y);
+    return edge <= 0 ? edge : Math.min(edge, this.free[this.cell(x, y)]);
   };
 
   /** 1 behind a card, else 0 */

@@ -37,6 +37,9 @@ export const peakInk = (night: number) => [
   lerp(50, 216, night) / 255,
 ];
 
+/** how much of its flight a peak has behind it when it starts to go */
+const GONE = 0.89;
+
 const fract = (v: number) => v - Math.floor(v);
 
 /** A value moving through stops of [when, value], as a CSS animation does. */
@@ -140,7 +143,7 @@ void main() {
   float stir = 1. - exp(-(dot(wind.xy, wind.xy) / 260. + dot(wind.zw, wind.zw) / 1800.));
   float thick = across * down * mix(1., wisps * 2., mix(.35, .95, stir)) * (1. + stir * .8);
   float a = thick * uHaze * feather(p.y);
-  if (uHiding > .5) { ink = vec4(0., 0., 0., clamp(thick * .55, 0., .7) * uScene.y); return; }
+  if (uHiding > .5) { ink = vec4(0., clamp(thick * .42, 0., .55) * uScene.y, 0., 0.); return; }
   ink = vec4(uInk * a, a);
 }`;
 
@@ -148,6 +151,28 @@ export class Mountains {
   readonly prints: Print[] = [];
   /** nothing but wind and birds above this, px */
   top = 0;
+
+  /** which of the prints are peaks near enough to go round */
+  get near() {
+    const { w, prints } = this;
+    return prints.flatMap((p, i) => {
+      const { x, a } = this.core(p);
+      return p.hide > 0.9 && a > 50 && x > w * 0.05 && x < w * 0.95 ? [i] : [];
+    });
+  }
+
+  /** Seconds until a peak has flown by. */
+  lasts(i: number, t: number) {
+    const { duration, delay } = FLY_PARAMS[i];
+    return Math.max(0, GONE - fract((t - delay) / duration)) * duration;
+  }
+
+  /** The upper part of a peak: its middle, and half its width and height, px. */
+  core(p: Print) {
+    const top = p.y - p.halfH;
+    const foot = Math.min(p.y + p.halfH * 0.3, this.h - 40);
+    return { x: p.x, y: (top + foot) / 2, a: Math.abs(p.halfW) * 0.4, b: (foot - top) / 2 };
+  }
 
   private w = 1;
   private h = 1;

@@ -14,10 +14,10 @@ export type Plate = {
   aspect: number;
   /** how solid it is, in a coarse grid of MASK x MASK */
   mask: Uint8ClampedArray;
-  /** where it starts and ends in each column of that grid, -1 (top) to 1 */
-  top: Float32Array;
-  foot: Float32Array;
+  /** the box around the thick of it, without wisps and tails, -1..1 */
+  core: Box;
 };
+type Box = { x0: number; y0: number; x1: number; y1: number };
 
 /** One use of a plate. */
 export type Print = {
@@ -102,7 +102,11 @@ out vec4 ink;
 
 void main() {
   vec2 p = vAt;
-  if (vFeel.x > 0.) p += airSmooth(vAt).xy * vFeel.x;
+  if (vFeel.x > 0.) {
+    // it bends a little, and no further
+    vec2 pull = airSmooth(vAt).xy * vFeel.x;
+    p += pull * (12. / (12. + length(pull)));
+  }
   p -= vBox.xy + vec2(0., uScene.x);
   p = vec2(p.x * vTurn.x + p.y * vTurn.y, p.y * vTurn.x - p.x * vTurn.y);
   vec2 uv = p / vBox.zw * .5 + .5;
@@ -112,7 +116,7 @@ void main() {
   float y = vAt.y - uScene.x;
   float seen = feather(y) * step(uTop, y);
   if (uHiding > .5) {
-    ink = vec4(0., 0., 0., smoothstep(.25, .75, plate.g) * vFeel.y * seen);
+    ink = vec4(1., 0., 0., 1.) * smoothstep(.25, .75, plate.g) * vFeel.y * seen;
     return;
   }
   float a = (vLook.y * (plate.g - plate.r) + vLook.z * plate.r) * seen;
@@ -173,25 +177,20 @@ const maskOf = (img: HTMLImageElement, ridge: Float32Array | null) => {
   return mask;
 };
 
-/** Finds the upper and lower outline of a picture, passing over the small bumps. */
-const outlineOf = (mask: Uint8ClampedArray) => {
-  const top = new Float32Array(MASK);
-  const foot = new Float32Array(MASK);
-  for (let x = 0; x < MASK; x++) {
-    let y0 = 0;
-    let y1 = MASK - 1;
-    while (y0 < MASK && mask[y0 * MASK + x] < 128) y0++;
-    while (y1 >= y0 && mask[y1 * MASK + x] < 128) y1--;
-    top[x] = y0 > y1 ? 0 : (y0 / MASK) * 2 - 1;
-    foot[x] = y0 > y1 ? 0 : ((y1 + 1) / MASK) * 2 - 1;
-  }
-  const near = (row: Float32Array, x: number) =>
-    Array.from({ length: 7 }, (_, k) => row[clamp(x + k - 3, 0, MASK - 1)]);
-  const over = (row: Float32Array, most: (...of: number[]) => number) => {
-    const wide = row.map((_, x) => most(...near(row, x)));
-    return wide.map((_, x) => near(wide, x).reduce((sum, v) => sum + v / 7, 0));
+/** Finds the box around the thick of a picture. */
+const coreOf = (mask: Uint8ClampedArray): Box => {
+  const along = (across: boolean) => {
+    const full = Array.from({ length: MASK }, (_, i) => {
+      let sum = 0;
+      for (let k = 0; k < MASK; k++) sum += mask[across ? k * MASK + i : i * MASK + k] / 255;
+      return sum;
+    });
+    const enough = Math.max(...full) * 0.45;
+    return [full.findIndex((v) => v > enough), full.findLastIndex((v) => v > enough) + 1].map((i) => (i / MASK) * 2 - 1);
   };
-  return { top: over(top, Math.min), foot: over(foot, Math.max) };
+  const [x0, x1] = along(true);
+  const [y0, y1] = along(false);
+  return { x0, y0, x1, y1 };
 };
 
 export class Plates {
@@ -272,7 +271,7 @@ export class Plates {
     this.stale = true;
 
     const mask = maskOf(img, ridge);
-    this.plates[i] = { aspect: img.naturalWidth / img.naturalHeight, mask, ...outlineOf(mask) };
+    this.plates[i] = { aspect: img.naturalWidth / img.naturalHeight, mask, core: coreOf(mask) };
   }
 
   /** A set of prints that are drawn together. */
@@ -330,6 +329,23 @@ export class Plates {
         gl.bindVertexArray(shape);
         gl.drawArraysInstanced(gl.TRIANGLE_STRIP, 0, 4, count);
       },
+    };
+  }
+
+  /** Where the thick of a print is: its middle, and half its width and height, px. */
+  core(p: Print) {
+    const plate = this.plates[p.plate];
+    if (!plate) return { x: p.x, y: p.y, a: Math.abs(p.halfW), b: p.halfH };
+    const { x0, y0, x1, y1 } = plate.core;
+    const u = (x0 + x1) / 2;
+    const v = (y0 + y1) / 2;
+    const c = Math.cos(p.tilt);
+    const s = Math.sin(p.tilt);
+    return {
+      x: p.x + u * p.halfW * c - v * p.halfH * s,
+      y: p.y + u * p.halfW * s + v * p.halfH * c,
+      a: ((x1 - x0) / 2) * Math.abs(p.halfW),
+      b: ((y1 - y0) / 2) * p.halfH,
     };
   }
 

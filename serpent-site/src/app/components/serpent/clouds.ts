@@ -53,6 +53,8 @@ type Cloud = {
   phase: number;
   pulse: number;
   wander: number;
+  /** how readily it moves out of the way */
+  loose: number;
   front: boolean;
 };
 
@@ -144,7 +146,7 @@ export class Clouds {
           x: spot ? spot.x : Math.random() * w,
           y: pad + down * (h - pad * 2),
           scale: spot
-            ? clamp(spot.room * 2.9, 190, 430) / (small * 0.4)
+            ? clamp(spot.room * 2, 130, 330) / (small * 0.4)
             : (0.72 + Math.random() * 0.55) *
               layer.scale *
               (aspect < 0.9 ? 1.1 : 1) *
@@ -162,6 +164,7 @@ export class Clouds {
           phase: Math.random() * TAU,
           pulse: 0.02 + Math.random() * 0.03,
           wander: 6 + Math.random() * 8,
+          loose: spot ? 0.15 : 1,
           front: spot !== undefined || Math.random() < layer.front,
         });
       }
@@ -220,10 +223,10 @@ export class Clouds {
         const dy = y - fy;
         const far = Math.hypot(dx, dy) || 1;
         const near = Math.exp(-(far * far) / (2 * radius * radius));
-        const push = pressure * radius * PART_PUSH * near;
+        const push = pressure * radius * PART_PUSH * near * cloud.loose;
         x += (dx / far) * push;
         y += (dy / far) * push;
-        thin = 1 - pressure * near * PART_THIN;
+        thin = 1 - pressure * near * PART_THIN * cloud.loose;
       }
       const puff = 1 + Math.sin(t * 0.1 + cloud.phase) * cloud.pulse;
       const alpha = cloud.opacity * thin;

@@ -1,4 +1,7 @@
-/* What is in front of the serpent, as a picture it can be held up against. */
+/*
+  What is in front of the serpent, as a picture it can be held up against:
+  how solid it is in red, and how thick the mist is in green.
+*/
 
 import { unit, type GL, type View } from "./gl";
 
