@@ -1,10 +1,12 @@
 import type { ReactNode } from "react";
+import side from "./side-figures.json";
 import route from "./tube-route.json";
 
 /*
-  The two figures in Projects, drawn from real results in the page's own colors.
+  The figures in Projects, drawn from real results in the page's own colors.
   tube-route.json holds the route CovTSP's demo shows (web/sample.json in that
-  repo), projected to this figure's size.
+  repo), projected to its figure's size. side-figures.json holds LeetCode Anki's
+  map of solved problems and one moment of a Pongation run, from its own code.
 */
 
 // GPU CrocSort's best verified run at each size on one H100 (gpu-research README).
@@ -116,5 +118,75 @@ export function RouteFigure() {
         <Dot cx={end.x} cy={end.y} r={4} fill="var(--ink)" />
       </svg>
     </Figure>
+  );
+}
+
+// The side projects' figures share one shape, so they line up in a row.
+function SideFigure({ label, children }: { label: string; children: ReactNode }) {
+  return (
+    <svg viewBox="0 0 480 320" role="img" aria-label={label} className="block w-full">
+      {children}
+    </svg>
+  );
+}
+
+// LeetCode Anki's map of solved problems: a dot each, with harder ones further out.
+export function TopicMapFigure() {
+  const { solved, dots } = side.topicMap;
+  return (
+    <SideFigure label={`A ring of ${solved} dots, one for each LeetCode problem solved, grouped by topic.`}>
+      <path d={dots} stroke="var(--crimson)" strokeWidth="5" strokeLinecap="round" />
+      <text x="240" y="168" textAnchor="middle" fontSize="54" fontWeight="600" fill="var(--ink)">
+        {solved}
+      </text>
+      <text x="240" y="198" textAnchor="middle" fontSize="23" fill="var(--muted)">
+        solved
+      </text>
+    </SideFigure>
+  );
+}
+
+// Pongation partway through a run: its maze, and where the balls are.
+export function MazeFigure() {
+  const { walls, balls } = side.maze;
+  return (
+    <SideFigure label="A maze filling with small balls, which spread out from its top left corner.">
+      <path d={balls} stroke="var(--crimson)" strokeWidth="3" strokeLinecap="round" />
+      <path d={walls} fill="none" stroke="var(--ink)" strokeWidth="2.6" strokeLinecap="square" />
+    </SideFigure>
+  );
+}
+
+// The board in the 0h h1 bot's webscraper.py, and the answer its solver finds.
+const PUZZLE = ["000001", "001000", "202020", "000100", "202000", "020200"];
+const ANSWER = ["122121", "211212", "212121", "121122", "212211", "121212"];
+const TILE_FILL: Record<string, string> = { "0": "#e8e8e8", "1": "var(--crimson)", "2": "var(--ink)" };
+
+function Board({ x: left, tiles }: { x: number; tiles: string[] }) {
+  return (
+    <g transform={`translate(${left} 52)`}>
+      {tiles.flatMap((row, r) =>
+        [...row].map((tile, c) => (
+          <rect key={`${r}-${c}`} x={c * 37} y={r * 37} width="32" height="32" rx="5" fill={TILE_FILL[tile]} />
+        )),
+      )}
+    </g>
+  );
+}
+
+export function PuzzleFigure() {
+  return (
+    <SideFigure label="A six by six puzzle with ten of its tiles colored red or black, then the same puzzle solved.">
+      <Board x={0} tiles={PUZZLE} />
+      <path
+        d="M229 160h22m-8-8l8 8l-8 8"
+        fill="none"
+        stroke="var(--muted)"
+        strokeWidth="2.8"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+      <Board x={263} tiles={ANSWER} />
+    </SideFigure>
   );
 }

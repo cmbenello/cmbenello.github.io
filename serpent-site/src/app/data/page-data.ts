@@ -86,7 +86,7 @@ export const EXPERIENCE = [
     title: "Software Development Engineer Intern",
     company: "AWS Redshift",
     dates: "Aug – Nov 2026",
-    logo: "/logos/aws.png",
+    logo: "/logos/aws.svg",
     description:
       "Made Redshift data sharing hold up under concurrency by moving shared-table metadata linking after workload-management admission.",
     highlights: [

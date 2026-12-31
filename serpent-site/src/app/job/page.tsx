@@ -3,7 +3,7 @@ import { Source_Serif_4 } from "next/font/google";
 import { Fragment, type ReactNode } from "react";
 import projectsData from "../../content/projects-data.json";
 import { ABOUT_PARAGRAPHS, EDUCATION, EXPERIENCE, PUBLICATIONS } from "../data/page-data";
-import { RouteFigure, SortFigure } from "./figures";
+import { MazeFigure, PuzzleFigure, RouteFigure, SortFigure, TopicMapFigure } from "./figures";
 
 /*
   The simple version of the site, for someone skimming: one white page laid out
@@ -34,7 +34,6 @@ const SECTIONS = ["Experience", "Publications", "Projects", "Education"] as cons
 
 // How much of its frame each logo spans. The others are solid squares that fill it.
 const LOGO_WIDTH: Record<string, string> = {
-  "/logos/aws.png": "92%",
   "/logos/paypal.png": "88%",
   "/logos/bofa.png": "70%",
 };
@@ -57,6 +56,28 @@ const OMITTED_ROLES = ["Lead Residential Assistant", "Business Analyst"];
 const RESUME_PROJECTS = [
   { repo: "cmbenello/gpu-research", tagline: "terabyte-scale sorting on one GPU", figure: <SortFigure /> },
   { repo: "cmbenello/covtsp", tagline: "transit route solver", figure: <RouteFigure /> },
+];
+
+// Smaller ones, in a row under those two.
+const SIDE_PROJECTS = [
+  {
+    repo: "cmbenello/leetcode-anki",
+    blurb:
+      "Chrome extension that brings LeetCode problems back for review before I forget them, and maps everything I've solved by topic.",
+    figure: <TopicMapFigure />,
+  },
+  {
+    repo: "cmbenello/Pongation",
+    blurb: "Fills a maze with 3,231 bouncing balls and waits for the first one to get out.",
+    figure: <MazeFigure />,
+  },
+  {
+    repo: "cmbenello/0h-h1-solver",
+    title: "0h h1 bot",
+    blurb:
+      "Plays the 0h h1 logic puzzle by itself: reads the board in the browser, solves it by backtracking, and clicks in the answer.",
+    figure: <PuzzleFigure />,
+  },
 ];
 
 type Project = {
@@ -91,10 +112,14 @@ const about = ABOUT_PARAGRAPHS.map((paragraph) =>
 
 const roles = EXPERIENCE.filter((role) => !isIncoming(role) && !OMITTED_ROLES.includes(role.title));
 
-const projects = RESUME_PROJECTS.flatMap(({ repo, ...extra }) => {
-  const project = (projectsData.projects as Project[]).find((p) => p.repo === repo && !p.private);
-  return project ? [{ ...project, ...extra }] : [];
-});
+// Adds each pick to what projects.yml and GitHub say about it, and skips any that isn't public.
+const withProjectData = <T extends { repo: string }>(picks: T[]) =>
+  picks.flatMap((pick) => {
+    const project = (projectsData.projects as Project[]).find((p) => p.repo === pick.repo && !p.private);
+    return project ? [{ ...project, ...pick }] : [];
+  });
+const projects = withProjectData(RESUME_PROJECTS);
+const sideProjects = withProjectData(SIDE_PROJECTS);
 
 const degrees = EDUCATION.filter((item) => item.degree);
 const schools = [...new Set(degrees.map((item) => item.school))];
@@ -352,6 +377,22 @@ export default function Job() {
               </div>
             </Entry>
           ))}
+          <li>
+            <h3 className="font-semibold">Side projects</h3>
+            <ul className="mt-3 space-y-5 sm:grid sm:grid-cols-3 sm:gap-x-7 sm:space-y-0">
+              {sideProjects.map((project) => (
+                <li key={project.repo} className="grid grid-cols-[112px_minmax(0,1fr)] gap-x-4 sm:block">
+                  <div className="mt-1 sm:mt-0">{project.figure}</div>
+                  <div className="text-pretty sm:mt-3">
+                    <h4 className="font-semibold">
+                      <TextLink href={project.site ?? project.url}>{project.title ?? project.name}</TextLink>
+                    </h4>
+                    <p className="mt-0.5 text-(--body)">{typeset(project.blurb)}</p>
+                  </div>
+                </li>
+              ))}
+            </ul>
+          </li>
         </Section>
 
         <Section title="Education">
