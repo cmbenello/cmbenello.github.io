@@ -2,8 +2,6 @@
 
 import {
   Children,
-  Suspense,
-  lazy,
   useCallback,
   useEffect,
   useLayoutEffect,
@@ -13,13 +11,16 @@ import {
   type ReactNode,
 } from "react";
 
-import { DEFAULT_PALETTE, LIGHT_PALETTE } from "./SerpentBackground";
+import CloudBackground, {
+  DARK_CLOUD_PALETTE,
+  LIGHT_CLOUD_PALETTE,
+} from "./CloudBackground";
+import MountainBackground from "./MountainBackground";
+import SerpentBackground, {
+  DEFAULT_PALETTE,
+  LIGHT_PALETTE,
+} from "./SerpentBackground";
 import FluidWaveBackground from "./FluidWaveBackground";
-import Scenery from "./serpent/Scenery";
-import { newBody } from "./serpent/body";
-import { REACH, pagePosition, placeScene } from "./serpent/descent";
-
-const PlainScene = lazy(() => import("./serpent/PlainScene"));
 
 const NAV_ITEMS = [
   { label: "About" },
@@ -28,15 +29,11 @@ const NAV_ITEMS = [
   { label: "Projects" },
 ];
 
-/** the page with the water, which has a canvas of its own */
-const WATER = 3;
 const DEFAULT_FRAME_MARGIN = 32;
 const NAV_BUTTON_SIZE = 26;
 const NAV_DOT_SIZE = 10;
 const NAV_GAP = 4;
 const NAV_STACK_GAP = 16;
-/** how long the scenery takes to catch up with the scroll, ms */
-const SCENERY_LAG_MS = 90;
 const clamp = (value: number, min: number, max: number) =>
   Math.min(max, Math.max(min, value));
 const clamp01 = (value: number) => clamp(value, 0, 1);
@@ -55,23 +52,14 @@ export default function PageShell({ children }: PageShellProps) {
   const [hoveredNavIndex, setHoveredNavIndex] = useState<number | null>(null);
   const [labelsReady, setLabelsReady] = useState(false);
   const [panelHeight, setPanelHeight] = useState(0);
+  const [mountainResting, setMountainResting] = useState(false);
   const [effectsPaused, setEffectsPaused] = useState(false);
-  /** bit i is set while page i's scenery can be seen */
-  const [scenesInView, setScenesInView] = useState(1);
+  const [bgVisible, setBgVisible] = useState(false);
   const [frameMargin, setFrameMargin] = useState(DEFAULT_FRAME_MARGIN);
   const frameRef = useRef<HTMLDivElement | null>(null);
   const scrollRef = useRef<HTMLDivElement | null>(null);
   const sectionRefs = useRef<(HTMLElement | null)[]>([]);
-  const sceneRefs = useRef<(HTMLDivElement | null)[]>([]);
-  /** the page in view, sliding between 0, 1, 2, 3 as it scrolls */
-  const positionRef = useRef(0);
-  /** where the serpent is, for the water to feel */
-  const bodyRef = useRef(newBody());
-  /** px the water has drifted down */
-  const waterRef = useRef(0);
-  /** true when this browser can't draw the serpent's world */
-  const [plain, setPlain] = useState(false);
-  const goPlain = useCallback(() => setPlain(true), []);
+  const scrollRafRef = useRef<number | null>(null);
   const navigatingRef = useRef(false);
   const pauseSourcesRef = useRef<Set<string>>(new Set());
   const themePauseTimeoutRef = useRef<number | null>(null);
@@ -96,20 +84,28 @@ export default function PageShell({ children }: PageShellProps) {
   const panels = Children.toArray(children);
   const panelCount = Math.min(panels.length, NAV_ITEMS.length);
   const visiblePanels = panels.slice(0, panelCount);
-  // Phones scroll freely; everywhere else one page snaps into place at a time.
-  const snaps = frameMargin > 12;
+  const clampIndex = (value: number) =>
+    Math.min(Math.max(value, 0), Math.max(0, panelCount - 1));
 
   const theme = isLight
     ? {
+        palette: LIGHT_PALETTE,
         text: "#2f2b26",
         iconShadow: "drop-shadow(0 4px 14px rgba(128, 14, 20, 0.3))",
         iconRing: "rgba(128, 14, 20, 0.22)",
       }
     : {
+        palette: DEFAULT_PALETTE,
         text: "#e6e1d8",
         iconShadow: "drop-shadow(0 4px 14px rgba(230, 225, 216, 0.28))",
         iconRing: "rgba(230, 225, 216, 0.2)",
       };
+  const cloudPalette = isLight ? LIGHT_CLOUD_PALETTE : DARK_CLOUD_PALETTE;
+
+  useEffect(() => {
+    const id = setTimeout(() => setBgVisible(true), 50);
+    return () => clearTimeout(id);
+  }, []);
 
   useEffect(() => {
     const id = setTimeout(() => setLabelsReady(true), 1600);
@@ -222,6 +218,30 @@ export default function PageShell({ children }: PageShellProps) {
     return () => observer.disconnect();
   }, []);
 
+  // Compute scroll progress from actual section offsets
+  const computeProgress = useCallback(() => {
+    const scrollEl = scrollRef.current;
+    if (!scrollEl) return { progress: 0, index: 0 };
+    const sections = sectionRefs.current;
+    const scrollTop = scrollEl.scrollTop;
+    const count = sections.filter(Boolean).length;
+    if (count === 0) return { progress: 0, index: 0 };
+
+    for (let i = count - 1; i >= 0; i--) {
+      const sec = sections[i];
+      if (!sec) continue;
+      const top = sec.offsetTop;
+      if (scrollTop >= top) {
+        const nextSec = sections[i + 1];
+        const nextTop = nextSec ? nextSec.offsetTop : top + sec.offsetHeight;
+        const span = nextTop - top;
+        const frac = span > 0 ? (scrollTop - top) / span : 0;
+        return { progress: i + clamp01(frac), index: Math.round(i + clamp01(frac)) };
+      }
+    }
+    return { progress: 0, index: 0 };
+  }, []);
+
   // Track activeIndex in a ref so the layout sync effect doesn't re-run on index change
   const activeIndexRef = useRef(activeIndex);
   activeIndexRef.current = activeIndex;
@@ -260,46 +280,24 @@ export default function PageShell({ children }: PageShellProps) {
     const scrollEl = scrollRef.current;
     if (!scrollEl || !panelHeight) return;
 
-    // The scenery follows the scroll a beat behind, and the active page is
-    // whichever one is nearest.
-    const still = window.matchMedia("(prefers-reduced-motion: reduce)");
-    let raf = 0;
-    let last = 0;
-    const place = () => {
-      let inView = 0;
-      for (let i = 0; i < panelCount; i++) {
-        const away = positionRef.current - i;
-        if (Math.abs(away) < REACH) inView |= 1 << i;
-        const scene = sceneRefs.current[i];
-        if (!scene) continue;
-        const slid = placeScene(scene, away, panelHeight, still.matches);
-        if (i === WATER) waterRef.current = slid;
-      }
-      setScenesInView(inView);
+    const updateProgress = () => {
+      const { index } = computeProgress();
+      const nextIndex = clampIndex(index);
+      setActiveIndex((prev) => (prev === nextIndex ? prev : nextIndex));
     };
-    const follow = (now: number) => {
-      const target = pagePosition(scrollEl, sectionRefs.current);
-      if (!navigatingRef.current) setActiveIndex(Math.round(target));
-      const gap = target - positionRef.current;
-      const settled = Math.abs(gap) < 0.0005;
-      positionRef.current = settled
-        ? target
-        : positionRef.current + gap * (1 - Math.exp((last - now) / SCENERY_LAG_MS));
-      last = now;
-      place();
-      raf = settled ? 0 : window.requestAnimationFrame(follow);
-    };
+
     const handleScroll = () => {
-      if (raf !== 0) return;
-      last = performance.now();
-      raf = window.requestAnimationFrame(follow);
+      if (navigatingRef.current) return;
+      if (scrollRafRef.current !== null) return;
+      scrollRafRef.current = window.requestAnimationFrame(() => {
+        scrollRafRef.current = null;
+        updateProgress();
+      });
     };
 
     // Safari doesn't always enforce mandatory snap in overflow containers.
     // Programmatic snap-assist: after scrolling stops, if the container isn't
     // aligned to a section boundary, smoothly scroll to the nearest one.
-    // Phones don't snap: their sections are taller than the screen, and this
-    // would pull the reader back to the top of whatever they are reading.
     let snapTimer: ReturnType<typeof setTimeout> | null = null;
     const handleScrollEnd = () => {
       if (navigatingRef.current) return;
@@ -323,24 +321,57 @@ export default function PageShell({ children }: PageShellProps) {
       }, 120);
     };
 
-    positionRef.current = pagePosition(scrollEl, sectionRefs.current);
-    setActiveIndex(Math.round(positionRef.current));
-    place();
+    updateProgress();
     scrollEl.addEventListener("scroll", handleScroll, { passive: true });
-    if (snaps) scrollEl.addEventListener("scroll", handleScrollEnd, { passive: true });
+    scrollEl.addEventListener("scroll", handleScrollEnd, { passive: true });
     return () => {
       scrollEl.removeEventListener("scroll", handleScroll);
       scrollEl.removeEventListener("scroll", handleScrollEnd);
       if (snapTimer) clearTimeout(snapTimer);
-      window.cancelAnimationFrame(raf);
+      if (scrollRafRef.current !== null) {
+        window.cancelAnimationFrame(scrollRafRef.current);
+      }
     };
-  }, [panelCount, panelHeight, snaps, plain]);
+  }, [panelCount, panelHeight, computeProgress]);
 
   const maxIndex = Math.max(0, panelCount - 1);
-  const inView = (page: number) => (scenesInView & (1 << page)) !== 0;
+  // Use activeIndex (integer) for background blends so they stay full-strength
+  // while scrolling within a section. CSS transitions handle the crossfade.
+  const bgIndex = activeIndex;
+  const serpentBlend = bgIndex === 0 ? 1 : 0;
+  const cloudBlend = panelCount > 1 && bgIndex === 1 ? 1 : 0;
+  const mountainBlend = panelCount > 2 && bgIndex === 2 ? 1 : 0;
+  const waterBlend = panelCount > 3 && bgIndex === 3 ? 1 : 0;
+  const cloudActive = cloudBlend > 0.02;
+  // Pause the mountain CSS animations once the layer has fully faded out
+  // (600ms opacity transition + margin); resume instantly when it returns.
+  const mountainHidden = mountainBlend === 0;
+  useEffect(() => {
+    if (!mountainHidden) {
+      setMountainResting(false);
+      return;
+    }
+    const id = window.setTimeout(() => setMountainResting(true), 700);
+    return () => window.clearTimeout(id);
+  }, [mountainHidden]);
+  const showStars = serpentBlend;
+  const serpentStrength = serpentBlend;
+  const serpentBackgroundOpacity = 0;
   const mainBackgroundColor = isLight
     ? LIGHT_PALETTE.background
     : DEFAULT_PALETTE.background;
+  const mountainToneBoost = isLight
+    ? { mist: 1.5, stroke: 1.4 }
+    : { mist: 1.6, stroke: 1.1 };
+  const mountainPalette = isLight
+    ? {
+        stroke: "rgba(192, 42, 50, 0.72)",
+        mist: "rgba(192, 42, 50, 0.24)",
+      }
+    : {
+        stroke: "rgba(230, 225, 216, 0.55)",
+        mist: "rgba(230, 225, 216, 0.22)",
+      };
   // Readability over the animated backgrounds: a light wash of the page colour
   // dims the busiest detail, and a halo in the same colour separates each
   // glyph from whatever is behind it. Both stay translucent so the
@@ -357,29 +388,11 @@ export default function PageShell({ children }: PageShellProps) {
   } as const;
   const navStep = NAV_BUTTON_SIZE + NAV_STACK_GAP;
   const navProgress = activeIndex;
+  const cloudGradient = `linear-gradient(180deg, ${mainBackgroundColor} 0%, ${mainBackgroundColor} 100%)`;
+  const mountainBackground = mainBackgroundColor;
   const waveColor = isLight
     ? "rgba(140, 28, 36, 1)"
     : "rgba(255, 255, 255, 0.85)";
-  // the outer box clips to the frame; the inner one drifts inside it
-  const scene = (page: number, what: ReactNode) => (
-    <div
-      key={page}
-      aria-hidden="true"
-      className="pointer-events-none absolute overflow-hidden"
-      style={{ inset: frameMargin + 1 }}
-    >
-      <div
-        ref={(el) => { sceneRefs.current[page] = el; }}
-        className="absolute"
-        style={{
-          inset: -(frameMargin + 1),
-          visibility: page === 0 ? "visible" : "hidden",
-        }}
-      >
-        {what}
-      </div>
-    </div>
-  );
   return (
     <main
       className="relative h-screen overflow-hidden"
@@ -433,43 +446,65 @@ export default function PageShell({ children }: PageShellProps) {
           : "rgba(84, 128, 164, 0.24)",
       }) as CSSProperties}
     >
-      {/* fades in on the same clock as the frame and the text */}
-      <div className="fade-in" style={{ animationDelay: "700ms" }}>
-        {plain ? (
-          <Suspense fallback={null}>
-            {[0, 1, 2].map((page) => scene(
-              page,
-              <PlainScene
-                page={page}
-                frameMargin={frameMargin}
-                isLight={isLight}
-                paused={effectsPaused || !inView(page)}
-              />,
-            ))}
-          </Suspense>
-        ) : (
-          <Scenery
-            frameMargin={frameMargin}
-            isLight={isLight}
-            position={positionRef}
-            sections={sectionRefs}
-            body={bodyRef}
-            onFail={goPlain}
-          />
-        )}
-        {scene(
-          WATER,
-          <FluidWaveBackground
-            frameMargin={frameMargin}
-            opacity={isLight ? 0.9 : 0.7}
-            lineColor={waveColor}
-            additive={!isLight}
-            paused={effectsPaused || !inView(WATER)}
-            body={bodyRef}
-            drift={waterRef}
-          />,
-        )}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0"
+        style={{
+          backgroundImage: cloudGradient,
+          opacity: cloudBlend,
+          transition: "opacity 600ms ease",
+        }}
+      />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0"
+        style={{
+          backgroundColor: mountainBackground,
+          opacity: mountainBlend,
+          transition: "opacity 600ms ease",
+        }}
+      />
+      <div style={{ opacity: bgVisible ? (serpentBlend ? 1 : 0) : 0, transition: "opacity 600ms ease" }}>
+        <SerpentBackground
+          palette={theme.palette}
+          frameMargin={frameMargin}
+          starVisibility={showStars}
+          serpentVisibility={serpentStrength}
+          backgroundOpacity={serpentBackgroundOpacity}
+          paused={effectsPaused}
+        />
       </div>
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0"
+        style={{ opacity: cloudBlend, transition: "opacity 600ms ease" }}
+      >
+          <CloudBackground
+            frameMargin={frameMargin}
+            active={cloudActive}
+            palette={cloudPalette}
+            skyOpacity={0}
+            paused={effectsPaused}
+          />
+      </div>
+      <MountainBackground
+        frameMargin={frameMargin}
+        opacity={mountainBlend}
+        transitionProgress={mountainBlend}
+        stroke={mountainPalette.stroke}
+        mist={mountainPalette.mist}
+        mistBoost={mountainToneBoost.mist}
+        strokeBoost={mountainToneBoost.stroke}
+        dashOpacityBoost={isLight ? 0.55 : 1}
+        paused={effectsPaused || mountainResting}
+      />
+      <FluidWaveBackground
+        frameMargin={frameMargin}
+        opacity={waterBlend * (isLight ? 0.9 : 0.7)}
+        lineColor={waveColor}
+        additive={!isLight}
+        paused={effectsPaused || waterBlend < 0.5}
+      />
 
       <div className="pointer-events-none fixed inset-0 z-20">
         <nav
@@ -590,7 +625,7 @@ export default function PageShell({ children }: PageShellProps) {
           })}
         </nav>
 
-        <div data-floating className="pointer-events-auto absolute bottom-4 right-4 sm:bottom-6 sm:right-6 lg:bottom-8 lg:right-8 entrance" style={{ animationDelay: "1100ms" }}>
+        <div className="pointer-events-auto absolute bottom-4 right-4 sm:bottom-6 sm:right-6 lg:bottom-8 lg:right-8 entrance" style={{ animationDelay: "1100ms" }}>
           <button
             type="button"
             onClick={() => setIsLight((prev) => !prev)}
@@ -694,16 +729,17 @@ export default function PageShell({ children }: PageShellProps) {
             ref={scrollRef}
             className="h-full w-full overflow-y-auto scrollbar-hidden"
             style={{
-              scrollSnapType: snaps ? "y mandatory" : undefined,
+              scrollSnapType: frameMargin > 12 ? "y mandatory" : undefined,
               overscrollBehavior: "contain",
               WebkitOverflowScrolling: "touch",
             }}
           >
             {visiblePanels.map((panel, index) => {
+              const isMobile = frameMargin <= 12;
               const sectionStyle = panelHeight
-                ? snaps
-                  ? { minHeight: panelHeight, maxHeight: panelHeight, overflowY: "auto" as const }
-                  : { minHeight: panelHeight }
+                ? isMobile
+                  ? { minHeight: panelHeight }
+                  : { minHeight: panelHeight, maxHeight: panelHeight, overflowY: "auto" as const }
                 : {};
               return (
               <section
@@ -712,8 +748,8 @@ export default function PageShell({ children }: PageShellProps) {
                 className="flex w-full items-stretch scrollbar-hidden"
                 style={{
                   ...sectionStyle,
-                  scrollSnapAlign: snaps ? "start" : undefined,
-                  scrollSnapStop: snaps ? "always" : undefined,
+                  scrollSnapAlign: frameMargin > 12 ? "start" : undefined,
+                  scrollSnapStop: frameMargin > 12 ? "always" : undefined,
                 }}
               >
                 <div

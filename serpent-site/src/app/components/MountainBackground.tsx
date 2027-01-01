@@ -62,8 +62,8 @@ type DashBandOverrides = {
 
 const DEFAULT_STROKE = "rgba(230, 225, 216, 0.5)";
 const DEFAULT_MIST = "rgba(230, 225, 216, 0.2)";
-export const MOUNTAIN_CONTAINER_HEIGHT = 0.66;
-export const MIST_VERTICAL_SHIFT = 6;
+const MOUNTAIN_CONTAINER_HEIGHT = 0.66;
+const MIST_VERTICAL_SHIFT = 6;
 const DASH_STRIP_COUNT = 7;
 const DASH_STRIP_THICKNESS = 2.1;
 const DASH_SEGMENT_MIN_COUNT = 6;
@@ -1038,7 +1038,7 @@ const buildExtraMountainLayers = (): MountainLayer[] => {
   }
   return layers;
 };
-export const ALL_MOUNTAIN_LAYERS: MountainLayer[] = [
+const ALL_MOUNTAIN_LAYERS: MountainLayer[] = [
   ...MOUNTAIN_LAYERS,
   ...buildExtraMountainLayers(),
 ];
@@ -1115,7 +1115,7 @@ const DASH_BOTTOM_BAND_SETTINGS: DashBandOverrides = {
   lengthPower: 0.95,
   gapPower: 0.9,
 };
-export const DASH_STRIPS = [
+const DASH_STRIPS = [
   ...buildDashStrips(7411, DASH_TOP_BAND_START, 100, DASH_TOP_BAND_SETTINGS),
   ...(DASH_LOWER_BAND_END > DASH_LOWER_BAND_START
     ? buildDashStrips(
@@ -1134,7 +1134,7 @@ export const DASH_STRIPS = [
       )
     : []),
 ];
-export const DASH_STRIP_MOTION = buildDashStripMotion(5563, DASH_STRIPS.length);
+const DASH_STRIP_MOTION = buildDashStripMotion(5563, DASH_STRIPS.length);
 
 // Bird-flight fly-through: each layer loops an approach cycle — born small and
 // faint near the horizon, swelling to its authored composition spot mid-cycle,
@@ -1191,7 +1191,7 @@ type FlyParams = {
   delay: number;
 };
 // Memoized at module scope: the layer list is a module constant.
-export const FLY_PARAMS: FlyParams[] = ALL_MOUNTAIN_LAYERS.map((layer, index) => {
+const FLY_PARAMS: FlyParams[] = ALL_MOUNTAIN_LAYERS.map((layer, index) => {
   const layerCenterX = layer.left + layer.width / 2;
   let dirX = Math.max(-1, Math.min(1, (layerCenterX - 50) / 50));
   if (Math.abs(dirX) < FLY_CENTER_DIR_MIN) {
@@ -1228,7 +1228,7 @@ type MistBand = {
 // `shift` is the drift amplitude in % (sign sets the initial direction);
 // drift durations alternate direction via the `alternate` keyword, breathe
 // durations are half the ~20s opacity cycle.
-export const MIST_BANDS: MistBand[] = [
+const MIST_BANDS: MistBand[] = [
   {
     bottom: 14,
     height: 13,
@@ -1260,7 +1260,7 @@ export const MIST_BANDS: MistBand[] = [
     breatheDelay: -1.5,
   },
 ];
-export const MIST_BAND_WIDTH = 160; // % of container, so edges never show while drifting
+const MIST_BAND_WIDTH = 160; // % of container, so edges never show while drifting
 const MIST_BREATHE_MIN = 0.7; // breathing dips to 70% of band opacity (~+/-30%)
 const MIST_FEATHER_MASK =
   "linear-gradient(180deg, transparent 0%, black 30%, black 70%, transparent 100%)";
@@ -1274,7 +1274,7 @@ type BirdFlock = {
   delay: number;
   birds: BirdSpec[];
 };
-export const SKY_REGION_HEIGHT = 30; // % of frame, measured from the top
+const SKY_REGION_HEIGHT = 30; // % of frame, measured from the top
 const BIRD_WIDTH = 10; // px
 const BIRD_HEIGHT = 6; // px
 const BIRD_OPACITY = 0.45;
@@ -1287,7 +1287,7 @@ const FLOCK_HEIGHT = 22; // px
 const BIRD_FADE_IN_PERCENT = 2;
 const BIRD_FADE_HOLD_PERCENT = 33;
 const BIRD_TRAVERSE_END_PERCENT = 36;
-export const BIRD_FLOCKS: BirdFlock[] = [
+const BIRD_FLOCKS: BirdFlock[] = [
   {
     top: 24,
     startLeft: "-8%",
