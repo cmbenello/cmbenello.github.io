@@ -397,7 +397,7 @@ function HeroCard({ project, onOpen }: { project: Project; onOpen: OpenHandler }
       <div className="flex flex-col gap-3 p-6 lg:col-span-5 lg:p-8">
         <Kicker>{project.kicker}</Kicker>
         <h3 className="text-2xl font-semibold tracking-tight lg:text-3xl">{titleOf(project)}</h3>
-        <p className="text-sm leading-relaxed opacity-80 lg:text-base">{summaryOf(project)}</p>
+        <p className="text-pretty text-sm leading-relaxed opacity-80 lg:text-base">{summaryOf(project)}</p>
         {project.highlights?.length ? (
           <ul className="space-y-1.5 text-sm opacity-75">
             {project.highlights.slice(0, 3).map((h) => (

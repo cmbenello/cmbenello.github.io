@@ -12,6 +12,7 @@
 # `# was:` lines keep wording replaced in the Dec 3 2026 rewrite for scanning.
 # The /job page shows some of these too, with the first two highlights. It makes
 # what's between ** and ** bold, and the full version leaves it plain.
+# \u00A0 is a space that keeps two words on the same line.
 # Private repos are skipped unless listed here; listed private repos are kept
 # out of the archive because their GitHub links 404 for visitors.
 
@@ -22,20 +23,28 @@
   order: 1
   title: CrocSort
   kicker: Research · VLDB 2026
-  summary: "Parallel external merge sort in Rust that finishes under tight memory budgets where PostgreSQL, DuckDB, and ClickHouse abort, by jointly planning memory and per-phase thread counts."
+  summary: "Give a database too little memory and a big sort just dies. DuckDB and ClickHouse both do it. CrocSort, our merge sort in Rust, gets through 200\u00A0GB with 2\u00A0GB of memory, about twice as fast as PostgreSQL. It works out how much memory and how many threads it needs, and leaves the rest alone."
+  # Until Jan 1 2027:
+  # (PostgreSQL doesn't abort: in the paper's Figure 15 it finishes every run, about 2x slower.)
+  # was: summary: "Parallel external merge sort in Rust that finishes under tight memory budgets where PostgreSQL, DuckDB, and ClickHouse abort, by jointly planning memory and per-phase thread counts."
   metric: First-author paper at VLDB 2026
   # was: metric: First-authored · VLDB 2026
   image: /images/projects/es.png
   stack: [Rust, External sorting, Parallelism]
   highlights:
-    - "Partitions key ranges to resist skew, reusing the sparse indexes built during run generation"
-    - "Plans memory and per-phase thread counts jointly instead of using one global setting"
-    - "Predicts near-optimal configs on cloud and disaggregated storage, in a follow-up paper under review"
+    - "Even when one value fills half the rows, the merge is split evenly between threads."
+    - "Making the sorted chunks and merging them each get their own number of threads."
+    - "A follow-up paper, under review, predicts good settings for cloud machines without trying them all."
+  # Until Jan 1 2027:
+  #   - "Partitions key ranges to resist skew, reusing the sparse indexes built during run generation"
+  #   - "Plans memory and per-phase thread counts jointly instead of using one global setting"
+  #   - "Predicts near-optimal configs on cloud and disaggregated storage, in a follow-up paper under review"
   # was:
   #   - "Skew-resilient range partitioning that reuses the sparse indexes built during run generation"
   #   - "Plans memory and run-generation / merge thread counts jointly instead of one global setting"
   #   - "Follow-up paper (under review) predicts near-optimal configs on cloud and disaggregated storage"
   links:
+    - { label: Paper, url: "https://www.vldb.org/pvldb/vol19/p2978-otaki.pdf" }
     - { label: Paper code, url: "https://github.com/rotaki/ES" }
 
 - repo: cmbenello/gpu-research
@@ -94,15 +103,21 @@
   order: 4
   title: HQLA Risk Platform
   kicker: Work · Bank of America
-  summary: "AI risk-optimization platform for Bank of America's HQLA portfolio: competing LLM agents debate macro stress scenarios, which drive a probability-weighted rebalancing optimizer and a news feedback loop."
+  summary: "Banks have to keep a pile of safe assets they can sell fast in a crisis, called HQLA. We built this to help Bank of America decide what goes in theirs. Two LLMs argue about what could go wrong in the next six months, a third plays the strict risk committee chair, and an optimizer rebalances the portfolio around whatever survives."
+  # Until Jan 1 2027:
+  # was: summary: "AI risk-optimization platform for Bank of America's HQLA portfolio: competing LLM agents debate macro stress scenarios, which drive a probability-weighted rebalancing optimizer and a news feedback loop."
   metric: Multi-agent debate drives rebalancing
   # was: metric: Multi-agent debate → portfolio rebalancing
   image: /images/projects/bofa_hqla.png
   stack: [Python, LLM agents, FastAPI, Next.js]
   highlights:
-    - "Generates and challenges macro stress scenarios with multi-agent debate"
-    - "Ingests daily US Treasury yield curves from market, macro, and news data"
-    - "Ships a Next.js scenario explorer, a Flask yield-curve dashboard, and a React Native monitor"
+    - "Every scenario needs numbers and a probability, and the judge is told to “reject hand-wavy claims”."
+    - "US Treasury yields, market data and the news come in every day."
+    - "Three ways to look at it: a Next.js dashboard for the scenarios, a Flask one for the yield curve, and a React Native app."
+  # Until Jan 1 2027:
+  #   - "Generates and challenges macro stress scenarios with multi-agent debate"
+  #   - "Ingests daily US Treasury yield curves from market, macro, and news data"
+  #   - "Ships a Next.js scenario explorer, a Flask yield-curve dashboard, and a React Native monitor"
   # was:
   #   - "Multi-agent debate (MAD) generates and challenges macro stress scenarios"
   #   - "Daily UST yield-curve ingestion from market, macro, and news data"
@@ -127,7 +142,9 @@
   tier: selected
   order: 1
   kicker: Systems · Rust
-  summary: "Multi-threaded relational database engine with B+ tree indexes, a concurrent buffer pool, heap storage, and SQL execution."
+  summary: "A SQL database in Rust, written for two UChicago courses. They gave us the skeleton and the tests. I wrote what goes in between: the buffer pool, the B+ tree, the joins, and the locks that keep queries from tripping over each other. The code stays private, because the next class has to write their own."
+  # Until Jan 1 2027:
+  # was: summary: "Multi-threaded relational database engine with B+ tree indexes, a concurrent buffer pool, heap storage, and SQL execution."
   stack: [Rust, Databases]
 
 - repo: cmbenello/rust-benchmark-audit
@@ -135,7 +152,9 @@
   order: 2
   title: Benchmarks Pass, Policies Fail
   kicker: Research · Under review
-  summary: "Audit of LLM code-generation benchmarks showing that Rust code can pass SWE-bench-style tests and still break a project's own safety and style policies."
+  summary: "Benchmarks like SWE-bench check that an AI's code works. They don't check that anyone would merge it. We took Rust patches that pass, slipped in code that breaks the project's own rules, like a needless unsafe block, and nearly every one still passed."
+  # Until Jan 1 2027:
+  # was: summary: "Audit of LLM code-generation benchmarks showing that Rust code can pass SWE-bench-style tests and still break a project's own safety and style policies."
   # was: summary: "Rust code that passes SWE-bench-style tests can still break a project's own safety and style policies. Measures that gap in LLM code-generation benchmarks."
   stack: [Rust, LLM evaluation]
 
@@ -143,14 +162,18 @@
   tier: selected
   order: 3
   kicker: Dev tool · Rust
-  summary: "Package manager for MCP servers: discover, install, and manage MCP servers for Claude Code in one command."
+  summary: "MCP servers are how Claude Code gets to use things like your database or your browser. Setting one up often means copying JSON out of a README and hoping. This is a package manager for them. It knows 105 servers, and can look at a project and suggest the ones it needs."
+  # Until Jan 1 2027:
+  # was: summary: "Package manager for MCP servers: discover, install, and manage MCP servers for Claude Code in one command."
   stack: [Rust, CLI]
 
 - repo: cmbenello/claudegen
   tier: selected
   order: 4
   kicker: Dev tool · Rust
-  summary: "CLAUDE.md generator that scans a codebase, so Claude Code starts with the context it needs."
+  summary: "Every Claude Code project should have a CLAUDE.md that explains it, and nobody likes writing them. This reads the code and writes one: the commands, the folders, the stack. It also grades them out of 100. It usually gives its own\u00A0a\u00A0B."
+  # Until Jan 1 2027:
+  # was: summary: "CLAUDE.md generator that scans a codebase, so Claude Code starts with the context it needs."
   # was: summary: "Scans a codebase and generates an optimized CLAUDE.md, so Claude Code starts with the context it needs."
   stack: [Rust, CLI]
 
@@ -159,7 +182,9 @@
   order: 5
   title: Parallel merge sort
   kicker: Systems · Rust
-  summary: "Multi-threaded merge sort in Rust: the starting point for the CrocSort work."
+  summary: "Where CrocSort started, in the summer of 2024. The plan was simple: cut a big list of numbers into chunks, sort the chunks on every core at once, then merge them in parallel too. That last part turned out to be hard enough for a whole paper."
+  # Until Jan 1 2027:
+  # was: summary: "Multi-threaded merge sort in Rust: the starting point for the CrocSort work."
   stack: [Rust, Concurrency]
 
 - repo: cmbenello/Pongation
