@@ -4021,7 +4021,7 @@
       "category": "uncategorized",
       "summary": "Chrome extension I built for my own interview prep: SM-2 spaced repetition on LeetCode and NeetCode, a topic map of everything solved, a daily problem set, and auto-commits of solutions and review logs to GitHub.",
       "description": "Spaced repetition Chrome extension for LeetCode + NeetCode with GitHub-synced progress tracking",
-      "image": "/images/projects/leetcode-anki.png",
+      "image": "/images/projects/leetcode-anki.gif",
       "homepage": "",
       "language": "JavaScript",
       "tags": [],
@@ -4155,7 +4155,8 @@
       "stack": [
         "JavaScript",
         "Chrome extension"
-      ]
+      ],
+      "still": "/images/projects/leetcode-anki.png"
     },
     {
       "name": "mcpm",

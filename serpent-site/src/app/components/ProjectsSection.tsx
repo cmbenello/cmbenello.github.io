@@ -38,6 +38,7 @@ type Project = {
   summary?: string;
   description?: string;
   image?: string;
+  still?: string;
   homepage?: string;
   language?: string;
   pushedAt?: string;
@@ -315,13 +316,16 @@ function Stack({ items }: { items?: string[] }) {
 
 function ProjectImage({ project, className = "" }: { project: Project; className?: string }) {
   return (
-    <img
-      src={project.image}
-      alt={`${titleOf(project)} preview`}
-      loading="lazy"
-      decoding="async"
-      className={`h-full w-full object-cover object-top ${className}`}
-    />
+    <picture className="contents">
+      {project.still ? <source srcSet={project.still} media="(prefers-reduced-motion: reduce)" /> : null}
+      <img
+        src={project.image}
+        alt={`${titleOf(project)} preview`}
+        loading="lazy"
+        decoding="async"
+        className={`h-full w-full object-cover object-top ${className}`}
+      />
+    </picture>
   );
 }
 
@@ -792,11 +796,7 @@ export default function ProjectsSection({ data }: ProjectsSectionProps) {
             >
               {activeProject.image ? (
                 <div className="overflow-hidden rounded-xl" style={{ border: "1px solid var(--panel-border)" }}>
-                  <img
-                    src={activeProject.image}
-                    alt={`${titleOf(activeProject)} preview`}
-                    className="aspect-video w-full object-cover object-top"
-                  />
+                  <ProjectImage project={activeProject} className="aspect-video" />
                 </div>
               ) : null}
 

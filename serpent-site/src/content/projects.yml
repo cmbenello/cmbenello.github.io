@@ -8,6 +8,7 @@
 #
 # Display fields: title, kicker, summary, image, metric, stack, highlights, links
 # site: a live page; cards and the archive link there instead of to GitHub
+# still: what a moving image shows to anyone who asks their device for less motion
 # `# was:` lines keep wording replaced in the Dec 3 2026 rewrite for scanning.
 # Private repos are skipped unless listed here; listed private repos are kept
 # out of the archive because their GitHub links 404 for visitors.
@@ -101,7 +102,8 @@
   kicker: Tool · Chrome extension
   summary: "Chrome extension I built for my own interview prep: SM-2 spaced repetition on LeetCode and NeetCode, a topic map of everything solved, a daily problem set, and auto-commits of solutions and review logs to GitHub."
   metric: 189 problems mapped by topic
-  image: /images/projects/leetcode-anki.png
+  image: /images/projects/leetcode-anki.gif
+  still: /images/projects/leetcode-anki.png
   stack: [JavaScript, Chrome extension]
 
 # ── Selected (text cards) ─────────────────────────────────────────────────────
