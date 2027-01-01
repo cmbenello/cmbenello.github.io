@@ -1,13 +1,12 @@
 "use client";
 
-import { type ReactNode, useEffect, useEffectEvent, useId, useRef, useSyncExternalStore } from "react";
+import { type ReactNode, useEffect, useEffectEvent, useRef, useState, useSyncExternalStore } from "react";
 
 /*
-  The box every figure sits in, all the same size. They play like GIFs that take
-  turns: one moves while the others rest on their finished picture, then the next
-  one down the page goes, around and around. Only the ones on screen get a turn. A
-  click on the one that's moving pauses them all, and a click on any other plays
-  that one right away.
+  The box every figure sits in, all the same size. They play like GIFs: each one
+  starts by itself as soon as it comes on screen, stops for a moment on its finished
+  picture, and goes again. Two never start together, so they don't move in step: when
+  several come on screen at once, they start from the top down. A click pauses one.
 
   The figure inside is the finished picture, and stays that way without JavaScript,
   on paper, and for anyone who asks their device for less motion.
@@ -17,79 +16,26 @@ import { type ReactNode, useEffect, useEffectEvent, useId, useRef, useSyncExtern
 */
 
 // All in seconds.
+const REST = 1.5; // on the finished picture
 const FADE = 0.4;
-const BETWEEN = 0.7; // from the end of one figure to the start of the next
-const ALONE = 3; // the same with only one on screen, so its finished picture can be read
+const APART = 1; // at least this long from one figure's start to the next one's
 
-const ON_SCREEN = 0.6; // how much of a figure has to be in view for it to get a turn
+const starts = { last: -Infinity }; // when any of them last started, in milliseconds
 
-type Player = { id: string; seconds: number; onScreen: boolean; paint: (time: number) => void };
+// One observer for all of them, because it reports them in page order.
+const watched = new Map<Element, (onScreen: boolean) => void>();
+let observer: IntersectionObserver | undefined;
 
-const players: Player[] = []; // in page order
-const stage = {
-  current: null as Player | null,
-  time: 0, // into its turn, and below zero until it starts
-  paused: false,
-  frame: 0,
-  last: 0,
-};
-
-const watchers = new Set<() => void>();
-const watchStage = (onChange: () => void) => {
-  watchers.add(onChange);
-  return () => watchers.delete(onChange);
-};
-const announce = () => watchers.forEach((notify) => notify());
-
-const isMoving = () => stage.time > -FADE;
-const stateOf = (id: string) => {
-  if (stage.current?.id !== id || !isMoving()) return "waiting";
-  return stage.paused ? "paused" : "playing";
-};
-
-function startTurn(player: Player | null, wait: number) {
-  stage.current?.paint(stage.current.seconds);
-  stage.current = player;
-  stage.time = -FADE - wait;
-  announce();
-}
-
-function nextTurn() {
-  const after = stage.current ? players.indexOf(stage.current) + 1 : 0;
-  const next = [...players.slice(after), ...players.slice(0, after)].find((player) => player.onScreen) ?? null;
-  startTurn(next, next === stage.current ? ALONE : BETWEEN);
-}
-
-function tick(now: number) {
-  stage.frame = requestAnimationFrame(tick);
-  const waited = !isMoving();
-  // A long gap means the page was busy or in the background: carry on from where it was.
-  stage.time += Math.min(Math.max(now - stage.last, 0), 100) / 1000;
-  stage.last = now;
-  if (!stage.current?.onScreen || stage.time >= stage.current.seconds) nextTurn();
-  else if (isMoving()) {
-    stage.current.paint(stage.time);
-    if (waited) announce();
-  }
-}
-
-// The clock only runs while there's something to play.
-function updateClock() {
-  cancelAnimationFrame(stage.frame);
-  if (stage.paused || !players.some((player) => player.onScreen)) return;
-  stage.last = performance.now();
-  stage.frame = requestAnimationFrame(tick);
-}
-
-function press(id: string) {
-  if (stateOf(id) === "waiting") {
-    stage.paused = false;
-    startTurn(players.find((player) => player.id === id) ?? null, 0);
-  } else {
-    stage.paused = !stage.paused;
-    announce();
-  }
-  updateClock();
+function watch(box: Element, onChange: (onScreen: boolean) => void) {
+  observer ??= new IntersectionObserver((entries) => {
+    for (const entry of entries) watched.get(entry.target)?.(entry.isIntersecting);
+  });
+  watched.set(box, onChange);
+  observer.observe(box);
+  return () => {
+    observer?.unobserve(box);
+    watched.delete(box);
+  };
 }
 
 const LESS_MOTION = "(prefers-reduced-motion: reduce)";
@@ -109,38 +55,56 @@ export function Loop({
   draw: (moment: number) => void;
   children: ReactNode;
 }) {
-  const id = useId();
   const box = useRef<HTMLDivElement>(null);
+  const clock = useRef(seconds + REST); // below zero while it fades out, and it starts over at the end
+  const [paused, setPaused] = useState(false);
   const moves = useSyncExternalStore(watchMotion, motionIsFine, () => false);
-  const state = useSyncExternalStore(watchStage, () => stateOf(id), () => "waiting");
 
   const paint = useEffectEvent((time: number) => {
     draw(time < 0 ? 1 : Math.min(time / seconds, 1));
-    box.current?.style.setProperty("--shown", String(time < 0 ? Math.min(-time / FADE, 1) : 1));
+    box.current?.style.setProperty("--shown", String(time < 0 ? -time / FADE : 1));
+  });
+  const advance = useEffectEvent((now: number, elapsed: number) => {
+    clock.current += elapsed;
+    if (clock.current >= seconds + REST) {
+      if (now - starts.last < APART * 1000) return;
+      starts.last = now;
+      clock.current = -FADE;
+    }
+    paint(clock.current);
   });
 
   useEffect(() => {
-    if (!moves || !box.current) return;
-    const player: Player = { id, seconds, onScreen: false, paint: (time) => paint(time) };
+    if (!moves) return;
     const finish = () => paint(seconds);
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        player.onScreen = entry.intersectionRatio > ON_SCREEN - 0.01;
-        updateClock();
-      },
-      { threshold: ON_SCREEN },
-    );
-    players.push(player);
-    observer.observe(box.current);
     window.addEventListener("beforeprint", finish);
     return () => {
-      players.splice(players.indexOf(player), 1);
-      observer.disconnect();
       window.removeEventListener("beforeprint", finish);
       finish();
-      updateClock();
     };
-  }, [id, moves, seconds]);
+  }, [moves, seconds]);
+
+  useEffect(() => {
+    if (!moves || paused || !box.current) return;
+    let frame = 0;
+    let last = 0;
+    const tick = (now: number) => {
+      // A long gap means the page was in the background: carry on from where it was.
+      advance(now, Math.min(Math.max(now - last, 0), 500) / 1000);
+      last = now;
+      frame = requestAnimationFrame(tick);
+    };
+    const unwatch = watch(box.current, (onScreen) => {
+      cancelAnimationFrame(frame);
+      if (!onScreen) return;
+      last = performance.now();
+      frame = requestAnimationFrame(tick);
+    });
+    return () => {
+      unwatch();
+      cancelAnimationFrame(frame);
+    };
+  }, [moves, paused]);
 
   return (
     <div ref={box} className="relative rounded-xl border border-black/10 shadow-sm">
@@ -148,17 +112,17 @@ export function Loop({
       {moves ? (
         <button
           type="button"
-          onClick={() => press(id)}
-          aria-label={state === "playing" ? "Pause the animations" : "Play this animation"}
+          onClick={() => setPaused(!paused)}
+          aria-label={paused ? "Play this animation" : "Pause this animation"}
           className="group absolute inset-0 cursor-pointer rounded-xl print:hidden"
         >
           <svg
             viewBox="0 0 24 24"
             aria-hidden="true"
             fill="var(--ink)"
-            className={`absolute top-1.5 right-1.5 size-6 rounded-full border border-black/15 bg-white transition-opacity duration-150 group-hover:opacity-100 group-focus-visible:opacity-100 ${state === "paused" ? "" : "opacity-0"}`}
+            className={`absolute top-1.5 right-1.5 size-6 rounded-full border border-black/15 bg-white transition-opacity duration-150 group-hover:opacity-100 group-focus-visible:opacity-100 ${paused ? "" : "opacity-0"}`}
           >
-            <path d={state === "playing" ? "M8.5 8h2.4v8H8.5zM13.1 8h2.4v8h-2.4z" : "M9.5 7.5v9l7-4.5z"} />
+            <path d={paused ? "M9.5 7.5v9l7-4.5z" : "M8.5 8h2.4v8H8.5zM13.1 8h2.4v8h-2.4z"} />
           </svg>
         </button>
       ) : null}
