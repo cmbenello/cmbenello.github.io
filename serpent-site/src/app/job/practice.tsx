@@ -1,19 +1,21 @@
 "use client";
 
 import { useId, useRef } from "react";
+import { dotsAt, fades, Picture } from "./figures";
 import { Loop } from "./loop";
 import side from "./side-figures.json";
 
 /*
-  LeetCode Anki in one picture: solve a problem, say how hard it felt, and it
-  joins the map, linked to the problems it's related to.
+  LeetCode Anki in three scenes: solve a problem, say how hard it felt, and it
+  joins the map of everything solved, linked to the problems it's related to.
 
-  The card's wording and waits are the extension's. So are the map's dots and
-  links, from its own layout code run on a made-up list of solved problems
-  (`practice` in side-figures.json).
+  The map is Charles's own. Its dots and their number come from the screenshot on
+  the full version (public/images/projects/leetcode-anki.png), which has no names
+  on it, so the five problems named here sit on dots of the right topic and
+  difficulty.
 */
 
-const { rings, dots, web, solved, related } = side.practice;
+const { rings, dots } = side.practice;
 
 const CODE = [
   "def rob(houses):",
@@ -25,120 +27,59 @@ const CODE = [
   "    return max(skip, take)",
 ];
 const KEYWORDS = /\b(def|for|in|return)\b/;
-const CHARACTER = 7.2;
-const LINE = 17;
+const LEFT = 18;
+const CHARACTER = 7.8;
+const LINE = 19;
+const FIRST_LINE = 59;
 
 const RATINGS = ["easy", "okay", "tricky", "hard"];
 const RATED = 1; // okay, which brings a new problem back in 3 days
+const KEY = 46; // from one key to the next
+const CARD_TOP = 92;
 
-// When each thing happens, in seconds.
-const TYPING = [0.3, 2.9];
-const ACCEPTED = 3.2;
-const CARD = 3.7;
-const PRESS = 4.6;
-const BACK = 5;
-const FLIGHT = [5.4, 6.1];
-// The problems it was linked to on arrival come first, then the ones solved later.
-const LINKED = Object.fromEntries(
-  [
-    ["Climbing Stairs", 6.3],
-    ["Maximum Subarray", 6.7],
-    ["Best Time to Buy and Sell Stock", 7.1],
-    ["House Robber II", 7.9],
-    ["House Robber III", 8.5],
-    ["House Robber IV", 9.1],
-  ] as const,
-);
-const SECONDS = 9.9;
+// The map, and where the curves from House Robber to its relatives bend: an angle
+// clockwise from the top and a distance, so that they go around the number.
+const MAP = [99, 100];
+const NAMES = 199; // where they start, to the right of the map
+const polar = (degrees: number, radius: number) => {
+  const angle = (degrees * Math.PI) / 180;
+  return [radius * Math.sin(angle), -radius * Math.cos(angle)].map((value) => Number(value.toFixed(1)));
+};
+const SOLVED = dots[131];
+const OTHERS = dots.filter((dot) => dot !== SOLVED);
+const RELATED = [
+  { lines: ["House Robber II"], dot: dots[143], bend: polar(243, 46), at: 7.4 },
+  { lines: ["House Robber III"], dot: dots[69], bend: polar(172, 32), at: 7.9 },
+  { lines: ["Maximum Subarray"], dot: dots[159], bend: polar(261, 34), at: 8.4 },
+  { lines: ["Best Time to Buy", "and Sell Stock"], dot: dots[41], bend: polar(325, 92), at: 8.9 },
+];
 
-// `draw` fades in whatever has one of these, or draws it from its start if it's a line.
-const appears = (second: number, line = false) => ({ "data-at": second, ...(line ? { "data-line": true } : {}) });
-const LINE_STYLE = { pathLength: 1, strokeDasharray: 1, strokeLinecap: "butt" } as const;
+// When everything else happens, in seconds.
+const TYPING = [0.3, 2.5];
+const ACCEPTED = 2.7;
+const CARD = 3.2;
+const PRESS = 4;
+const BACK = 4.3;
+const CARD_CLOSES = 5.1;
+const MAP_OPENS = 5.2;
+const LANDS = 6.8; // the new problem, on a map that has filled up by then
+const SECONDS = 9.6;
+
+// `draw` fades in whatever has one of these, or draws it from its start if it's a
+// line, and takes it away again at `until`. What it takes away isn't in the finished picture.
+const appears = (at: number, { until, line }: { until?: number; line?: boolean } = {}) => ({
+  "data-at": at,
+  ...(until ? { "data-until": until, style: { visibility: "hidden" } as const } : {}),
+  ...(line ? { "data-line": true } : {}),
+});
 
 const progress = (now: number, start: number, end: number) => Math.min(Math.max((now - start) / (end - start), 0), 1);
 const ease = (part: number) => (1 - Math.cos(Math.PI * part)) / 2;
 
-const fades = { opacity: "var(--shown, 1)" };
-const halo = { paintOrder: "stroke", stroke: "#fff", strokeWidth: 4, strokeLinejoin: "round" } as const;
-
-// Everything is in pixels at full size. Names go at x and y from the middle of the
-// map. A thin line leads from each one to its dot, starting beside the name unless
-// `from` says where. A name right by its dot has none.
-type Label = {
-  lines: string[];
-  topic?: string;
-  x: number;
-  y: number;
-  end?: boolean;
-  from?: readonly [number, number] | null;
-};
-type Layout = {
-  width: number;
-  height: number;
-  note: { x: number; y: number; end?: boolean };
-  panel: number; // how wide the editor and the card are
-  keys: number; // from one key to the next
-  map: { x: number; y: number; scale: number };
-  labels: Record<string, Label>;
-};
-
-const WIDE: Layout = {
-  width: 776,
-  height: 282,
-  note: { x: 776, y: 277, end: true },
-  panel: 276,
-  keys: 46,
-  map: { x: 537, y: 141, scale: 1 },
-  labels: {
-    "House Robber": { lines: ["House Robber"], topic: "dynamic programming", x: -134, y: 63, end: true },
-    "Climbing Stairs": { lines: ["Climbing", "Stairs"], x: -44, y: 62, from: null },
-    "Maximum Subarray": { lines: ["Maximum Subarray"], topic: "greedy", x: -134, y: -36, end: true },
-    "Best Time to Buy and Sell Stock": {
-      lines: ["Best Time to Buy", "and Sell Stock"],
-      topic: "sliding window",
-      x: 134,
-      y: -62,
-    },
-    "House Robber II": { lines: ["House Robber II"], x: -134, y: 42, end: true },
-    "House Robber III": { lines: ["House Robber III"], topic: "trees", x: 134, y: 92 },
-    "House Robber IV": { lines: ["House Robber IV"], x: -134, y: 21, end: true },
-  },
-};
-
-// On a phone the map goes under the card, with names above and below it instead of on its right.
-const TALL: Layout = {
-  width: 335,
-  height: 566,
-  note: { x: 0, y: 563 },
-  panel: 335,
-  keys: 54,
-  map: { x: 228, y: 433, scale: 0.84 },
-  labels: {
-    "House Robber": { lines: ["House Robber"], topic: "dynamic programming", x: -110, y: 54, end: true },
-    "Climbing Stairs": { lines: ["Climbing", "Stairs"], x: -36, y: 54, from: null },
-    "Maximum Subarray": { lines: ["Maximum Subarray"], topic: "greedy", x: -110, y: -42, end: true },
-    "Best Time to Buy and Sell Stock": {
-      lines: ["Best Time to Buy and Sell Stock"],
-      topic: "sliding window",
-      x: 107,
-      y: -124,
-      end: true,
-      from: [66, -105],
-    },
-    "House Robber II": { lines: ["House Robber II"], x: -110, y: 34, end: true },
-    "House Robber III": { lines: ["House Robber III"], topic: "trees", x: 107, y: 117, end: true, from: [62, 105] },
-    "House Robber IV": { lines: ["House Robber IV"], x: -110, y: 14, end: true },
-  },
-};
-
-const CARD_TOP = 188;
-
-function Editor({ panel, clip }: { panel: number; clip: string }) {
+function Editor({ clip }: { clip: string }) {
   return (
-    <g>
-      <rect x="0.5" y="0.5" width={panel - 1} height="173" rx="9" fill="#fff" stroke="#d4d4d4" />
-      <path d={`M1 32.5H${panel - 1}`} stroke="#e6e6e6" />
-      <text x="15" y="21" fontSize="13">
+    <g {...appears(0, { until: CARD_CLOSES })}>
+      <text x={LEFT} y="23" fontSize="13.5">
         <tspan fill="var(--ink)" fontWeight="600">
           House Robber
         </tspan>
@@ -146,66 +87,65 @@ function Editor({ panel, clip }: { panel: number; clip: string }) {
           Medium
         </tspan>
       </text>
-      <g style={fades}>
-        <g {...appears(ACCEPTED)} fill="var(--ink)">
-          <path
-            d={`M${panel - 86} 16.5l3.5 3.5l6.5 -7.5`}
-            fill="none"
-            stroke="var(--crimson)"
-            strokeWidth="2"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-          />
-          <text x={panel - 15} y="21" textAnchor="end" fontSize="12.5" fontWeight="600">
-            Accepted
-          </text>
-        </g>
-        <clipPath id={clip}>
-          {CODE.map((line, i) => (
-            <rect key={line} x="0" y={40 + i * LINE} width={panel} height={LINE} />
-          ))}
-        </clipPath>
-        <g clipPath={`url(#${clip})`} className="font-mono" fontSize="12" fill="var(--ink)">
-          {CODE.map((line, i) => {
-            const words = line.trimStart();
-            return (
-              <text
-                key={line}
-                x={15 + (line.length - words.length) * CHARACTER}
-                y={53 + i * LINE}
-                textLength={words.length * CHARACTER}
-                lengthAdjust="spacingAndGlyphs"
-              >
-                {words.split(KEYWORDS).map((part, j) => (
-                  <tspan key={j} fill={j % 2 ? "var(--crimson)" : undefined}>
-                    {part}
-                  </tspan>
-                ))}
-              </text>
-            );
-          })}
-        </g>
-        <rect data-part="caret" width="1.5" height="14" fill="var(--crimson)" visibility="hidden" />
+      <path d="M0 36.5H320" stroke="#e6e6e6" />
+      <g {...appears(ACCEPTED, { until: CARD_CLOSES })}>
+        <path
+          d="M228 18.5l3.5 3.5l6.5 -7.5"
+          fill="none"
+          stroke="var(--crimson)"
+          strokeWidth="2"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+        />
+        <text x="302" y="23" textAnchor="end" fontSize="13" fontWeight="600" fill="var(--ink)">
+          Accepted
+        </text>
       </g>
+      <clipPath id={clip}>
+        {CODE.map((line, i) => (
+          <rect key={line} x="0" y={FIRST_LINE - 14 + i * LINE} width="320" height={LINE} />
+        ))}
+      </clipPath>
+      <g clipPath={`url(#${clip})`} className="font-mono" fontSize="13" fill="var(--ink)">
+        {CODE.map((line, i) => {
+          const words = line.trimStart();
+          return (
+            <text
+              key={line}
+              x={LEFT + (line.length - words.length) * CHARACTER}
+              y={FIRST_LINE + i * LINE}
+              textLength={words.length * CHARACTER}
+              lengthAdjust="spacingAndGlyphs"
+            >
+              {words.split(KEYWORDS).map((part, j) => (
+                <tspan key={j} fill={j % 2 ? "var(--crimson)" : undefined}>
+                  {part}
+                </tspan>
+              ))}
+            </text>
+          );
+        })}
+      </g>
+      <rect data-part="caret" width="1.5" height="15" fill="var(--crimson)" />
     </g>
   );
 }
 
-function Card({ panel, keys }: { panel: number; keys: number }) {
+function Card() {
   const key = (rating: number, pressed: boolean) => {
-    const left = 15 + rating * keys;
+    const left = 16 + rating * KEY;
     return (
       <>
         <rect
           x={left}
-          y="35"
+          y="36"
           width="34"
-          height="26"
+          height="27"
           rx="5"
           fill={pressed ? "var(--crimson)" : "#fff"}
           stroke={pressed ? "var(--crimson)" : "#c4c4c4"}
         />
-        <text x={left + 17} y="52.5" fontSize="13" fontWeight={pressed ? 600 : undefined} fill={pressed ? "#fff" : "var(--ink)"}>
+        <text x={left + 17} y="54" fontSize="13.5" fontWeight={pressed ? 600 : undefined} fill={pressed ? "#fff" : "var(--ink)"}>
           {rating + 1}
         </text>
       </>
@@ -213,28 +153,29 @@ function Card({ panel, keys }: { panel: number; keys: number }) {
   };
 
   return (
-    <g transform={`translate(0 ${CARD_TOP})`} style={fades}>
-      <g {...appears(CARD)}>
-        <rect x="0.5" y="0.5" width={panel - 1} height="92" rx="9" fill="#fff" stroke="#d4d4d4" />
-        <text x="15" y="23" fontSize="13" fontWeight="600" fill="var(--ink)">
+    <g {...appears(CARD, { until: CARD_CLOSES })}>
+      <path d="M1 37.5H319V188a11 11 0 0 1 -11 11H12a11 11 0 0 1 -11 -11z" fill="#fff" fillOpacity="0.65" />
+      <g transform={`translate(10 ${CARD_TOP})`}>
+        <rect x="0.5" y="0.5" width="299" height="97" rx="9" fill="#fff" stroke="#c9c9c9" />
+        <text x="16" y="24" fontSize="13.5" fontWeight="600" fill="var(--ink)">
           How hard was it?
         </text>
         <g textAnchor="middle">
           {RATINGS.map((word, i) => (
             <g key={word}>
               {key(i, false)}
-              <text x={15 + i * keys + 17} y="78" fontSize="11.5" fontStyle="italic">
+              <text x={16 + i * KEY + 17} y="80" fontStyle="italic">
                 {word}
               </text>
             </g>
           ))}
-          <g {...appears(PRESS)}>{key(RATED, true)}</g>
+          <g {...appears(PRESS, { until: CARD_CLOSES })}>{key(RATED, true)}</g>
         </g>
-        <g {...appears(BACK)} textAnchor="end">
-          <text x={panel - 15} y="45" fontSize="11.5" fontStyle="italic">
+        <g {...appears(BACK, { until: CARD_CLOSES })} textAnchor="end">
+          <text x="284" y="47" fontStyle="italic">
             back in
           </text>
-          <text x={panel - 15} y="62" fontSize="15" fontWeight="600" fill="var(--ink)">
+          <text x="284" y="65" fontSize="17" fontWeight="600" fill="var(--ink)">
             3 days
           </text>
         </g>
@@ -243,161 +184,133 @@ function Card({ panel, keys }: { panel: number; keys: number }) {
   );
 }
 
-function Name({ label, spot, strong }: { label: Label; spot: number[]; strong?: boolean }) {
-  const { lines, topic, x, y, end, from = [x + (end ? 4 : -4), y - 4] } = label;
+function PracticeMap() {
+  const curve = { pathLength: 1, strokeDasharray: 1 } as const;
   return (
-    <>
-      {from ? <path d={`M${spot}L${from}`} stroke="#bdbdbd" strokeWidth="0.8" /> : null}
-      <text
-        textAnchor={end ? "end" : undefined}
-        fontSize="12"
-        fontWeight={strong ? 600 : undefined}
-        fill={strong ? "var(--crimson)" : "var(--ink)"}
-        {...halo}
-      >
-        {lines.map((line, i) => (
-          <tspan key={line} x={x} y={y + i * 13.5}>
-            {line}
-          </tspan>
-        ))}
-        {topic ? (
-          <tspan x={x} y={y + lines.length * 13.5} fontStyle="italic" fontWeight="400" fontSize="11.5" fill="var(--muted)">
-            {topic}
-          </tspan>
-        ) : null}
-      </text>
-    </>
-  );
-}
-
-const dotAt = ([x, y]: readonly number[]) => `M${x} ${y}h0`;
-
-function PracticeMap({ map: { x, y, scale }, labels }: Pick<Layout, "map" | "labels">) {
-  const place = (spot: number[]) => spot.map((value) => value * scale);
-  return (
-    <g transform={`translate(${x} ${y})`} strokeLinecap="round">
-      <g transform={`scale(${scale})`} fill="none" strokeWidth={1 / scale}>
-        {rings.map((radius) => (
-          <circle key={radius} r={radius} stroke="#dcdcdc" strokeDasharray="1.5 5" />
-        ))}
-        <path d={web} stroke="#e4e4e4" />
-        <path d={dots.map(dotAt).join("")} stroke="#c2c2c2" strokeWidth={4.4 / scale} />
-        <g style={fades}>
-          {related.map(({ name, web: others }) =>
-            others ? <path key={name} {...appears(LINKED[name])} d={others} stroke="#e4e4e4" /> : null,
-          )}
-          {related.map(({ name, path }) => (
-            <path
-              key={name}
-              {...appears(LINKED[name], true)}
-              {...LINE_STYLE}
-              d={path}
-              stroke="var(--crimson)"
-              strokeWidth={1.4 / scale}
-            />
-          ))}
-        </g>
-      </g>
-
-      <g style={fades}>
-        {related.map(({ name, spot }) => (
-          <g key={name} {...appears(LINKED[name])}>
-            <Name label={labels[name]} spot={place(spot)} />
-            <path d={dotAt(place(spot))} stroke="var(--ink)" strokeWidth="6" />
+    <g style={fades}>
+      <g {...appears(MAP_OPENS)}>
+        <g transform={`translate(${MAP})`} strokeLinecap="round">
+          <g fill="none">
+            {rings.map((radius) => (
+              <circle key={radius} r={radius} stroke="#d9d9d9" strokeDasharray="0.8 4" strokeWidth="0.8" />
+            ))}
+            {RELATED.map(({ dot, bend, at }) => (
+              <path
+                key={at}
+                {...appears(at, { line: true })}
+                {...curve}
+                d={`M${SOLVED}Q${bend} ${dot}`}
+                stroke="var(--crimson)"
+                strokeWidth="1.3"
+                strokeLinecap="butt"
+              />
+            ))}
           </g>
-        ))}
-        <circle data-part="ripple" cx={place(solved)[0]} cy={place(solved)[1]} fill="none" stroke="var(--crimson)" opacity="0" />
-        <g {...appears(FLIGHT[1])}>
-          <Name label={labels["House Robber"]} spot={place(solved)} strong />
-          <path d={dotAt(place(solved))} stroke="var(--crimson)" strokeWidth="9" />
+          <path data-part="dots" d={dotsAt(OTHERS)} stroke="#949494" strokeWidth="2.4" />
+          {RELATED.map(({ dot, at }) => (
+            <path key={at} {...appears(at)} d={dotsAt([dot])} stroke="var(--ink)" strokeWidth="5" />
+          ))}
+          <circle data-part="ripple" cx={SOLVED[0]} cy={SOLVED[1]} fill="none" stroke="var(--crimson)" opacity="0" />
+          <path {...appears(LANDS)} d={dotsAt([SOLVED])} stroke="var(--crimson)" strokeWidth="8" />
+          <g textAnchor="middle">
+            <text data-part="count" y="2" fontSize="33" fontWeight="600" fill="var(--ink)">
+              {dots.length}
+            </text>
+            <text y="15" fontSize="10">
+              problems solved
+            </text>
+          </g>
         </g>
+
+        <g {...appears(LANDS)}>
+          <text x={NAMES} y="52" fontSize="13" fontWeight="600" fill="var(--crimson)">
+            House Robber
+          </text>
+          <text x={NAMES} y="67" fontSize="11.5" fontStyle="italic">
+            is related to
+          </text>
+        </g>
+        {RELATED.map(({ lines, at }, i) => (
+          <text key={at} {...appears(at)} fontSize="11.5" fill="var(--ink)">
+            {lines.map((line, j) => (
+              <tspan key={line} x={NAMES} y={88 + i * 18 + j * 13.5}>
+                {line}
+              </tspan>
+            ))}
+          </text>
+        ))}
       </g>
     </g>
   );
 }
 
-function Demo({ layout, className }: { layout: Layout; className?: string }) {
-  const { width, height, note, panel, keys, map, labels } = layout;
+export function PracticeFigure() {
   const picture = useRef<SVGSVGElement>(null);
-  const flying = useRef<SVGCircleElement>(null);
   const clip = useId();
 
   const draw = (moment: number) => {
     const now = moment * SECONDS;
     const svg = picture.current;
     if (!svg) return;
+    const part = (name: string) => svg.querySelector(`[data-part=${name}]`);
 
     svg.querySelectorAll<SVGElement>("[data-at]").forEach((thing) => {
-      const start = Number(thing.dataset.at);
-      const shown = moment === 1 ? 1 : ease(progress(now, start, start + (thing.dataset.line ? 0.45 : 0.2)));
-      if (thing.dataset.line) thing.style.strokeDashoffset = String(1 - shown);
+      const { at, until, line } = thing.dataset;
+      let shown = ease(progress(now, Number(at), Number(at) + (line ? 0.45 : 0.2)));
+      if (until) shown *= 1 - ease(progress(now, Number(until), Number(until) + 0.2));
+      if (line) thing.style.strokeDashoffset = String(1 - shown);
       else thing.style.opacity = String(shown);
-      thing.style.visibility = shown > 0 ? "visible" : "hidden";
+      thing.style.visibility = shown > 0 ? "inherit" : "hidden";
     });
 
     // The code, a character at a time. Indents come for free, as in any editor.
     let left = Math.round(progress(now, TYPING[0], TYPING[1]) * CODE.join("").replace(/^ +/gm, "").length);
-    const caret = svg.querySelector("[data-part=caret]");
-    svg.querySelectorAll(`clipPath rect`).forEach((rect, i) => {
+    svg.querySelectorAll("clipPath rect").forEach((rect, i) => {
       const words = CODE[i].trimStart();
       const typed = Math.min(left, words.length);
-      const end = 15 + (CODE[i].length - words.length + typed) * CHARACTER;
+      const end = LEFT + (CODE[i].length - words.length + typed) * CHARACTER;
       rect.setAttribute("width", String(typed > 0 ? end : 0));
       if (left > 0 || i === 0) {
-        caret?.setAttribute("x", String(end + 1));
-        caret?.setAttribute("y", String(42 + i * LINE));
+        part("caret")?.setAttribute("x", String(end + 1));
+        part("caret")?.setAttribute("y", String(FIRST_LINE - 12 + i * LINE));
       }
       left -= typed;
     });
-    caret?.setAttribute("visibility", now < ACCEPTED ? "visible" : "hidden");
+    part("caret")?.setAttribute("opacity", now < ACCEPTED ? "1" : "0");
 
-    // The rated problem, on its way from the card to the map.
-    const flown = ease(progress(now, FLIGHT[0], FLIGHT[1]));
-    const from = [15 + RATED * keys + 17, CARD_TOP + 48];
-    const to = [map.x + solved[0] * map.scale, map.y + solved[1] * map.scale];
-    const bend = [(from[0] + to[0]) / 2, Math.min(from[1], to[1]) - 50];
-    const [x, y] = from.map(
-      (value, i) => value * (1 - flown) ** 2 + 2 * bend[i] * flown * (1 - flown) + to[i] * flown ** 2,
-    );
-    flying.current?.setAttribute("cx", x.toFixed(1));
-    flying.current?.setAttribute("cy", y.toFixed(1));
-    flying.current?.setAttribute("visibility", flown > 0 && flown < 1 ? "visible" : "hidden");
+    // The problems solved before, clockwise from the top.
+    const before = Math.round(progress(now, MAP_OPENS + 0.1, LANDS - 0.1) * OTHERS.length);
+    part("dots")?.setAttribute("d", dotsAt(OTHERS.slice(0, before)));
+    const count = part("count");
+    if (count) count.textContent = String(now < LANDS ? before : dots.length);
+    count?.setAttribute("fill", now >= LANDS && now < LANDS + 0.6 ? "var(--crimson)" : "var(--ink)");
 
-    const ripple = svg.querySelector("[data-part=ripple]");
-    const spread = progress(now, FLIGHT[1], FLIGHT[1] + 0.7);
-    ripple?.setAttribute("r", String(4 + 16 * spread));
-    ripple?.setAttribute("opacity", spread > 0 ? String(1 - spread) : "0");
+    // The new one is what's left of its key on the card. It waits there, then joins them.
+    const flown = ease(progress(now, LANDS - 0.5, LANDS));
+    const from = [10 + 16 + RATED * KEY + 17, CARD_TOP + 49.5];
+    const to = [MAP[0] + SOLVED[0], MAP[1] + SOLVED[1]];
+    const bend = [(from[0] + to[0]) / 2, from[1] - 40];
+    const [x, y] = from.map((value, i) => value * (1 - flown) ** 2 + 2 * bend[i] * flown * (1 - flown) + to[i] * flown ** 2);
+    part("flying")?.setAttribute("cx", x.toFixed(1));
+    part("flying")?.setAttribute("cy", y.toFixed(1));
+    part("flying")?.setAttribute("visibility", now > CARD_CLOSES && flown < 1 ? "visible" : "hidden");
+
+    const spread = progress(now, LANDS, LANDS + 0.7);
+    part("ripple")?.setAttribute("r", String(4 + 14 * spread));
+    part("ripple")?.setAttribute("opacity", spread > 0 ? String(1 - spread) : "0");
   };
 
   return (
-    <div className={className}>
-      <Loop seconds={SECONDS} rest={7} draw={draw}>
-        <svg
-          ref={picture}
-          viewBox={`0 0 ${width} ${height}`}
-          role="img"
-          aria-label="A solution to House Robber is accepted. A card asks how hard it was, 2 for okay is pressed, and the problem will be back in 3 days. Then it joins a ring of solved problems, with lines to the six it is related to: Climbing Stairs, Maximum Subarray, Best Time to Buy and Sell Stock, and House Robber II, III and IV."
-          className="block w-full overflow-visible"
-          fill="var(--muted)"
-        >
-          <text x={note.x} y={note.y} textAnchor={note.end ? "end" : undefined} fontSize="11.5" fontStyle="italic">
-            sample data
-          </text>
-          <Editor panel={panel} clip={clip} />
-          <Card panel={panel} keys={keys} />
-          <PracticeMap map={map} labels={labels} />
-          <circle ref={flying} r="4.5" fill="var(--crimson)" visibility="hidden" />
-        </svg>
-      </Loop>
-    </div>
-  );
-}
-
-export function PracticeFigure() {
-  return (
-    <>
-      <Demo layout={WIDE} className="hidden md:block print:block" />
-      <Demo layout={TALL} className="max-w-[360px] md:hidden print:hidden" />
-    </>
+    <Loop seconds={SECONDS} draw={draw}>
+      <Picture
+        ref={picture}
+        label={`A solution to House Robber is accepted. A card asks how hard it was, 2 for okay is pressed, and the problem will be back in 3 days. Then it joins a ring of ${dots.length} solved problems, with lines to four it is related to: House Robber II and III, Maximum Subarray, and Best Time to Buy and Sell Stock.`}
+      >
+        <Editor clip={clip} />
+        <Card />
+        <PracticeMap />
+        <circle data-part="flying" r="4" fill="var(--crimson)" visibility="hidden" />
+      </Picture>
+    </Loop>
   );
 }

@@ -1,32 +1,39 @@
 "use client";
 
-import { type ReactNode, useRef } from "react";
+import { type ReactNode, type Ref, useRef } from "react";
 import { Loop } from "./loop";
-import { MAZE_WALLS, newRun, onFigure } from "./pongation";
+import { MAZE_WALLS, middleOf, newRun } from "./pongation";
 import side from "./side-figures.json";
 import route from "./tube-route.json";
 
 /*
-  The figures in Projects, drawn from real results in the page's own colors. Each
-  one is drawn finished, and Loop plays it from its start. LeetCode Anki's is in
-  practice.tsx.
+  The figures in Projects, drawn from real results in the page's own colors. All
+  of them are drawn finished in the same 320 by 200 box, and Loop plays them from
+  their start. LeetCode Anki's is in practice.tsx.
 
   tube-route.json holds the route CovTSP's demo shows (web/sample.json in that
-  repo), projected to its figure's size. side-figures.json holds a Pongation maze
-  and the 0h h1 solver's moves on one board, both from their own code.
+  repo), projected to the box. side-figures.json holds a Pongation maze and the
+  0h h1 solver's moves on one board, both from their own code.
 */
 
 const WAITING = "#dedede"; // what hasn't been reached, solved or filled in yet
-const fades = { opacity: "var(--shown, 1)" };
+export const fades = { opacity: "var(--shown, 1)" };
 
-const dotsAt = (points: (readonly number[])[]) => points.map(([x, y]) => `M${x} ${y}h0`).join("");
+export const dotsAt = (points: (readonly number[])[]) => points.map(([x, y]) => `M${x} ${y}h0`).join("");
 
-function Figure({ caption, className, children }: { caption: string; className?: string; children: ReactNode }) {
+export function Picture({ label, ref, children }: { label: string; ref?: Ref<SVGSVGElement>; children: ReactNode }) {
   return (
-    <figure className={className}>
+    <svg
+      ref={ref}
+      viewBox="0 0 320 200"
+      role="img"
+      aria-label={label}
+      className="block w-full"
+      fontSize="12"
+      fill="var(--muted)"
+    >
       {children}
-      <figcaption className="mt-1.5 text-[13px] leading-snug text-(--muted) italic">{caption}</figcaption>
-    </figure>
+    </svg>
   );
 }
 
@@ -34,22 +41,47 @@ function Dot({ cx, cy, r, fill }: { cx: number; cy: number; r: number; fill: str
   return <circle cx={cx} cy={cy} r={r} fill={fill} stroke="#fff" strokeWidth="1.5" />;
 }
 
+// A number in the bottom right corner, over what it counts.
+function Readout({
+  y,
+  value,
+  unit,
+  valueRef,
+  unitRef,
+}: {
+  y: number;
+  value: string;
+  unit: string;
+  valueRef: Ref<SVGTextElement>;
+  unitRef: Ref<SVGTextElement>;
+}) {
+  return (
+    <g textAnchor="end" style={fades}>
+      <text ref={valueRef} x="306" y={y} fill="var(--ink)" fontSize="17" fontWeight="600">
+        {value}
+      </text>
+      <text ref={unitRef} x="306" y={y + 15}>
+        {unit}
+      </text>
+    </g>
+  );
+}
+
 // GPU CrocSort's best verified run at each size on one H100 (gpu-research README).
 const SORT_RUNS = [
-  { gb: 72, seconds: 27.2, label: "72 GB in 27 s" },
-  { gb: 216, seconds: 62.3, label: "216 GB in 62 s" },
-  { gb: 360, seconds: 97.0, label: "360 GB in 97 s" },
-  { gb: 720, seconds: 219.1, label: "720 GB in 3.7 min" },
-  { gb: 1080, seconds: 302.8, label: "1.08 TB in 5 min" },
+  { gb: 72, seconds: 27.2, size: "72 GB", time: "in 27 seconds" },
+  { gb: 216, seconds: 62.3, size: "216 GB", time: "in 62 seconds" },
+  { gb: 360, seconds: 97.0, size: "360 GB", time: "in 97 seconds" },
+  { gb: 720, seconds: 219.1, size: "720 GB", time: "in 3.7 minutes" },
+  { gb: 1080, seconds: 302.8, size: "1.08 TB", time: "in 5 minutes" },
 ];
+const WHOLE_SORT = SORT_RUNS[SORT_RUNS.length - 1];
 // Past this size DuckDB, Polars and DataFusion run out of memory on the same machine.
 const OTHERS_FAIL_GB = 200;
 
-const WIDTH = 220;
-const HEIGHT = 130;
-const BASELINE = 110;
-const x = (gb: number) => 5 + (gb / 1080) * 208;
-const y = (seconds: number) => BASELINE - (seconds / 302.8) * 98;
+const BASELINE = 168;
+const x = (gb: number) => 16 + (gb / 1080) * 282;
+const y = (seconds: number) => BASELINE - (seconds / 302.8) * 146;
 const SORT_POINTS = SORT_RUNS.map((run) => [x(run.gb), y(run.seconds)]);
 
 // The line after `done` runs, where 1.5 is halfway from the second to the third.
@@ -61,70 +93,57 @@ function sortLine(done: number) {
   return `M${points.map((point) => point.join(" ")).join("L")}`;
 }
 
+// Caption until Jan 1 2027: "Sort time by input size, on one H100"
 export function SortFigure() {
   const line = useRef<SVGPathElement>(null);
-  const label = useRef<SVGTextElement>(null);
+  const size = useRef<SVGTextElement>(null);
+  const time = useRef<SVGTextElement>(null);
   const dots = useRef<SVGGElement>(null);
   const draw = (moment: number) => {
-    // It stops for a moment at each run, so its label can be read.
+    // It stops for a moment at each run, so its time can be read.
     const leg = moment * (SORT_RUNS.length - 1);
     const done = moment === 1 ? SORT_RUNS.length : 1 + Math.floor(leg) + Math.min(((leg % 1) * 5) / 3, 1);
     const reached = Math.floor(done);
     line.current?.setAttribute("d", sortLine(done));
-    if (label.current) label.current.textContent = SORT_RUNS[reached - 1].label;
+    if (size.current) size.current.textContent = SORT_RUNS[reached - 1].size;
+    if (time.current) time.current.textContent = SORT_RUNS[reached - 1].time;
     [...(dots.current?.children ?? [])].forEach((dot, i) => dot.setAttribute("opacity", i < reached ? "1" : "0"));
   };
 
   return (
-    <Figure caption="Sort time by input size, on one H100" className="max-w-[260px]">
-      <Loop seconds={5} rest={6} draw={draw}>
-        <svg
-          viewBox={`0 0 ${WIDTH} ${HEIGHT}`}
-          role="img"
-          aria-label="Line chart: GPU CrocSort takes 27 seconds for 72 GB and 5 minutes for 1.08 TB, growing steadily. DuckDB and Polars run out of memory past about 200 GB."
-          className="block w-full"
-          fontSize="10.5"
-          fill="var(--muted)"
-        >
-          <path d={`M${x(0)} ${BASELINE}H${x(1080)}`} stroke="#d4d4d4" />
-          <text x={x(0)} y={HEIGHT - 7}>
-            0
-          </text>
-          <text x={x(500)} y={HEIGHT - 7} textAnchor="middle">
-            500 GB
-          </text>
-          <text x={x(1000)} y={HEIGHT - 7} textAnchor="middle">
-            1 TB
-          </text>
+    <Loop seconds={5} draw={draw}>
+      <Picture label="Line chart: GPU CrocSort takes 27 seconds for 72 GB and 5 minutes for 1.08 TB, growing steadily. DuckDB and Polars run out of memory past about 200 GB.">
+        <path d={`M${x(0)} ${BASELINE}H${x(1080)}`} stroke="#d4d4d4" />
+        <text x={x(0)} y={BASELINE + 18}>
+          0
+        </text>
+        <text x={x(500)} y={BASELINE + 18} textAnchor="middle">
+          500 GB
+        </text>
+        <text x={x(1000)} y={BASELINE + 18} textAnchor="middle">
+          1 TB
+        </text>
 
-          <path
-            d={`M${x(OTHERS_FAIL_GB)} 4V${BASELINE}`}
-            stroke="var(--muted)"
-            strokeWidth="1.2"
-            strokeDasharray="5 3"
-          />
-          <text x={x(OTHERS_FAIL_GB) + 6} y="13">
-            DuckDB and Polars
-          </text>
-          <text x={x(OTHERS_FAIL_GB) + 6} y="26">
-            run out of memory
-          </text>
+        <path d={`M${x(OTHERS_FAIL_GB)} 18V${BASELINE}`} stroke="var(--muted)" strokeWidth="1.2" strokeDasharray="5 3" />
+        <text x={x(OTHERS_FAIL_GB) + 8} y="28">
+          DuckDB and Polars
+        </text>
+        <text x={x(OTHERS_FAIL_GB) + 8} y="42">
+          run out of memory
+        </text>
 
-          <g fill="none" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-            <path d={sortLine(SORT_RUNS.length)} stroke={WAITING} />
-            <path ref={line} d={sortLine(SORT_RUNS.length)} stroke="var(--crimson)" style={fades} />
-          </g>
-          <g ref={dots} style={fades}>
-            {SORT_POINTS.map(([cx, cy], i) => (
-              <Dot key={cx} cx={cx} cy={cy} r={i < SORT_RUNS.length - 1 ? 3 : 4.5} fill="var(--crimson)" />
-            ))}
-          </g>
-          <text ref={label} x={x(1080)} y="68" textAnchor="end" fill="var(--ink)" fontWeight="600" style={fades}>
-            {SORT_RUNS[SORT_RUNS.length - 1].label}
-          </text>
-        </svg>
-      </Loop>
-    </Figure>
+        <g fill="none" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
+          <path d={sortLine(SORT_RUNS.length)} stroke={WAITING} />
+          <path ref={line} d={sortLine(SORT_RUNS.length)} stroke="var(--crimson)" style={fades} />
+        </g>
+        <g ref={dots} style={fades}>
+          {SORT_POINTS.map(([cx, cy], i) => (
+            <Dot key={cx} cx={cx} cy={cy} r={i < SORT_RUNS.length - 1 ? 3.6 : 5} fill="var(--crimson)" />
+          ))}
+        </g>
+        <Readout y={134} value={WHOLE_SORT.size} unit={WHOLE_SORT.time} valueRef={size} unitRef={time} />
+      </Picture>
+    </Loop>
   );
 }
 
@@ -155,6 +174,8 @@ function routeAt(minute: number) {
 }
 const WHOLE_ROUTE = routeAt(LAST_MINUTE);
 
+// Captions until Jan 1 2027: "All 272 stations in 16h45m, from Upminster to Richmond",
+// then "A 16h45m route through all 272 Tube stations"
 export function RouteFigure() {
   const line = useRef<SVGPathElement>(null);
   const stations = useRef<SVGPathElement>(null);
@@ -172,56 +193,47 @@ export function RouteFigure() {
     if (count.current) count.current.textContent = `${at.count} stations`;
   };
 
-  // Caption until Jan 1 2027: "All 272 stations in 16h45m, from Upminster to Richmond"
   return (
-    <Figure caption={`A 16h45m route through all ${WHOLE_ROUTE.count} Tube stations`}>
-      <Loop seconds={14} rest={5} draw={draw}>
-        <svg
-          viewBox={`0 0 ${route.width} ${route.height}`}
-          role="img"
-          aria-label={`Map of London: the route starts in ${route.from} at ${clock(FIRST_MINUTE)}, passes through every Underground station, and ends in ${route.to} at ${clock(LAST_MINUTE)}.`}
-          className="block w-full"
-          fontSize="12"
-          fill="var(--muted)"
-        >
-          <path d={WHOLE_ROUTE.stations} stroke={WAITING} strokeWidth="3.2" strokeLinecap="round" />
-          <g fill="none" stroke="var(--crimson)" strokeLinecap="round" strokeLinejoin="round" style={fades}>
-            <path ref={line} d={WHOLE_ROUTE.line} strokeWidth="1.5" />
-            <path ref={stations} d={WHOLE_ROUTE.stations} strokeWidth="3.2" />
-          </g>
-          <text x={route.width - 2} y={stops[0][1] - 11} textAnchor="end">
-            {route.from}
-          </text>
-          <text x={WHOLE_ROUTE.x} y={Number(WHOLE_ROUTE.y) + 18} textAnchor="middle">
-            {route.to}
-          </text>
-          <Dot cx={stops[0][0]} cy={stops[0][1]} r={4.5} fill="var(--ink)" />
-          <circle
-            ref={train}
-            cx={WHOLE_ROUTE.x}
-            cy={WHOLE_ROUTE.y}
-            r="4.5"
-            fill="var(--ink)"
-            stroke="#fff"
-            strokeWidth="1.5"
-            style={fades}
-          />
-          <g textAnchor="end" style={fades}>
-            <text ref={time} x={route.width - 2} y={route.height - 22} fill="var(--ink)" fontSize="16" fontWeight="600">
-              {clock(LAST_MINUTE)}
-            </text>
-            <text ref={count} x={route.width - 2} y={route.height - 6}>
-              {WHOLE_ROUTE.count} stations
-            </text>
-          </g>
-        </svg>
-      </Loop>
-    </Figure>
+    <Loop seconds={8} draw={draw}>
+      <Picture
+        label={`Map of London: the route starts in ${route.from} at ${clock(FIRST_MINUTE)}, passes through every Underground station, and ends in ${route.to} at ${clock(LAST_MINUTE)}.`}
+      >
+        <path d={WHOLE_ROUTE.stations} stroke={WAITING} strokeWidth="3" strokeLinecap="round" />
+        <g fill="none" stroke="var(--crimson)" strokeLinecap="round" strokeLinejoin="round" style={fades}>
+          <path ref={line} d={WHOLE_ROUTE.line} strokeWidth="1.4" />
+          <path ref={stations} d={WHOLE_ROUTE.stations} strokeWidth="3" />
+        </g>
+        <text x="306" y={stops[0][1] + 23} textAnchor="end">
+          {route.from}
+        </text>
+        <text x={WHOLE_ROUTE.x} y={Number(WHOLE_ROUTE.y) + 17} textAnchor="middle">
+          {route.to}
+        </text>
+        <Dot cx={stops[0][0]} cy={stops[0][1]} r={4.5} fill="var(--ink)" />
+        <circle
+          ref={train}
+          cx={WHOLE_ROUTE.x}
+          cy={WHOLE_ROUTE.y}
+          r="4.5"
+          fill="var(--ink)"
+          stroke="#fff"
+          strokeWidth="1.5"
+          style={fades}
+        />
+        <Readout
+          y={171}
+          value={clock(LAST_MINUTE)}
+          unit={`${WHOLE_ROUTE.count} stations`}
+          valueRef={time}
+          unitRef={count}
+        />
+      </Picture>
+    </Loop>
   );
 }
 
 // A Pongation run, up to the moment the first ball gets out.
-const { width: MAZE_WIDTH, height: MAZE_HEIGHT, steps: MAZE_STEPS, balls: LAST_BALLS, first: FIRST_OUT } = side.maze;
+const { steps: MAZE_STEPS, balls: LAST_BALLS, first: FIRST_OUT } = side.maze;
 
 export function MazeFigure() {
   const balls = useRef<SVGPathElement>(null);
@@ -242,22 +254,19 @@ export function MazeFigure() {
       current.stepsDone++;
     }
     // Many balls share a spot, so draw each spot once.
-    const spots = new Set(current.balls.map((ball) => onFigure(ball.x, ball.y).join(" ")));
+    const spots = new Set(current.balls.map((ball) => middleOf(ball).join(" ")));
     balls.current?.setAttribute("d", [...spots].map((spot) => `M${spot}h0`).join(""));
   };
 
   return (
-    <Loop seconds={MAZE_STEPS / 36} rest={4} draw={draw}>
-      <svg
-        viewBox={`0 0 ${MAZE_WIDTH} ${MAZE_HEIGHT}`}
-        role="img"
-        aria-label="A wide maze full of small balls, which spread out from its top left corner. One has just got out at the bottom right."
-        className="block w-full"
-      >
-        <path ref={balls} d={LAST_BALLS} stroke="var(--crimson)" strokeWidth="5" strokeLinecap="round" style={fades} />
-        <path d={MAZE_WALLS} fill="none" stroke="var(--ink)" strokeWidth="2.6" strokeLinecap="square" />
-        <circle ref={first} cx={FIRST_OUT[0]} cy={FIRST_OUT[1]} r="7" fill="var(--ink)" style={fades} />
-      </svg>
+    <Loop seconds={MAZE_STEPS / 40} draw={draw}>
+      <Picture label="A maze full of small balls, which spread out from its top left corner. One has just got out at the bottom right.">
+        <g transform="scale(0.5)">
+          <path ref={balls} d={LAST_BALLS} stroke="var(--crimson)" strokeWidth="5" strokeLinecap="round" style={fades} />
+          <path d={MAZE_WALLS} fill="none" stroke="var(--ink)" strokeWidth="2.6" strokeLinecap="square" />
+          <circle ref={first} cx={FIRST_OUT[0]} cy={FIRST_OUT[1]} r="7" fill="var(--ink)" style={fades} />
+        </g>
+      </Picture>
     </Loop>
   );
 }
@@ -267,11 +276,11 @@ export function MazeFigure() {
 // then 1 or 2 for its color.
 const { board: BOARD } = side.puzzle;
 const TILE_FILL: Record<string, string> = { "0": "#e8e8e8", "1": "var(--crimson)", "2": "var(--ink)" };
-const TILE = 22;
-const TILE_STEP = 25.4;
+const TILE = 18.6;
+const TILE_STEP = 21.6;
 const BOARD_SIZE = (BOARD.length - 1) * TILE_STEP + TILE;
-const LOOK_SECONDS = 0.09;
-const FIND_SECONDS = 0.11;
+const LOOK_SECONDS = 0.07;
+const FIND_SECONDS = 0.1;
 
 const looks: { across: boolean; line: number; start: number }[] = [];
 const found: { row: number; column: number; tile: string; start: number }[] = [];
@@ -290,18 +299,19 @@ for (const look of side.puzzle.looks.split(" ")) {
 
 function Tile({ row, column, tile }: { row: number; column: number; tile: string }) {
   return (
-    <rect x={column * TILE_STEP} y={row * TILE_STEP} width={TILE} height={TILE} rx="4" fill={TILE_FILL[tile]} />
+    <rect x={column * TILE_STEP} y={row * TILE_STEP} width={TILE} height={TILE} rx="3.5" fill={TILE_FILL[tile]} />
   );
 }
 
 export function PuzzleFigure() {
   const answer = useRef<SVGGElement>(null);
   const line = useRef<SVGRectElement>(null);
+  const count = useRef<SVGTextElement>(null);
   const draw = (moment: number) => {
     const now = moment * solvedAt;
-    [...(answer.current?.children ?? [])].forEach((tile, i) =>
-      tile.setAttribute("opacity", moment === 1 || now >= found[i].start ? "1" : "0"),
-    );
+    const filledIn = moment === 1 ? found.length : found.filter(({ start }) => start <= now).length;
+    [...(answer.current?.children ?? [])].forEach((tile, i) => tile.setAttribute("opacity", i < filledIn ? "1" : "0"));
+    if (count.current) count.current.textContent = String(filledIn);
     const look = looks.findLast(({ start }) => start <= now) ?? looks[0];
     const [long, short] = [BOARD_SIZE + 3, TILE + 3];
     const offset = look.line * TILE_STEP - 1.5;
@@ -313,28 +323,41 @@ export function PuzzleFigure() {
   };
 
   return (
-    <Loop seconds={solvedAt} rest={5} draw={draw}>
-      <svg
-        viewBox={`-3 -3 ${BOARD_SIZE + 6} ${BOARD_SIZE + 6}`}
-        role="img"
-        aria-label={`An ${BOARD.length} by ${BOARD.length} puzzle of red and black tiles, solved one row or column at a time.`}
-        className="block w-full"
+    <Loop seconds={solvedAt} draw={draw}>
+      <Picture
+        label={`An ${BOARD.length} by ${BOARD.length} puzzle of red and black tiles, solved one row or column at a time: ${found.length} tiles filled in, no guesses.`}
       >
-        {BOARD.map((row, r) => [...row].map((tile, c) => <Tile key={`${r}${c}`} row={r} column={c} tile={tile} />))}
-        <g ref={answer} style={fades}>
-          {found.map(({ row, column, tile }) => (
-            <Tile key={`${row}${column}`} row={row} column={column} tile={tile} />
-          ))}
-        </g>
-        {BOARD.map((row, r) =>
-          [...row].map((tile, c) =>
-            tile === "0" ? null : (
-              <circle key={`${r}${c}`} cx={c * TILE_STEP + TILE / 2} cy={r * TILE_STEP + TILE / 2} r="2.4" fill="#fff" />
+        <g transform={`translate(${(200 - BOARD_SIZE) / 2} ${(200 - BOARD_SIZE) / 2})`}>
+          {BOARD.map((row, r) => [...row].map((tile, c) => <Tile key={`${r}${c}`} row={r} column={c} tile={tile} />))}
+          <g ref={answer} style={fades}>
+            {found.map(({ row, column, tile }) => (
+              <Tile key={`${row}${column}`} row={row} column={column} tile={tile} />
+            ))}
+          </g>
+          {BOARD.map((row, r) =>
+            [...row].map((tile, c) =>
+              tile === "0" ? null : (
+                <circle key={`${r}${c}`} cx={c * TILE_STEP + TILE / 2} cy={r * TILE_STEP + TILE / 2} r="2.2" fill="#fff" />
+              ),
             ),
-          ),
-        )}
-        <rect ref={line} rx="5" fill="none" stroke="var(--crimson)" strokeWidth="1.6" visibility="hidden" />
-      </svg>
+          )}
+          <rect ref={line} rx="5" fill="none" stroke="var(--crimson)" strokeWidth="1.6" visibility="hidden" />
+        </g>
+        <g textAnchor="middle">
+          <text ref={count} x="252" y="82" fill="var(--ink)" fontSize="32" fontWeight="600" style={fades}>
+            {found.length}
+          </text>
+          <text x="252" y="98">
+            tiles filled in
+          </text>
+          <text x="252" y="143" fill="var(--ink)" fontSize="32" fontWeight="600">
+            0
+          </text>
+          <text x="252" y="159">
+            guesses
+          </text>
+        </g>
+      </Picture>
     </Loop>
   );
 }
