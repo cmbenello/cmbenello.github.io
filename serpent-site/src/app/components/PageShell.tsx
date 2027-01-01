@@ -20,6 +20,7 @@ import SerpentBackground, {
   DEFAULT_PALETTE,
   LIGHT_PALETTE,
 } from "./SerpentBackground";
+import StarBackground from "./StarBackground";
 import FluidWaveBackground from "./FluidWaveBackground";
 
 const NAV_ITEMS = [
@@ -54,7 +55,6 @@ export default function PageShell({ children }: PageShellProps) {
   const [panelHeight, setPanelHeight] = useState(0);
   const [mountainResting, setMountainResting] = useState(false);
   const [effectsPaused, setEffectsPaused] = useState(false);
-  const [bgVisible, setBgVisible] = useState(false);
   const [frameMargin, setFrameMargin] = useState(DEFAULT_FRAME_MARGIN);
   const frameRef = useRef<HTMLDivElement | null>(null);
   const scrollRef = useRef<HTMLDivElement | null>(null);
@@ -101,11 +101,6 @@ export default function PageShell({ children }: PageShellProps) {
         iconRing: "rgba(230, 225, 216, 0.2)",
       };
   const cloudPalette = isLight ? LIGHT_CLOUD_PALETTE : DARK_CLOUD_PALETTE;
-
-  useEffect(() => {
-    const id = setTimeout(() => setBgVisible(true), 50);
-    return () => clearTimeout(id);
-  }, []);
 
   useEffect(() => {
     const id = setTimeout(() => setLabelsReady(true), 1600);
@@ -464,15 +459,27 @@ export default function PageShell({ children }: PageShellProps) {
           transition: "opacity 600ms ease",
         }}
       />
-      <div style={{ opacity: bgVisible ? (serpentBlend ? 1 : 0) : 0, transition: "opacity 600ms ease" }}>
-        <SerpentBackground
-          palette={theme.palette}
-          frameMargin={frameMargin}
-          starVisibility={showStars}
-          serpentVisibility={serpentStrength}
-          backgroundOpacity={serpentBackgroundOpacity}
-          paused={effectsPaused}
-        />
+      {/* On load the stars come in together with the frame and the text. */}
+      <div className="fade-in" style={{ animationDelay: "700ms" }}>
+        <div style={{ opacity: serpentBlend, transition: "opacity 600ms ease" }}>
+          <StarBackground
+            frameMargin={frameMargin}
+            isLight={isLight}
+            active={serpentBlend === 1}
+            scroller={scrollRef}
+            sections={sectionRefs}
+            fallback={
+              <SerpentBackground
+                palette={theme.palette}
+                frameMargin={frameMargin}
+                starVisibility={showStars}
+                serpentVisibility={serpentStrength}
+                backgroundOpacity={serpentBackgroundOpacity}
+                paused={effectsPaused}
+              />
+            }
+          />
+        </div>
       </div>
       <div
         aria-hidden="true"
