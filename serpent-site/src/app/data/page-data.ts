@@ -113,18 +113,23 @@ export const EXPERIENCE = [
     description:
       "Published two papers (VLDB, CIDR) on external sorting and query execution with Prof. Aaron Elmore, with a third under review.",
     highlights: [
-      "First author of CrocSort (VLDB 2026), which finishes under memory budgets where PostgreSQL, DuckDB, and ClickHouse abort",
+      // In the paper's Figure 15 only DuckDB and ClickHouse run out of memory. PostgreSQL finishes every run, about 2x slower.
+      "First author of CrocSort (VLDB 2026), which finishes under memory budgets where DuckDB and ClickHouse abort",
+      // Until Jan 1 2027:
+      // "First author of CrocSort (VLDB 2026), which finishes under memory budgets where PostgreSQL, DuckDB, and ClickHouse abort",
       "Predicted sort configurations within ~3% of optimal on cloud and disaggregated hardware",
       "Implemented small-string optimization for 3x faster random access and 40% less memory",
     ],
     details: [
-      "Co-first author of **CrocSort (VLDB 2026)**, a parallel external merge sort in Rust that finishes under memory budgets where PostgreSQL, DuckDB, and ClickHouse abort",
+      "Co-first author of **CrocSort (VLDB 2026)**, a parallel external merge sort in Rust that finishes under memory budgets where DuckDB and ClickHouse abort",
+      // Until Jan 1 2027:
+      // "Co-first author of **CrocSort (VLDB 2026)**, a parallel external merge sort in Rust that finishes under memory budgets where PostgreSQL, DuckDB, and ClickHouse abort",
       "Modeled CrocSort's memory and thread settings on cloud and disaggregated hardware, landing **within about 3% of optimal** without brute-force sweeps",
       "Sped up random access **3x** and cut memory use **40%** with small-string optimization, which stores short keys inside nodes instead of on the heap",
     ],
     skills: ["Rust", "Databases", "Parallel Programming", "Performance Modelling"],
     papers: [
-      { label: "CrocSort - VLDB 2026", url: "https://github.com/rotaki/ES" },
+      { label: "CrocSort - VLDB 2026", url: "https://www.vldb.org/pvldb/vol19/p2978-otaki.pdf" }, // until Jan 1 2027: https://github.com/rotaki/ES
       { label: "Resource-Adaptive Query Execution - CIDR 2025", url: "https://vldb.org/cidrdb/papers/2025/p2-otaki.pdf" },
       { label: "Getting the Most Out of External Sorting - Under review" },
     ],
@@ -278,7 +283,7 @@ export const PUBLICATIONS = [
     authors: ["Riki Otaki*", "Charles Benello*", "Fuheng Zhao", "Aaron J. Elmore", "Goetz Graefe"],
     venue: "VLDB 2026",
     note: "* Equal contribution",
-    link: "https://github.com/rotaki/ES",
+    link: "https://www.vldb.org/pvldb/vol19/p2978-otaki.pdf", // until Jan 1 2027: https://github.com/rotaki/ES
   },
   {
     title: "Getting the Most Out of External Sorting in Cloud and Disaggregated Environments",
