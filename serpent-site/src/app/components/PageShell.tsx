@@ -213,28 +213,17 @@ export default function PageShell({ children }: PageShellProps) {
     return () => observer.disconnect();
   }, []);
 
-  // Compute scroll progress from actual section offsets
-  const computeProgress = useCallback(() => {
+  // The section in the middle of the view is the active one
+  const sectionInView = useCallback(() => {
     const scrollEl = scrollRef.current;
-    if (!scrollEl) return { progress: 0, index: 0 };
+    if (!scrollEl) return 0;
+    const middle = scrollEl.scrollTop + scrollEl.clientHeight / 2;
     const sections = sectionRefs.current;
-    const scrollTop = scrollEl.scrollTop;
-    const count = sections.filter(Boolean).length;
-    if (count === 0) return { progress: 0, index: 0 };
-
-    for (let i = count - 1; i >= 0; i--) {
+    for (let i = sections.length - 1; i > 0; i--) {
       const sec = sections[i];
-      if (!sec) continue;
-      const top = sec.offsetTop;
-      if (scrollTop >= top) {
-        const nextSec = sections[i + 1];
-        const nextTop = nextSec ? nextSec.offsetTop : top + sec.offsetHeight;
-        const span = nextTop - top;
-        const frac = span > 0 ? (scrollTop - top) / span : 0;
-        return { progress: i + clamp01(frac), index: Math.round(i + clamp01(frac)) };
-      }
+      if (sec && sec.offsetTop <= middle) return i;
     }
-    return { progress: 0, index: 0 };
+    return 0;
   }, []);
 
   // Track activeIndex in a ref so the layout sync effect doesn't re-run on index change
@@ -276,8 +265,7 @@ export default function PageShell({ children }: PageShellProps) {
     if (!scrollEl || !panelHeight) return;
 
     const updateProgress = () => {
-      const { index } = computeProgress();
-      const nextIndex = clampIndex(index);
+      const nextIndex = clampIndex(sectionInView());
       setActiveIndex((prev) => (prev === nextIndex ? prev : nextIndex));
     };
 
@@ -318,7 +306,9 @@ export default function PageShell({ children }: PageShellProps) {
 
     updateProgress();
     scrollEl.addEventListener("scroll", handleScroll, { passive: true });
-    scrollEl.addEventListener("scroll", handleScrollEnd, { passive: true });
+    // Not on phones: sections are longer than the screen there, and it would
+    // pull the reader back to the top of the one they are in
+    if (frameMargin > 12) scrollEl.addEventListener("scroll", handleScrollEnd, { passive: true });
     return () => {
       scrollEl.removeEventListener("scroll", handleScroll);
       scrollEl.removeEventListener("scroll", handleScrollEnd);
@@ -327,7 +317,7 @@ export default function PageShell({ children }: PageShellProps) {
         window.cancelAnimationFrame(scrollRafRef.current);
       }
     };
-  }, [panelCount, panelHeight, computeProgress]);
+  }, [panelCount, panelHeight, frameMargin, sectionInView]);
 
   const maxIndex = Math.max(0, panelCount - 1);
   // Use activeIndex (integer) for background blends so they stay full-strength
