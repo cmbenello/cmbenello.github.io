@@ -5,6 +5,7 @@
   The graphics card does the moving as well as the drawing.
 */
 
+import { build, type GL, type Program } from "../drawing";
 import { CELL, FAR, type TextMap } from "./textmap";
 
 /** specks that make up a falling star */
@@ -18,8 +19,6 @@ const ROOM = [50, 1800] as const;
 const TAU = Math.PI * 2;
 /** the red of the light theme */
 const RED = [225 / 255, 77 / 255, 82 / 255];
-
-type GL = WebGL2RenderingContext;
 
 export type View = {
   /** css px, and how many of the screen's own are in each */
@@ -173,54 +172,9 @@ void main() {
   ink = vec4(vColor, 1.) * min(cover, 1.);
 }`;
 
-/** @param writes what the vertex shader writes to a buffer, if it works things out instead of drawing */
-const build = (gl: GL, vertex: string, fragment: string, writes: string[] = []) => {
-  const program = gl.createProgram()!;
-  const shaders = [
-    [gl.VERTEX_SHADER, vertex],
-    [gl.FRAGMENT_SHADER, fragment],
-  ].map(([type, source]) => {
-    const shader = gl.createShader(type as number)!;
-    gl.shaderSource(shader, COMMON + source);
-    gl.compileShader(shader);
-    gl.attachShader(program, shader);
-    return shader;
-  });
-  if (writes.length > 0) gl.transformFeedbackVaryings(program, writes, gl.INTERLEAVED_ATTRIBS);
-  gl.linkProgram(program);
-  if (!gl.getProgramParameter(program, gl.LINK_STATUS) && !gl.isContextLost()) {
-    throw new Error([gl.getProgramInfoLog(program), ...shaders.map((it) => gl.getShaderInfoLog(it))].filter(Boolean).join("\n"));
-  }
-  const places = new Map<string, WebGLUniformLocation | null>();
-  const placeOf = (name: string) => {
-    if (!places.has(name)) places.set(name, gl.getUniformLocation(program, name));
-    return places.get(name) ?? null;
-  };
-  return {
-    /** Lets one of its attributes read from the buffer that is bound. */
-    read: (name: string, size: number, stride: number, offset: number) => {
-      const at = gl.getAttribLocation(program, name);
-      if (at < 0) return;
-      gl.enableVertexAttribArray(at);
-      gl.vertexAttribPointer(at, size, gl.FLOAT, false, stride * 4, offset * 4);
-    },
-    use: (values: Record<string, readonly number[]>) => {
-      gl.useProgram(program);
-      for (const name in values) {
-        const value = values[name];
-        const at = placeOf(name);
-        if (value.length === 1) gl.uniform1fv(at, value);
-        else if (value.length === 2) gl.uniform2fv(at, value);
-        else if (value.length === 3) gl.uniform3fv(at, value);
-        else gl.uniform4fv(at, value);
-      }
-    },
-  };
-};
-
 export class Sky {
-  private readonly dots: ReturnType<typeof build>;
-  private readonly move: ReturnType<typeof build>;
+  private readonly dots: Program;
+  private readonly move: Program;
   private readonly look: WebGLBuffer;
   /** where they are, now and a step ago, and how each program reads them */
   private readonly places: readonly WebGLBuffer[];
@@ -240,8 +194,8 @@ export class Sky {
     gl.enable(gl.BLEND);
     gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
     gl.clearColor(0, 0, 0, 0);
-    const dots = (this.dots = build(gl, VERTEX, FRAGMENT));
-    const move = (this.move = build(gl, MOVE, NOTHING, ["vAt"]));
+    const dots = (this.dots = build(gl, COMMON, VERTEX, FRAGMENT));
+    const move = (this.move = build(gl, COMMON, MOVE, NOTHING, ["vAt"]));
     const look = (this.look = gl.createBuffer()!);
     const shape = (program: typeof dots, places: WebGLBuffer) => {
       const it = gl.createVertexArray()!;

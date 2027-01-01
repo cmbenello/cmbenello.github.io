@@ -3,6 +3,7 @@
 /* The first page's background: a sky of stars that slow currents carry along. */
 
 import { useEffect, useRef, useState, type ReactNode, type RefObject } from "react";
+import { FADE_MS, THEME_MS, ease } from "./drawing";
 import { Sky, type View } from "./stars/sky";
 import { TextMap } from "./stars/textmap";
 
@@ -15,25 +16,6 @@ type StarBackgroundProps = {
   sections: RefObject<(HTMLElement | null)[]>;
   /** What to show where there is no graphics card to draw it. */
   fallback: ReactNode;
-};
-
-/** ms the page takes to change theme, and to fade out */
-const THEME_MS = 700;
-const FADE_MS = 600;
-
-/** CSS `ease`, so that the stars keep in step with the page's own colours */
-const ease = (x: number) => {
-  if (x <= 0) return 0;
-  if (x >= 1) return 1;
-  const bezier = (a: number, b: number, u: number) => 3 * (1 - u) * (1 - u) * u * a + 3 * (1 - u) * u * u * b + u * u * u;
-  let low = 0;
-  let high = 1;
-  for (let i = 0; i < 16; i++) {
-    const middle = (low + high) / 2;
-    if (bezier(0.25, 0.25, middle) < x) low = middle;
-    else high = middle;
-  }
-  return bezier(0.1, 1, low);
 };
 
 export default function StarBackground({ frameMargin, isLight, active, scroller, sections, fallback }: StarBackgroundProps) {
