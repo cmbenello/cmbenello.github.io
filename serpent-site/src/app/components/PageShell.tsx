@@ -16,7 +16,6 @@ import CloudBackground, {
   LIGHT_CLOUD_PALETTE,
 } from "./CloudBackground";
 import MountainBackground from "./MountainBackground";
-import Scenery from "./scenery/Scenery";
 import SerpentBackground, {
   DEFAULT_PALETTE,
   LIGHT_PALETTE,
@@ -472,12 +471,11 @@ export default function PageShell({ children }: PageShellProps) {
           />
         </div>
       </div>
-      <Scenery
-        of="clouds"
-        frameMargin={frameMargin}
-        isLight={isLight}
-        active={cloudActive}
-        fallback={
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0"
+        style={{ opacity: cloudBlend, transition: "opacity 600ms ease" }}
+      >
           <CloudBackground
             frameMargin={frameMargin}
             active={cloudActive}
@@ -485,26 +483,17 @@ export default function PageShell({ children }: PageShellProps) {
             skyOpacity={0}
             paused={effectsPaused}
           />
-        }
-      />
-      <Scenery
-        of="mountains"
+      </div>
+      <MountainBackground
         frameMargin={frameMargin}
-        isLight={isLight}
-        active={!mountainHidden}
-        fallback={
-          <MountainBackground
-            frameMargin={frameMargin}
-            opacity={mountainBlend}
-            transitionProgress={mountainBlend}
-            stroke={mountainPalette.stroke}
-            mist={mountainPalette.mist}
-            mistBoost={mountainToneBoost.mist}
-            strokeBoost={mountainToneBoost.stroke}
-            dashOpacityBoost={isLight ? 0.55 : 1}
-            paused={effectsPaused || mountainResting}
-          />
-        }
+        opacity={mountainBlend}
+        transitionProgress={mountainBlend}
+        stroke={mountainPalette.stroke}
+        mist={mountainPalette.mist}
+        mistBoost={mountainToneBoost.mist}
+        strokeBoost={mountainToneBoost.stroke}
+        dashOpacityBoost={isLight ? 0.55 : 1}
+        paused={effectsPaused || mountainResting}
       />
       <FluidWaveBackground
         frameMargin={frameMargin}

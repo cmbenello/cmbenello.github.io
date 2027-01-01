@@ -1115,7 +1115,7 @@ const DASH_BOTTOM_BAND_SETTINGS: DashBandOverrides = {
   lengthPower: 0.95,
   gapPower: 0.9,
 };
-export const DASH_STRIPS = [
+const DASH_STRIPS = [
   ...buildDashStrips(7411, DASH_TOP_BAND_START, 100, DASH_TOP_BAND_SETTINGS),
   ...(DASH_LOWER_BAND_END > DASH_LOWER_BAND_START
     ? buildDashStrips(
@@ -1274,7 +1274,7 @@ type BirdFlock = {
   delay: number;
   birds: BirdSpec[];
 };
-export const SKY_REGION_HEIGHT = 30; // % of frame, measured from the top
+const SKY_REGION_HEIGHT = 30; // % of frame, measured from the top
 const BIRD_WIDTH = 10; // px
 const BIRD_HEIGHT = 6; // px
 const BIRD_OPACITY = 0.45;
@@ -1287,7 +1287,7 @@ const FLOCK_HEIGHT = 22; // px
 const BIRD_FADE_IN_PERCENT = 2;
 const BIRD_FADE_HOLD_PERCENT = 33;
 const BIRD_TRAVERSE_END_PERCENT = 36;
-export const BIRD_FLOCKS: BirdFlock[] = [
+const BIRD_FLOCKS: BirdFlock[] = [
   {
     top: 24,
     startLeft: "-8%",
