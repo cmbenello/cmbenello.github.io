@@ -2170,7 +2170,7 @@
       "private": false,
       "url": "https://github.com/cmbenello/0h-h1-solver",
       "category": "uncategorized",
-      "summary": "Solver for the 0h h1 binary logic puzzle.",
+      "summary": "A bot that plays 0h h1 for me and never guesses.",
       "description": "",
       "image": "https://opengraph.githubassets.com/1/cmbenello/0h-h1-solver",
       "homepage": "",
@@ -3020,7 +3020,7 @@
       "private": false,
       "url": "https://github.com/cmbenello/covtsp",
       "category": "uncategorized",
-      "summary": "Covering-TSP solver for transit networks built on real GTFS timetables. On the London Tube Challenge (all 272 stations) it finds a 16h45m route, over an hour under the 17h46m Guinness World Record, with LP-relaxation bounds to prove solution quality.",
+      "summary": "People race to visit all 272 London Tube stations in a day, and the Guinness World Record is 17h46m. I wrote a solver that reads the real timetable, and it found a way to do it in **16h45m**. On paper, at least. Someone still has to run between stations 18 times and make every train.",
       "description": "Covering TSP solver for transit coverage optimization. Formalizes the London Tube Challenge into a provably near-optimal solver for any GTFS city.",
       "image": "/images/projects/covtsp.gif",
       "homepage": "",
@@ -3160,8 +3160,8 @@
         "GTFS"
       ],
       "highlights": [
-        "Solves London (16h45m), NYC (21h35m), and Berlin (7h53m) from their GTFS feeds",
-        "Combines a greedy pairing heuristic with randomized search, and proves a lower bound with a flow-based LP",
+        "Any city that publishes its timetable works. I've run it on New York and Berlin too.",
+        "It also proves a time that no route could ever beat, so I know how much is left to find.",
         "Builds time-expanded graphs with 160K+ nodes automatically for any city"
       ],
       "site": "https://cmbenello.github.io/covtsp/"
@@ -3869,7 +3869,7 @@
       "private": false,
       "url": "https://github.com/cmbenello/gpu-research",
       "category": "uncategorized",
-      "summary": "Single-GPU external sort that streams NVMe straight into GPU memory with GPUDirect Storage. Sorts 1.08 TB (9 billion records) in about 5 minutes on one H100, at sizes where DuckDB, Polars, and DataFusion run out of memory.",
+      "summary": "A terabyte doesn't fit on a GPU. Less than a tenth of it does. This sorts it there anyway: **1.08 TB in about 5 minutes**, 9 billion records, streamed straight from the SSDs to the GPU and back without going through main memory. DuckDB, Polars and DataFusion all give up around 200 GB.",
       "description": "GPU external sort at terabyte scale (1.08TB in ~5 min on one H100 via GPUDirect Storage) + GPU-accelerated compression for analytical databases",
       "image": "/images/projects/gpu-sort.png",
       "homepage": "",
@@ -4008,9 +4008,9 @@
         "GPUDirect Storage"
       ],
       "highlights": [
-        "Runs within ~1% of the NVMe bandwidth floor end to end (~3.3 GB/s)",
-        "Beats DuckDB by up to 20.1x and Polars by up to 34.5x on sort-heavy workloads",
-        "Verifies every run with a sortedness scan and a multiset hash"
+        "The SSDs are the slow part now. The whole sort runs **within about 1% of their top speed**.",
+        "Up to **20x faster than DuckDB** and 34x faster than Polars on sort-heavy work.",
+        "Every run is checked with a sortedness scan and a multiset hash."
       ]
     },
     {
@@ -4019,7 +4019,7 @@
       "private": false,
       "url": "https://github.com/cmbenello/leetcode-anki",
       "category": "uncategorized",
-      "summary": "Chrome extension I built for my own interview prep: SM-2 spaced repetition on LeetCode and NeetCode, a topic map of everything solved, a daily problem set, and auto-commits of solutions and review logs to GitHub.",
+      "summary": "Solving a LeetCode problem once doesn't mean I'll remember it in an interview. So every time I solve one, this asks how hard it felt, and brings it back right before I'd forget it. It also draws a map of everything I've solved, **189 problems so far**, with lines between the ones that are secretly the same problem.",
       "description": "Spaced repetition Chrome extension for LeetCode + NeetCode with GitHub-synced progress tracking",
       "image": "/images/projects/leetcode-anki.gif",
       "homepage": "",
@@ -4640,7 +4640,7 @@
       "private": false,
       "url": "https://github.com/cmbenello/Pongation",
       "category": "uncategorized",
-      "summary": "Maze solver that bounces a swarm of balls around a maze until one finds the exit.",
+      "summary": "Probably the least efficient way to solve a maze. It drops **3,231 Pong balls** in one corner and waits. None of them knows where the exit is. They just bounce off the walls until one of them falls out of it.",
       "description": "A method of finding an exit to a maze by bouncing a bunch of balls around the maze",
       "image": "https://opengraph.githubassets.com/1/cmbenello/Pongation",
       "homepage": "",

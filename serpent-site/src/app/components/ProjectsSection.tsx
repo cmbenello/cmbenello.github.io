@@ -279,7 +279,8 @@ const renderMarkdown = (markdown: string) => {
 // ── Small pieces ──────────────────────────────────────────────────────────────
 
 const titleOf = (p: Project) => p.title || p.name;
-const summaryOf = (p: Project) => p.summary || p.description || "";
+const plain = (text: string) => text.replaceAll("**", ""); // the bold parts are for /job
+const summaryOf = (p: Project) => plain(p.summary || p.description || "");
 const yearOf = (p: Project) => (p.pushedAt || p.updatedAt || "").slice(0, 4);
 
 const PANEL_STYLE: CSSProperties = {
@@ -402,7 +403,7 @@ function HeroCard({ project, onOpen }: { project: Project; onOpen: OpenHandler }
             {project.highlights.slice(0, 3).map((h) => (
               <li key={h} className="flex gap-2.5">
                 <span className="mt-[8px] h-1 w-1 shrink-0 rounded-full" style={{ background: "var(--accent-4)" }} />
-                <span>{h}</span>
+                <span>{plain(h)}</span>
               </li>
             ))}
           </ul>
@@ -437,7 +438,7 @@ function FeatureCard({ project, onOpen }: { project: Project; onOpen: OpenHandle
           {project.site && <LiveBadge />}
         </div>
         <h3 className="text-xl font-semibold tracking-tight">{titleOf(project)}</h3>
-        <p className="line-clamp-3 text-sm leading-relaxed opacity-75">{summaryOf(project)}</p>
+        <p className="text-pretty text-sm leading-relaxed opacity-75">{summaryOf(project)}</p>
         <div className="mt-auto space-y-1.5 pt-3">
           {project.metric && <Metric>{project.metric}</Metric>}
           <Stack items={project.stack} />
@@ -459,7 +460,7 @@ function TextCard({ project, onOpen }: { project: Project; onOpen: OpenHandler }
         <ArrowIcon className="h-3.5 w-3.5 shrink-0 opacity-30 transition-opacity group-hover:opacity-80" />
       </div>
       <h4 className="text-base font-semibold tracking-tight">{titleOf(project)}</h4>
-      <p className="line-clamp-3 text-sm leading-snug opacity-70">{summaryOf(project)}</p>
+      <p className="text-pretty text-sm leading-snug opacity-70">{summaryOf(project)}</p>
       <div className="mt-auto pt-2">
         <Stack items={project.stack} />
       </div>
@@ -816,7 +817,7 @@ export default function ProjectsSection({ data }: ProjectsSectionProps) {
                   {activeProject.highlights.map((h) => (
                     <li key={h} className="flex gap-2.5">
                       <span className="mt-[8px] h-1 w-1 shrink-0 rounded-full" style={{ background: "var(--accent-4)" }} />
-                      <span>{h}</span>
+                      <span>{plain(h)}</span>
                     </li>
                   ))}
                 </ul>

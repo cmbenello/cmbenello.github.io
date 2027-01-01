@@ -11,10 +11,9 @@ import { PracticeFigure } from "./practice";
   like a CS PhD student's homepage. Charles wants no artwork here (a parchment
   version with the main site's sun and clouds was dropped).
 
-  The copy comes from page-data.ts, so editing it updates both versions. Only the
-  constants below, and each role's `details` in page-data.ts, are specific to this
-  page. That includes what it says about the projects: the full version has its
-  own text for them in projects.yml.
+  The copy comes from page-data.ts and projects.yml, so editing those updates
+  both versions. Only the constants below, and each role's `details` in
+  page-data.ts, are specific to this page.
 */
 
 export const metadata: Metadata = {
@@ -54,30 +53,20 @@ const BIO_NAMES = new RegExp(`(${Object.keys(BIO_LINKS).join("|")})`);
 // Roles that only the full version shows.
 const OMITTED_ROLES = ["Lead Residential Assistant", "Business Analyst"];
 
-// The projects on the resume first, in the same order, then the ones for fun.
+// The projects on the resume first, in the same order, then the ones for fun. Each
+// one's text is its summary and first two highlights in projects.yml. 0h h1 has its
+// own here, because the full version only has room for one line about it.
 const PROJECTS = [
   {
     repo: "cmbenello/gpu-research",
     // Until Jan 1 2027: "terabyte-scale sorting on one GPU", over the summary and the first two highlights in projects.yml
     tagline: "a terabyte on one GPU",
-    blurb:
-      "A terabyte doesn't fit on a GPU. Less than a tenth of it does. This sorts it there anyway: **1.08 TB in about 5 minutes**, 9 billion records, streamed straight from the SSDs to the GPU and back without going through main memory. DuckDB, Polars and DataFusion all give up around 200 GB.",
-    bullets: [
-      "The SSDs are the slow part now. The whole sort runs **within about 1% of their top speed**.",
-      "Up to **20x faster than DuckDB** and 34x faster than Polars on sort-heavy work.",
-    ],
     figure: <SortFigure />,
   },
   {
     repo: "cmbenello/covtsp",
     // Until Jan 1 2027: "transit route solver", over the summary and the first two highlights in projects.yml
     tagline: "every Tube station in one day",
-    blurb:
-      "People race to visit all 272 London Tube stations in a day, and the Guinness World Record is 17h46m. I wrote a solver that reads the real timetable, and it found a way to do it in **16h45m**. On paper, at least. Someone still has to run between stations 18 times and make every train.",
-    bullets: [
-      "Any city that publishes its timetable works. I've run it on New York and Berlin too.",
-      "It also proves a time that no route could ever beat, so I know how much is left to find.",
-    ],
     figure: <RouteFigure />,
   },
   {
@@ -88,8 +77,6 @@ const PROJECTS = [
     // Then, for a few hours: "Chrome extension for LeetCode practice. I rate how hard each
     // problem was, it comes back for review before I forget it, and it joins a map of how
     // everything I've solved is related."
-    blurb:
-      "Solving a LeetCode problem once doesn't mean I'll remember it in an interview. So every time I solve one, this asks how hard it felt, and brings it back right before I'd forget it. It also draws a map of everything I've solved, **189 problems so far**, with lines between the ones that are secretly the same problem.",
     figure: <PracticeFigure />,
   },
   {
@@ -98,8 +85,6 @@ const PROJECTS = [
     // Until Jan 1 2027: "Fills a maze with 3,231 bouncing balls and waits for the first one to get out."
     // Then, for a few hours: "Finds the way out of a random maze by filling it with 3,231 Pong balls.
     // None of them knows where it's going. They bounce off the walls until the first one gets out."
-    blurb:
-      "Probably the least efficient way to solve a maze. It drops **3,231 Pong balls** in one corner and waits. None of them knows where the exit is. They just bounce off the walls until one of them falls out of it.",
     figure: <MazeFigure />,
   },
   {
@@ -125,6 +110,8 @@ type Project = {
   title?: string;
   kicker?: string;
   site?: string;
+  summary?: string;
+  highlights?: string[];
 };
 
 const isPublished = (venue: string) => venue !== "Under review";
@@ -402,8 +389,8 @@ export default function Job() {
             >
               <div className="mt-1.5 sm:grid sm:grid-cols-[minmax(0,1fr)_300px] sm:gap-x-7 md:grid-cols-[minmax(0,1fr)_320px]">
                 <div>
-                  <p className="text-(--body)">{withBold(project.blurb)}</p>
-                  {project.bullets ? <Bullets items={project.bullets} /> : null}
+                  <p className="text-(--body)">{withBold(project.blurb ?? project.summary ?? "")}</p>
+                  {project.highlights ? <Bullets items={project.highlights.slice(0, 2)} /> : null}
                 </div>
                 <div className="mt-4 max-w-[420px] sm:mt-1.5">{project.figure}</div>
               </div>

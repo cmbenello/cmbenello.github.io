@@ -10,6 +10,8 @@
 # site: a live page; cards and the archive link there instead of to GitHub
 # still: what a moving image shows to anyone who asks their device for less motion
 # `# was:` lines keep wording replaced in the Dec 3 2026 rewrite for scanning.
+# The /job page shows some of these too, with the first two highlights. It makes
+# what's between ** and ** bold, and the full version leaves it plain.
 # Private repos are skipped unless listed here; listed private repos are kept
 # out of the archive because their GitHub links 404 for visitors.
 
@@ -41,14 +43,20 @@
   order: 2
   title: GPU CrocSort
   kicker: Research · CUDA
-  summary: "Single-GPU external sort that streams NVMe straight into GPU memory with GPUDirect Storage. Sorts 1.08 TB (9 billion records) in about 5 minutes on one H100, at sizes where DuckDB, Polars, and DataFusion run out of memory."
+  summary: "A terabyte doesn't fit on a GPU. Less than a tenth of it does. This sorts it there anyway: **1.08 TB in about 5 minutes**, 9 billion records, streamed straight from the SSDs to the GPU and back without going through main memory. DuckDB, Polars and DataFusion all give up around 200 GB."
+  # Until Jan 1 2027:
+  # was: summary: "Single-GPU external sort that streams NVMe straight into GPU memory with GPUDirect Storage. Sorts 1.08 TB (9 billion records) in about 5 minutes on one H100, at sizes where DuckDB, Polars, and DataFusion run out of memory."
   metric: 1.08 TB sorted in ~5 min on one H100
   image: /images/projects/gpu-sort.png
   stack: [CUDA, C++, GPUDirect Storage]
   highlights:
-    - "Runs within ~1% of the NVMe bandwidth floor end to end (~3.3 GB/s)"
-    - "Beats DuckDB by up to 20.1x and Polars by up to 34.5x on sort-heavy workloads"
-    - "Verifies every run with a sortedness scan and a multiset hash"
+    - "The SSDs are the slow part now. The whole sort runs **within about 1% of their top speed**."
+    - "Up to **20x faster than DuckDB** and 34x faster than Polars on sort-heavy work."
+    - "Every run is checked with a sortedness scan and a multiset hash."
+  # Until Jan 1 2027:
+  #   - "Runs within ~1% of the NVMe bandwidth floor end to end (~3.3 GB/s)"
+  #   - "Beats DuckDB by up to 20.1x and Polars by up to 34.5x on sort-heavy workloads"
+  #   - "Verifies every run with a sortedness scan and a multiset hash"
   # was:
   #   - "Within ~1% of the NVMe bandwidth floor end to end (~3.3 GB/s)"
   #   - "Up to 20.1x faster than DuckDB and 34.5x faster than Polars on sort-heavy workloads"
@@ -60,7 +68,9 @@
   title: CovTSP
   kicker: Optimization · Python
   site: https://cmbenello.github.io/covtsp/
-  summary: "Covering-TSP solver for transit networks built on real GTFS timetables. On the London Tube Challenge (all 272 stations) it finds a 16h45m route, over an hour under the 17h46m Guinness World Record, with LP-relaxation bounds to prove solution quality."
+  summary: "People race to visit all 272 London Tube stations in a day, and the Guinness World Record is 17h46m. I wrote a solver that reads the real timetable, and it found a way to do it in **16h45m**. On paper, at least. Someone still has to run between stations 18 times and make every train."
+  # Until Jan 1 2027:
+  # was: summary: "Covering-TSP solver for transit networks built on real GTFS timetables. On the London Tube Challenge (all 272 stations) it finds a 16h45m route, over an hour under the 17h46m Guinness World Record, with LP-relaxation bounds to prove solution quality."
   # Until Dec 31 2026 (17h45m was not the Guinness figure, which is 17h46m48s):
   # was: summary: "Covering-TSP solver for transit networks built on real GTFS timetables. On the London Tube Challenge (all 272 stations) it finds a 16h45m route, an hour under the 17h45m world record, with LP-relaxation bounds to prove solution quality."
   metric: 1 hour under the Tube Challenge record
@@ -68,9 +78,12 @@
   image: /images/projects/covtsp.gif
   stack: [Python, Graph search, LP relaxation, GTFS]
   highlights:
-    - "Solves London (16h45m), NYC (21h35m), and Berlin (7h53m) from their GTFS feeds"
-    - "Combines a greedy pairing heuristic with randomized search, and proves a lower bound with a flow-based LP"
+    - "Any city that publishes its timetable works. I've run it on New York and Berlin too."
+    - "It also proves a time that no route could ever beat, so I know how much is left to find."
     - "Builds time-expanded graphs with 160K+ nodes automatically for any city"
+  # Until Jan 1 2027, the first two:
+  #   - "Solves London (16h45m), NYC (21h35m), and Berlin (7h53m) from their GTFS feeds"
+  #   - "Combines a greedy pairing heuristic with randomized search, and proves a lower bound with a flow-based LP"
   # was:
   #   - "Solved London (16h45m), NYC (21h35m), and Berlin (7h53m) from their GTFS feeds"
   #   - "Greedy pairing heuristic plus randomized search; a flow-based LP gives a provable lower bound"
@@ -100,7 +113,9 @@
   order: 5
   title: LeetCode Anki
   kicker: Tool · Chrome extension
-  summary: "Chrome extension I built for my own interview prep: SM-2 spaced repetition on LeetCode and NeetCode, a topic map of everything solved, a daily problem set, and auto-commits of solutions and review logs to GitHub."
+  summary: "Solving a LeetCode problem once doesn't mean I'll remember it in an interview. So every time I solve one, this asks how hard it felt, and brings it back right before I'd forget it. It also draws a map of everything I've solved, **189 problems so far**, with lines between the ones that are secretly the same problem."
+  # Until Jan 1 2027:
+  # was: summary: "Chrome extension I built for my own interview prep: SM-2 spaced repetition on LeetCode and NeetCode, a topic map of everything solved, a daily problem set, and auto-commits of solutions and review logs to GitHub."
   metric: 189 problems mapped by topic
   image: /images/projects/leetcode-anki.gif
   still: /images/projects/leetcode-anki.png
@@ -151,7 +166,9 @@
   tier: selected
   order: 6
   kicker: Simulation · Python
-  summary: "Maze solver that bounces a swarm of balls around a maze until one finds the exit."
+  summary: "Probably the least efficient way to solve a maze. It drops **3,231 Pong balls** in one corner and waits. None of them knows where the exit is. They just bounce off the walls until one of them falls out of it."
+  # Until Jan 1 2027:
+  # was: summary: "Maze solver that bounces a swarm of balls around a maze until one finds the exit."
   # was: summary: "Finds the exit to a maze by bouncing a swarm of balls around it until one escapes."
   stack: [Python]
 
@@ -164,7 +181,8 @@
 - repo: cmbenello/merge_tactics_RL
   summary: "Minimal 1v1 Merge Tactics arena with baseline bots, built as a self-play RL environment."
 - repo: cmbenello/0h-h1-solver
-  summary: "Solver for the 0h h1 binary logic puzzle."
+  summary: "A bot that plays 0h h1 for me and never guesses."
+  # was: summary: "Solver for the 0h h1 binary logic puzzle."
 - repo: cmbenello/TSP-Metro
   summary: "Early Tube Challenge route finder (precursor to CovTSP)."
 - repo: cmbenello/query_exec
