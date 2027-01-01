@@ -3,7 +3,8 @@ import { Source_Serif_4 } from "next/font/google";
 import { Fragment, type ReactNode } from "react";
 import projectsData from "../../content/projects-data.json";
 import { ABOUT_PARAGRAPHS, EDUCATION, EXPERIENCE, PUBLICATIONS } from "../data/page-data";
-import { MazeFigure, PuzzleFigure, RouteFigure, SortFigure, TopicMapFigure } from "./figures";
+import { MazeFigure, PuzzleFigure, RouteFigure, SortFigure } from "./figures";
+import { PracticeFigure } from "./practice";
 
 /*
   The simple version of the site, for someone skimming: one white page laid out
@@ -52,31 +53,51 @@ const BIO_NAMES = new RegExp(`(${Object.keys(BIO_LINKS).join("|")})`);
 // Roles that only the full version shows.
 const OMITTED_ROLES = ["Lead Residential Assistant", "Business Analyst"];
 
-// The projects on the resume, in the same order.
+// The projects on the resume, in the same order. Each figure gets the room its
+// content needs, so no two are the same size.
 const RESUME_PROJECTS = [
-  { repo: "cmbenello/gpu-research", tagline: "terabyte-scale sorting on one GPU", figure: <SortFigure /> },
-  { repo: "cmbenello/covtsp", tagline: "transit route solver", figure: <RouteFigure /> },
+  {
+    repo: "cmbenello/gpu-research",
+    tagline: "terabyte-scale sorting on one GPU",
+    figure: <SortFigure />,
+    columns: "sm:grid-cols-[minmax(0,1fr)_224px]",
+  },
+  {
+    repo: "cmbenello/covtsp",
+    tagline: "transit route solver",
+    figure: <RouteFigure />,
+    columns: "sm:grid-cols-[minmax(0,1fr)_46%]",
+  },
 ];
 
-// Smaller ones, in a row under those two.
+// Smaller ones: the first across the page, and the other two next to each other.
 const SIDE_PROJECTS = [
   {
     repo: "cmbenello/leetcode-anki",
+    // Until Jan 1 2027: "Chrome extension that brings LeetCode problems back for
+    // review before I forget them, and maps everything I've solved by topic."
     blurb:
-      "Chrome extension that brings LeetCode problems back for review before I forget them, and maps everything I've solved by topic.",
-    figure: <TopicMapFigure />,
+      "Chrome extension for LeetCode practice. I rate how hard each problem was, it comes back for review before I forget it, and it joins a map of how everything I've solved is related.",
+    figure: <PracticeFigure />,
+    layout: "sm:col-span-2 sm:max-md:grid-cols-[335px_minmax(0,1fr)] print:grid-cols-1",
   },
   {
     repo: "cmbenello/Pongation",
-    blurb: "Fills a maze with 3,231 bouncing balls and waits for the first one to get out.",
+    // Until Jan 1 2027: "Fills a maze with 3,231 bouncing balls and waits for the first one to get out."
+    blurb:
+      "Finds the way out of a random maze by filling it with 3,231 Pong balls. None of them knows where it's going. They bounce off the walls until the first one gets out.",
     figure: <MazeFigure />,
+    layout: "",
   },
   {
     repo: "cmbenello/0h-h1-solver",
     title: "0h h1 bot",
+    // Until Jan 1 2027: "Plays the 0h h1 logic puzzle by itself: reads the board in the browser,
+    // solves it by backtracking, and clicks in the answer."
     blurb:
-      "Plays the 0h h1 logic puzzle by itself: reads the board in the browser, solves it by backtracking, and clicks in the answer.",
+      "Plays the 0h h1 puzzle by itself: reads the board in the browser, solves it by logic without ever guessing, and clicks in the answer.",
     figure: <PuzzleFigure />,
+    layout: "max-sm:grid-cols-[140px_minmax(0,1fr)]",
   },
 ];
 
@@ -368,7 +389,7 @@ export default function Job() {
                 </>
               }
             >
-              <div className="mt-1.5 sm:grid sm:grid-cols-[minmax(0,1fr)_224px] sm:gap-x-7">
+              <div className={`mt-1.5 sm:grid sm:gap-x-7 ${project.columns}`}>
                 <div>
                   <p className="text-(--body)">{typeset(project.summary ?? "")}</p>
                   <Bullets items={(project.highlights ?? []).slice(0, 2)} />
@@ -379,11 +400,12 @@ export default function Job() {
           ))}
           <li>
             <h3 className="font-semibold">Side projects</h3>
-            <ul className="mt-3 space-y-5 sm:grid sm:grid-cols-3 sm:gap-x-7 sm:space-y-0">
+            {/* The maze is 2.68 times as wide as it is high, so next to the square puzzle it comes out just as high. */}
+            <ul className="mt-3 space-y-7 sm:grid sm:grid-cols-[2.68fr_1fr] sm:gap-x-10 sm:gap-y-9 sm:space-y-0">
               {sideProjects.map((project) => (
-                <li key={project.repo} className="grid grid-cols-[112px_minmax(0,1fr)] gap-x-4 sm:block">
-                  <div className="mt-1 sm:mt-0">{project.figure}</div>
-                  <div className="text-pretty sm:mt-3">
+                <li key={project.repo} className={`grid content-start gap-x-4 gap-y-3 ${project.layout}`}>
+                  <div>{project.figure}</div>
+                  <div className="text-pretty">
                     <h4 className="font-semibold">
                       <TextLink href={project.site ?? project.url}>{project.title ?? project.name}</TextLink>
                     </h4>

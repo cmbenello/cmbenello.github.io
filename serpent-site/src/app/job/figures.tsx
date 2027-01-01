@@ -8,12 +8,12 @@ import route from "./tube-route.json";
 
 /*
   The figures in Projects, drawn from real results in the page's own colors. Each
-  one is drawn finished, and Loop plays it from its start.
+  one is drawn finished, and Loop plays it from its start. LeetCode Anki's is in
+  practice.tsx.
 
   tube-route.json holds the route CovTSP's demo shows (web/sample.json in that
-  repo), projected to its figure's size. side-figures.json holds LeetCode Anki's
-  map of solved problems, read off a screenshot of it, and a Pongation maze and
-  the 0h h1 solver's moves on one board, both from their own code.
+  repo), projected to its figure's size. side-figures.json holds a Pongation maze
+  and the 0h h1 solver's moves on one board, both from their own code.
 */
 
 const WAITING = "#dedede"; // what hasn't been reached, solved or filled in yet
@@ -21,9 +21,9 @@ const fades = { opacity: "var(--shown, 1)" };
 
 const dotsAt = (points: (readonly number[])[]) => points.map(([x, y]) => `M${x} ${y}h0`).join("");
 
-function Figure({ caption, children }: { caption: string; children: ReactNode }) {
+function Figure({ caption, className, children }: { caption: string; className?: string; children: ReactNode }) {
   return (
-    <figure>
+    <figure className={className}>
       {children}
       <figcaption className="mt-1.5 text-[13px] leading-snug text-(--muted) italic">{caption}</figcaption>
     </figure>
@@ -76,7 +76,7 @@ export function SortFigure() {
   };
 
   return (
-    <Figure caption="Sort time by input size, on one H100">
+    <Figure caption="Sort time by input size, on one H100" className="max-w-[260px]">
       <Loop seconds={5} rest={6} draw={draw}>
         <svg
           viewBox={`0 0 ${WIDTH} ${HEIGHT}`}
@@ -172,38 +172,45 @@ export function RouteFigure() {
     if (count.current) count.current.textContent = `${at.count} stations`;
   };
 
+  // Caption until Jan 1 2027: "All 272 stations in 16h45m, from Upminster to Richmond"
   return (
-    <Figure caption={`All ${WHOLE_ROUTE.count} stations in 16h45m, from ${route.from} to ${route.to}`}>
+    <Figure caption={`A 16h45m route through all ${WHOLE_ROUTE.count} Tube stations`}>
       <Loop seconds={14} rest={5} draw={draw}>
         <svg
           viewBox={`0 0 ${route.width} ${route.height}`}
           role="img"
           aria-label={`Map of London: the route starts in ${route.from} at ${clock(FIRST_MINUTE)}, passes through every Underground station, and ends in ${route.to} at ${clock(LAST_MINUTE)}.`}
           className="block w-full"
-          fontSize="10.5"
+          fontSize="12"
           fill="var(--muted)"
         >
-          <path d={WHOLE_ROUTE.stations} stroke={WAITING} strokeWidth="2.4" strokeLinecap="round" />
+          <path d={WHOLE_ROUTE.stations} stroke={WAITING} strokeWidth="3.2" strokeLinecap="round" />
           <g fill="none" stroke="var(--crimson)" strokeLinecap="round" strokeLinejoin="round" style={fades}>
-            <path ref={line} d={WHOLE_ROUTE.line} strokeWidth="1.2" />
-            <path ref={stations} d={WHOLE_ROUTE.stations} strokeWidth="2.4" />
+            <path ref={line} d={WHOLE_ROUTE.line} strokeWidth="1.5" />
+            <path ref={stations} d={WHOLE_ROUTE.stations} strokeWidth="3.2" />
           </g>
-          <Dot cx={stops[0][0]} cy={stops[0][1]} r={4} fill="var(--ink)" />
+          <text x={route.width - 2} y={stops[0][1] - 11} textAnchor="end">
+            {route.from}
+          </text>
+          <text x={WHOLE_ROUTE.x} y={Number(WHOLE_ROUTE.y) + 18} textAnchor="middle">
+            {route.to}
+          </text>
+          <Dot cx={stops[0][0]} cy={stops[0][1]} r={4.5} fill="var(--ink)" />
           <circle
             ref={train}
             cx={WHOLE_ROUTE.x}
             cy={WHOLE_ROUTE.y}
-            r="4"
+            r="4.5"
             fill="var(--ink)"
             stroke="#fff"
             strokeWidth="1.5"
             style={fades}
           />
           <g textAnchor="end" style={fades}>
-            <text ref={time} x="214" y="109" fill="var(--ink)" fontSize="12.5" fontWeight="600">
+            <text ref={time} x={route.width - 2} y={route.height - 22} fill="var(--ink)" fontSize="16" fontWeight="600">
               {clock(LAST_MINUTE)}
             </text>
-            <text ref={count} x="214" y="122">
+            <text ref={count} x={route.width - 2} y={route.height - 6}>
               {WHOLE_ROUTE.count} stations
             </text>
           </g>
@@ -213,49 +220,8 @@ export function RouteFigure() {
   );
 }
 
-// The side projects' figures share one shape, so they line up in a row.
-function SideFigure({ label, children }: { label: string; children: ReactNode }) {
-  return (
-    <svg viewBox="0 0 480 320" role="img" aria-label={label} className="block w-full">
-      {children}
-    </svg>
-  );
-}
-
-// LeetCode Anki's map of solved problems: a dot each, with harder ones further out.
-const { dots: PROBLEMS } = side.topicMap;
-
-export function TopicMapFigure() {
-  const solved = useRef<SVGPathElement>(null);
-  const count = useRef<SVGTextElement>(null);
-  const draw = (moment: number) => {
-    const done = Math.round(moment * PROBLEMS.length);
-    solved.current?.setAttribute("d", dotsAt(PROBLEMS.slice(0, done)));
-    if (count.current) count.current.textContent = String(done);
-  };
-
-  return (
-    <Loop seconds={6} rest={5} draw={draw}>
-      <SideFigure
-        label={`A ring of ${PROBLEMS.length} dots, one for each LeetCode problem solved, grouped by topic.`}
-      >
-        <g strokeWidth="5" strokeLinecap="round">
-          <path d={dotsAt(PROBLEMS)} stroke={WAITING} />
-          <path ref={solved} d={dotsAt(PROBLEMS)} stroke="var(--crimson)" style={fades} />
-        </g>
-        <text ref={count} x="240" y="168" textAnchor="middle" fontSize="54" fontWeight="600" fill="var(--ink)" style={fades}>
-          {PROBLEMS.length}
-        </text>
-        <text x="240" y="198" textAnchor="middle" fontSize="23" fill="var(--muted)">
-          solved
-        </text>
-      </SideFigure>
-    </Loop>
-  );
-}
-
 // A Pongation run, up to the moment the first ball gets out.
-const { steps: MAZE_STEPS, balls: LAST_BALLS, first: FIRST_OUT } = side.maze;
+const { width: MAZE_WIDTH, height: MAZE_HEIGHT, steps: MAZE_STEPS, balls: LAST_BALLS, first: FIRST_OUT } = side.maze;
 
 export function MazeFigure() {
   const balls = useRef<SVGPathElement>(null);
@@ -282,68 +248,93 @@ export function MazeFigure() {
 
   return (
     <Loop seconds={MAZE_STEPS / 36} rest={4} draw={draw}>
-      <SideFigure label="A maze full of small balls, which spread out from its top left corner. One has just got out at the bottom right.">
+      <svg
+        viewBox={`0 0 ${MAZE_WIDTH} ${MAZE_HEIGHT}`}
+        role="img"
+        aria-label="A wide maze full of small balls, which spread out from its top left corner. One has just got out at the bottom right."
+        className="block w-full"
+      >
         <path ref={balls} d={LAST_BALLS} stroke="var(--crimson)" strokeWidth="5" strokeLinecap="round" style={fades} />
         <path d={MAZE_WALLS} fill="none" stroke="var(--ink)" strokeWidth="2.6" strokeLinecap="square" />
         <circle ref={first} cx={FIRST_OUT[0]} cy={FIRST_OUT[1]} r="7" fill="var(--ink)" style={fades} />
-      </SideFigure>
+      </svg>
     </Loop>
   );
 }
 
-// A board from the 0h h1 bot's webscraper.py, and its solver filling it in.
+// The 0h h1 solver on one board. It goes through the rows and columns (r0, c0 and
+// so on) and fills in each tile that has to be one color: where it is in the line,
+// then 1 or 2 for its color.
 const { board: BOARD } = side.puzzle;
-const MOVES = side.puzzle.moves.split(" "); // row, column, and the tile it puts there (0 clears it)
 const TILE_FILL: Record<string, string> = { "0": "#e8e8e8", "1": "var(--crimson)", "2": "var(--ink)" };
+const TILE = 22;
+const TILE_STEP = 25.4;
+const BOARD_SIZE = (BOARD.length - 1) * TILE_STEP + TILE;
+const LOOK_SECONDS = 0.09;
+const FIND_SECONDS = 0.11;
 
-function tilesAfter(moves: number) {
-  const tiles = BOARD.map((row) => [...row]);
-  for (const [row, column, tile] of MOVES.slice(0, moves)) tiles[Number(row)][Number(column)] = tile;
-  return tiles.flat();
+const looks: { across: boolean; line: number; start: number }[] = [];
+const found: { row: number; column: number; tile: string; start: number }[] = [];
+let solvedAt = 0;
+for (const look of side.puzzle.looks.split(" ")) {
+  const across = look[0] === "r";
+  const line = Number(look[1]);
+  looks.push({ across, line, start: solvedAt });
+  solvedAt += LOOK_SECONDS;
+  for (const [place, tile] of look.slice(2).match(/../g) ?? []) {
+    const [row, column] = across ? [line, Number(place)] : [Number(place), line];
+    found.push({ row, column, tile, start: solvedAt });
+    solvedAt += FIND_SECONDS;
+  }
 }
 
-function Board({ x: left, tiles }: { x: number; tiles: string[] }) {
+function Tile({ row, column, tile }: { row: number; column: number; tile: string }) {
   return (
-    <g transform={`translate(${left} 52)`}>
-      {tiles.map((tile, i) => (
-        <rect
-          key={i}
-          x={(i % 6) * 37}
-          y={Math.floor(i / 6) * 37}
-          width="32"
-          height="32"
-          rx="5"
-          fill={TILE_FILL[tile]}
-        />
-      ))}
-    </g>
+    <rect x={column * TILE_STEP} y={row * TILE_STEP} width={TILE} height={TILE} rx="4" fill={TILE_FILL[tile]} />
   );
 }
 
 export function PuzzleFigure() {
   const answer = useRef<SVGGElement>(null);
+  const line = useRef<SVGRectElement>(null);
   const draw = (moment: number) => {
-    const tiles = tilesAfter(Math.round(moment * MOVES.length));
-    answer.current?.querySelectorAll("rect").forEach((rect, i) => rect.setAttribute("fill", TILE_FILL[tiles[i]]));
+    const now = moment * solvedAt;
+    [...(answer.current?.children ?? [])].forEach((tile, i) =>
+      tile.setAttribute("opacity", moment === 1 || now >= found[i].start ? "1" : "0"),
+    );
+    const look = looks.findLast(({ start }) => start <= now) ?? looks[0];
+    const [long, short] = [BOARD_SIZE + 3, TILE + 3];
+    const offset = look.line * TILE_STEP - 1.5;
+    line.current?.setAttribute("x", String(look.across ? -1.5 : offset));
+    line.current?.setAttribute("y", String(look.across ? offset : -1.5));
+    line.current?.setAttribute("width", String(look.across ? long : short));
+    line.current?.setAttribute("height", String(look.across ? short : long));
+    line.current?.setAttribute("visibility", moment === 1 ? "hidden" : "visible");
   };
 
   return (
-    <Loop seconds={MOVES.length / 20} rest={5} draw={draw}>
-      <SideFigure label="A six by six puzzle with ten of its tiles colored red or black, then the same puzzle solved.">
-        <Board x={0} tiles={tilesAfter(0)} />
-        <path
-          d="M229 160h22m-8-8l8 8l-8 8"
-          fill="none"
-          stroke="var(--muted)"
-          strokeWidth="2.8"
-          strokeLinecap="round"
-          strokeLinejoin="round"
-        />
-        <Board x={263} tiles={tilesAfter(0)} />
+    <Loop seconds={solvedAt} rest={5} draw={draw}>
+      <svg
+        viewBox={`-3 -3 ${BOARD_SIZE + 6} ${BOARD_SIZE + 6}`}
+        role="img"
+        aria-label={`An ${BOARD.length} by ${BOARD.length} puzzle of red and black tiles, solved one row or column at a time.`}
+        className="block w-full"
+      >
+        {BOARD.map((row, r) => [...row].map((tile, c) => <Tile key={`${r}${c}`} row={r} column={c} tile={tile} />))}
         <g ref={answer} style={fades}>
-          <Board x={263} tiles={tilesAfter(MOVES.length)} />
+          {found.map(({ row, column, tile }) => (
+            <Tile key={`${row}${column}`} row={row} column={column} tile={tile} />
+          ))}
         </g>
-      </SideFigure>
+        {BOARD.map((row, r) =>
+          [...row].map((tile, c) =>
+            tile === "0" ? null : (
+              <circle key={`${r}${c}`} cx={c * TILE_STEP + TILE / 2} cy={r * TILE_STEP + TILE / 2} r="2.4" fill="#fff" />
+            ),
+          ),
+        )}
+        <rect ref={line} rx="5" fill="none" stroke="var(--crimson)" strokeWidth="1.6" visibility="hidden" />
+      </svg>
     </Loop>
   );
 }

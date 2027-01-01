@@ -1,5 +1,5 @@
 .claude/skills/
-serpent-site/scripts/make_*.py
+serpent-site/scripts/make_*
 
 # Sensitive — keep in cmbenello-private instead
 resumes/

@@ -79,16 +79,16 @@ export function newRun() {
 }
 
 // Where a ball is on the figure, from its top left corner.
-const { scale, left, top } = side.maze;
+const { scale, edge } = side.maze;
 export const onFigure = (x: number, y: number) =>
-  [Math.round(left + (x + BALL / 2) * scale), Math.round(top + (y + BALL / 2) * scale)] as const;
+  [Math.round(edge + (x + BALL / 2) * scale), Math.round(edge + (y + BALL / 2) * scale)] as const;
 
 export const MAZE_WALLS = cells
   .flatMap((row, r) =>
     [...row].map((digit, c) => {
       const walls = parseInt(digit, 16);
-      const [x0, x1] = [c, c + 1].map((col) => Math.round(left + col * CELL * scale));
-      const [y0, y1] = [r, r + 1].map((line) => Math.round(top + line * CELL * scale));
+      const [x0, x1] = [c, c + 1].map((col) => Math.round(edge + col * CELL * scale));
+      const [y0, y1] = [r, r + 1].map((line) => Math.round(edge + line * CELL * scale));
       // Neighbors share their walls, so only the last column and row draw a right or a bottom one.
       return [
         walls & 8 ? `M${x0} ${y0}H${x1}` : "",
