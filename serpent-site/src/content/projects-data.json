@@ -4168,7 +4168,7 @@
       "private": false,
       "url": "https://github.com/cmbenello/mcpm",
       "category": "uncategorized",
-      "summary": "MCP servers are how Claude Code gets to use things like your database or your browser. Setting one up often means copying JSON out of a README and hoping. This is a package manager for them. It knows 105 servers, and can look at a project and suggest the ones it needs.",
+      "summary": "MCP servers are how Claude Code gets to use things like your database or your browser. Setting one up often means copying JSON out of a README and hoping. This is a package manager for them. It knows 88 servers, and can look at a project and suggest the ones it needs.",
       "description": "A package manager for MCP servers",
       "image": "https://opengraph.githubassets.com/1/cmbenello/mcpm",
       "homepage": "",

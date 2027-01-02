@@ -162,7 +162,9 @@
   tier: selected
   order: 3
   kicker: Dev tool · Rust
-  summary: "MCP servers are how Claude Code gets to use things like your database or your browser. Setting one up often means copying JSON out of a README and hoping. This is a package manager for them. It knows 105 servers, and can look at a project and suggest the ones it needs."
+  summary: "MCP servers are how Claude Code gets to use things like your database or your browser. Setting one up often means copying JSON out of a README and hoping. This is a package manager for them. It knows 88 servers, and can look at a project and suggest the ones it needs."
+  # Until Jan 2 2027:
+  # was: summary: "MCP servers are how Claude Code gets to use things like your database or your browser. Setting one up often means copying JSON out of a README and hoping. This is a package manager for them. It knows 105 servers, and can look at a project and suggest the ones it needs."
   # Until Jan 1 2027:
   # was: summary: "Package manager for MCP servers: discover, install, and manage MCP servers for Claude Code in one command."
   stack: [Rust, CLI]
